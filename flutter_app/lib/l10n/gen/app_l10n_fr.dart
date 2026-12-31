@@ -1010,11 +1010,6 @@ class AppL10nFr extends AppL10n {
   }
 
   @override
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '- $arg1 ($arg2) [uri local : $arg3]';
-  }
-
-  @override
   String arg1Arg2MatchingArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '$arg1 $arg2 correspondant à « $arg3 »';
   }
@@ -6733,10 +6728,6 @@ class AppL10nFr extends AppL10n {
   String get setupWasCancelled => 'L\'installation a été annulée.';
 
   @override
-  String get sharedAttachmentsFromTheNeoagentClient =>
-      'Pièces jointes partagées depuis le client NeoAgent :';
-
-  @override
   String get sharedFromAnotherApp => 'Partagé depuis une autre application';
 
   @override
@@ -8248,10 +8239,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get useTheServerOnThisComputer =>
       'Utiliser le serveur sur cet ordinateur';
-
-  @override
-  String get useTheseForContextIfA =>
-      'Utilisez-les pour le contexte. Si un URI local n\'est pas directement accessible depuis le serveur, demandez-moi de fournir le fichier via un espace de travail accessible.';
 
   @override
   String get useTlsFromTheStartOf =>

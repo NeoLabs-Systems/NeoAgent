@@ -395,3 +395,28 @@ func TestAgentRunDetailChecksOwnership(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+// Files go by the ids they were uploaded under, to a new run and to one at work.
+func TestAgentRunTakesAttachments(t *testing.T) {
+	st := newStack(t)
+	c := st.connect(1)
+	c.emit("agent:run", map[string]any{"task": "", "options": map[string]any{"attachmentIds": []any{"gone"}}})
+	if e := obj(c.expect("run:error")[0]); e["runId"] != nil {
+		t.Fatalf("an unknown file: %v", e)
+	}
+	c.emit("agent:run", map[string]any{"task": "", "options": map[string]any{"attachmentIds": []any{"photo"}}})
+	st.fake.waitFor(t, "run user=1")
+	if calls := strings.Join(st.fake.seen(), "\n"); !strings.Contains(calls, `"Attachments":[{"id":"photo"`) {
+		t.Fatalf("the run got no file:\n%s", calls)
+	}
+	rows := historyRows(st)
+	if len(rows) != 1 || rows[0]["content"] != "" || !strings.Contains(rows[0]["metadata"].(string), `"attachments":[{"id":"photo"`) {
+		t.Fatalf("history %v", rows)
+	}
+
+	st.fake.steerable = &SteerableRun{RunID: "run-active", AgentID: "agent-main", ConversationID: "conv-x"}
+	st.fake.steerQueued = true
+	st.fake.own("conv-x")
+	c.emit("agent:run", map[string]any{"task": "and this", "options": map[string]any{"conversationId": "conv-x", "attachmentIds": []any{"photo"}}})
+	st.fake.waitFor(t, "steer run=run-active task=and this platform=web conv=conv-x socket=true files=1")
+}

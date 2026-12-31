@@ -1005,11 +1005,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '- $arg1 ($arg2) [URA áitiúil: $arg3]';
-  }
-
-  @override
   String arg1Arg2MatchingArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '$arg1 $arg2 ag teacht le “$arg3”';
   }
@@ -6707,10 +6702,6 @@ class AppL10nGa extends AppL10n {
   String get setupWasCancelled => 'Cuireadh an socrú ar ceal.';
 
   @override
-  String get sharedAttachmentsFromTheNeoagentClient =>
-      'Ceangaltáin roinnte ón gcliant NeoAgent:';
-
-  @override
   String get sharedFromAnotherApp => 'Roinnte ó aip eile';
 
   @override
@@ -8220,10 +8211,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get useTheServerOnThisComputer =>
       'Úsáid an freastalaí ar an ríomhaire seo';
-
-  @override
-  String get useTheseForContextIfA =>
-      'Úsáid iad seo mar chomhthéacs. Mura bhfuil rochtain dhíreach ar URI áitiúil ón bhfreastalaí, iarr orm an comhad a sholáthar trí spás oibre inrochtana.';
 
   @override
   String get useTlsFromTheStartOf =>

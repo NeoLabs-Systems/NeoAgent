@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [URA áitiúil: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} ag teacht le “{arg3}”",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Sonraí socraithe",
   "setupRequired": "Socrú ag teastáil",
   "setupWasCancelled": "Cuireadh an socrú ar ceal.",
-  "sharedAttachmentsFromTheNeoagentClient": "Ceangaltáin roinnte ón gcliant NeoAgent:",
   "sharedFromAnotherApp": "Roinnte ó aip eile",
   "sharedProviderKeysAreConfiguredOn": "Tá eochracha soláthraithe comhroinnte cumraithe ar an bhfreastalaí. Chun d'eochair API féin nó críochphointe saincheaptha a úsáid ina ionad sin, téigh go dtí Advanced → Beir leat d'eochair féin.",
   "sharedWithTheNeoagentChatAnd": "Roinnte le comhrá NeoAgent agus a chuimhne.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Úsáid an freastalaí ar an ríomhaire seo",
-  "useTheseForContextIfA": "Úsáid iad seo mar chomhthéacs. Mura bhfuil rochtain dhíreach ar URI áitiúil ón bhfreastalaí, iarr orm an comhad a sholáthar trí spás oibre inrochtana.",
   "useTlsFromTheStartOf": "Úsáid TLS ó thús an naisc, de ghnáth ar phort 465.",
   "useYourOwnApiKeyFor": "Bain úsáid as d'eochair API féin le haghaidh soláthraí, nó ceangail saincheaptha ",
   "usedByEveryAccountOnThis": "In úsáid ag gach cuntas ar an bhfreastalaí seo nach bhfuil eochair aige ",

@@ -999,11 +999,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '- $arg1 ($arg2) [uri lokali: $arg3]';
-  }
-
-  @override
   String arg1Arg2MatchingArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '$arg1 $arg2 li taqbel “$arg3”';
   }
@@ -6684,10 +6679,6 @@ class AppL10nMt extends AppL10n {
   String get setupWasCancelled => 'Is-setup ġie kkanċellat.';
 
   @override
-  String get sharedAttachmentsFromTheNeoagentClient =>
-      'Annessi kondiviżi mill-klijent NeoAgent:';
-
-  @override
   String get sharedFromAnotherApp => 'Maqsuma minn app oħra';
 
   @override
@@ -8188,10 +8179,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get useTheServerOnThisComputer => 'Uża s-server fuq dan il-kompjuter';
-
-  @override
-  String get useTheseForContextIfA =>
-      'Uża dawn għall-kuntest. Jekk URI lokali ma jkunx aċċessibbli direttament mis-server, staqsini biex nipprovdi l-fajl permezz ta\' spazju tax-xogħol aċċessibbli.';
 
   @override
   String get useTlsFromTheStartOf =>

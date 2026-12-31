@@ -1001,11 +1001,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '– $arg1 ($arg2) [vietinis adresas: $arg3]';
-  }
-
-  @override
   String arg1Arg2MatchingArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '$arg1 $arg2 atitinka „$arg3“';
   }
@@ -6683,10 +6678,6 @@ class AppL10nLt extends AppL10n {
   String get setupWasCancelled => 'Sąranka buvo atšaukta.';
 
   @override
-  String get sharedAttachmentsFromTheNeoagentClient =>
-      'Bendrinami NeoAgent kliento priedai:';
-
-  @override
   String get sharedFromAnotherApp => 'Bendrinama iš kitos programos';
 
   @override
@@ -8190,10 +8181,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get useTheServerOnThisComputer =>
       'Naudokite serverį šiame kompiuteryje';
-
-  @override
-  String get useTheseForContextIfA =>
-      'Naudokite juos kontekstui. Jei vietinis URI nėra tiesiogiai pasiekiamas iš serverio, paprašykite manęs pateikti failą per prieinamą darbo sritį.';
 
   @override
   String get useTlsFromTheStartOf =>

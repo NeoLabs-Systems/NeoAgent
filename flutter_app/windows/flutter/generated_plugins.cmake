@@ -8,6 +8,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   flutter_timezone
   geolocator_windows
   hotkey_manager_windows
+  pasteboard
   permission_handler_windows
   record_windows
   screen_retriever_windows

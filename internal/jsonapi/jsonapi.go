@@ -8,13 +8,15 @@ import (
 	"io"
 	"log/slog"
 	"net/http"
+	"strings"
 
 	"github.com/NeoLabs-Systems/neolabs-go/apperr"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 )
 
-// Func handles a request for userID with its JSON body (empty when none).
+// Func handles a request for userID with its JSON body (empty when none). A
+// form is left for it to read.
 type Func func(r *http.Request, userID int64, body map[string]any) (any, error)
 
 // Handler answers 401 without a signed-in account, else runs fn and answers
@@ -34,7 +36,7 @@ func WithStatus(log *slog.Logger, status int, fn Func) http.Handler {
 			return
 		}
 		body := map[string]any{}
-		if r.Body != nil {
+		if r.Body != nil && !strings.HasPrefix(r.Header.Get("Content-Type"), "multipart/") {
 			raw, _ := io.ReadAll(io.LimitReader(r.Body, 1<<20))
 			_ = json.Unmarshal(raw, &body)
 		}

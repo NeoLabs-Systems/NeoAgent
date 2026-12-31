@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [lokalny uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} pasujący do „{arg3}”",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Szczegóły konfiguracji",
   "setupRequired": "Wymagana konfiguracja",
   "setupWasCancelled": "Konfiguracja została anulowana.",
-  "sharedAttachmentsFromTheNeoagentClient": "Udostępnione załączniki z klienta NeoAgent:",
   "sharedFromAnotherApp": "Udostępnione z innej aplikacji",
   "sharedProviderKeysAreConfiguredOn": "Udostępnione klucze dostawcy są skonfigurowane na serwerze. Aby zamiast tego użyć własnego klucza API lub niestandardowego punktu końcowego, przejdź do Zaawansowane → Przynieś własny klucz.",
   "sharedWithTheNeoagentChatAnd": "Udostępnione czacie NeoAgent i jego pamięci.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Użyj serwera na tym komputerze",
-  "useTheseForContextIfA": "Użyj ich dla kontekstu. Jeśli lokalny identyfikator URI nie jest bezpośrednio dostępny z serwera, poproś mnie o udostępnienie pliku za pośrednictwem dostępnego obszaru roboczego.",
   "useTlsFromTheStartOf": "Używaj protokołu TLS od początku połączenia, zwykle na porcie 465.",
   "useYourOwnApiKeyFor": "Użyj własnego klucza API dla dostawcy lub podłącz niestandardowy ",
   "usedByEveryAccountOnThis": "Używane przez każde konto na tym serwerze, które nie ma klucza ",

@@ -29,6 +29,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/systemone"
 	"github.com/NeoLabs-Systems/neoagent/internal/android"
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
+	"github.com/NeoLabs-Systems/neoagent/internal/attachments"
 	"github.com/NeoLabs-Systems/neoagent/internal/authapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/behavior"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
@@ -467,6 +468,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 		},
 	})
 
+	sent := &attachments.Service{Artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir}, Workspaces: workspaces}
 	socketBackend := &socketServices{chats: chatList, link: link, db: d.DB, users: d.Users, agents: agents, mem: memMgr, msg: msgMgr, mcp: mcpMgr, integrations: intMgr, settings: baseSettings.Store}
 
 	svSvc := socialvideo.New(socialvideo.Config{Transcriber: videoTranscriber{voiceMgr}})
@@ -541,6 +543,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 			Integrations:  socketBackend,
 			Approvals:     socketBackend,
 			Surfaces:      socketBackend,
+			Attachments:   sent,
 		},
 	})
 	if err != nil {
@@ -562,7 +565,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	app.library = newLibrary(d, app.computer, workspaces, modules, emitter.EmitToUser)
 	engineAPI := app.wireEngine(ctx, engineWiring{
 		d: d, link: link, chats: chatList, emitter: emitter, agents: agents, settings: baseSettings.Store, catalog: catalog, memory: memMgr, failures: failures,
-		messaging: msgMgr, integrations: intMgr, mcp: mcpMgr, skills: skillRunner, hub: app.hub, timeline: tlSvc, artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir},
+		messaging: msgMgr, integrations: intMgr, mcp: mcpMgr, skills: skillRunner, hub: app.hub, timeline: tlSvc, artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir}, attachments: sent,
 		tasks: taskRt, systemOne: app.SystemOne, socket: socketBackend, android: androidHost, workspaces: workspaces, router: nrSvc,
 		socialVideo: svSvc, socialReach: srSvc, inbound: inbound, behavior: app.behavior, gitProxy: gitProxy, voice: voiceMgr, calls: agentCalls, voiceDir: voiceDir, credentials: batch1.broker, embedder: embedder,
 		a2a: a2aStore, canvases: canvases, library: app.library,
@@ -611,6 +614,7 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 			return app.computer.Manager.HasVM(strconv.FormatInt(userID, 10))
 		}}),
 		&datasharing.API{Users: d.Users, TrustProxy: d.Cfg.TrustProxy},
+		&attachments.API{Attachments: sent, Log: d.Log},
 		artifacts.New(artifacts.Config{DB: d.DB, Root: artifactsDir}),
 		&canvas.API{Service: canvases, Log: d.Log, Secure: d.Cfg.SecureCookie},
 		&library.API{Library: app.library, Artifacts: library.Artifacts{DB: d.DB}, Log: d.Log},

@@ -50,3 +50,18 @@ func smaller(content io.ReadSeeker, width int) (io.ReadSeeker, string) {
 	}
 	return bytes.NewReader(out.Bytes()), contentType
 }
+
+// Reduced is a picture of at most limit bytes and its type, made smaller when it
+// is larger. One that cannot be is returned as it is.
+func Reduced(content []byte, contentType string, limit int) ([]byte, string) {
+	for width := 2048; len(content) > limit && width >= 512; width /= 2 {
+		small, smallType := smaller(bytes.NewReader(content), width)
+		if small == nil {
+			continue
+		}
+		if out, err := io.ReadAll(small); err == nil {
+			content, contentType = out, smallType
+		}
+	}
+	return content, contentType
+}

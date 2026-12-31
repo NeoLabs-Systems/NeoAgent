@@ -1002,11 +1002,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '- $arg1 ($arg2) [helyi uri: $arg3]';
-  }
-
-  @override
   String arg1Arg2MatchingArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '$arg1 $arg2 „$arg3”';
   }
@@ -6708,10 +6703,6 @@ class AppL10nHu extends AppL10n {
   String get setupWasCancelled => 'A beállítás megszakadt.';
 
   @override
-  String get sharedAttachmentsFromTheNeoagentClient =>
-      'Megosztott mellékletek a NeoAgent klienstől:';
-
-  @override
   String get sharedFromAnotherApp => 'Megosztva egy másik alkalmazásból';
 
   @override
@@ -8218,10 +8209,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get useTheServerOnThisComputer =>
       'Használja a szervert ezen a számítógépen';
-
-  @override
-  String get useTheseForContextIfA =>
-      'Használja ezeket a kontextushoz. Ha egy helyi URI nem érhető el közvetlenül a szerverről, kérjen meg, hogy biztosítsam a fájlt egy elérhető munkaterületen keresztül.';
 
   @override
   String get useTlsFromTheStartOf =>

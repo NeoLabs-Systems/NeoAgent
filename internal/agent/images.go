@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
+	"github.com/NeoLabs-Systems/neoagent/internal/attachments"
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
 
@@ -27,6 +28,17 @@ func ImageMIMEType(path, override string) string {
 		return "image/webp"
 	}
 	return "image/jpeg"
+}
+
+// Pictures are the files of a message that the model is shown.
+func Pictures(files []attachments.Attachment) []Attachment {
+	var shown []Attachment
+	for _, f := range files {
+		if picture := f.Picture(); picture != "" {
+			shown = append(shown, Attachment{Type: "image", Path: picture})
+		}
+	}
+	return shown
 }
 
 // ImageAnalysis is a vision model's description of an image.

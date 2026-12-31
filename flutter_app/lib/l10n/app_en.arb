@@ -802,20 +802,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [local uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} matching “{arg3}”",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4460,7 +4446,6 @@
   "setupDetails": "Setup details",
   "setupRequired": "Setup Required",
   "setupWasCancelled": "Setup was cancelled.",
-  "sharedAttachmentsFromTheNeoagentClient": "Shared attachments from the NeoAgent client:",
   "sharedFromAnotherApp": "Shared from another app",
   "sharedProviderKeysAreConfiguredOn": "Shared provider keys are configured on the server. To use your own API key or a custom endpoint instead, go to Advanced → Bring your own key.",
   "sharedWithTheNeoagentChatAnd": "Shared with the NeoAgent chat and its memory.",
@@ -5282,7 +5267,6 @@
     }
   },
   "useTheServerOnThisComputer": "Use the server on this computer",
-  "useTheseForContextIfA": "Use these for context. If a local URI is not directly accessible from the server, ask me to provide the file through an accessible workspace.",
   "useTlsFromTheStartOf": "Use TLS from the start of the connection, usually on port 465.",
   "useYourOwnApiKeyFor": "Use your own API key for a provider, or connect a custom ",
   "usedByEveryAccountOnThis": "Used by every account on this server that has no key ",

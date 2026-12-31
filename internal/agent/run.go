@@ -282,6 +282,7 @@ func (d *Delivery) LastSent() string {
 }
 
 type steeringItem struct {
+	attachments                    []Attachment
 	id, content, reason, signature string
 	metadata                       map[string]any
 	createdAt                      string

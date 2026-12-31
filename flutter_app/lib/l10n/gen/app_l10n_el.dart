@@ -1008,11 +1008,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '- $arg1 ($arg2) [τοπική διεύθυνση: $arg3]';
-  }
-
-  @override
   String arg1Arg2MatchingArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '$arg1 $arg2 που ταιριάζει με \"$arg3\"';
   }
@@ -6722,10 +6717,6 @@ class AppL10nEl extends AppL10n {
   String get setupWasCancelled => 'Η ρύθμιση ακυρώθηκε.';
 
   @override
-  String get sharedAttachmentsFromTheNeoagentClient =>
-      'Κοινόχρηστα συνημμένα από τον πελάτη NeoAgent:';
-
-  @override
   String get sharedFromAnotherApp => 'Κοινή χρήση από άλλη εφαρμογή';
 
   @override
@@ -8237,10 +8228,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get useTheServerOnThisComputer =>
       'Χρησιμοποιήστε το διακομιστή σε αυτόν τον υπολογιστή';
-
-  @override
-  String get useTheseForContextIfA =>
-      'Χρησιμοποιήστε αυτά για το πλαίσιο. Εάν ένα τοπικό URI δεν είναι άμεσα προσβάσιμο από τον διακομιστή, ζητήστε μου να παράσχω το αρχείο μέσω ενός προσβάσιμου χώρου εργασίας.';
 
   @override
   String get useTlsFromTheStartOf =>

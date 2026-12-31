@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [lokal uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} matcher \"{arg3}\"",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Opsætningsdetaljer",
   "setupRequired": "Opsætning påkrævet",
   "setupWasCancelled": "Opsætningen blev annulleret.",
-  "sharedAttachmentsFromTheNeoagentClient": "Delte vedhæftede filer fra NeoAgent-klienten:",
   "sharedFromAnotherApp": "Delt fra en anden app",
   "sharedProviderKeysAreConfiguredOn": "Delte udbydernøgler er konfigureret på serveren. For at bruge din egen API-nøgle eller et brugerdefineret slutpunkt i stedet, skal du gå til Avanceret → Medbring din egen nøgle.",
   "sharedWithTheNeoagentChatAnd": "Delt med NeoAgent-chatten og dens hukommelse.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Brug serveren på denne computer",
-  "useTheseForContextIfA": "Brug disse til kontekst. Hvis en lokal URI ikke er direkte tilgængelig fra serveren, bede mig om at levere filen via et tilgængeligt arbejdsområde.",
   "useTlsFromTheStartOf": "Brug TLS fra starten af forbindelsen, normalt på port 465.",
   "useYourOwnApiKeyFor": "Brug din egen API-nøgle til en udbyder, eller tilslut en brugerdefineret ",
   "usedByEveryAccountOnThis": "Bruges af hver konto på denne server, der ikke har nogen nøgle ",

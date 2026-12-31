@@ -30,6 +30,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
 	"github.com/NeoLabs-Systems/neoagent/internal/android"
 	"github.com/NeoLabs-Systems/neoagent/internal/artifacts"
+	"github.com/NeoLabs-Systems/neoagent/internal/attachments"
 	"github.com/NeoLabs-Systems/neoagent/internal/behavior"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
@@ -557,6 +558,7 @@ func (a agentSurfaces) Open(ctx context.Context, ask agent.SurfaceAsk) (agent.Su
 // ── The engine ──────────────────────────────────────────────────────────────
 
 type engineSources struct {
+	attachments  *attachments.Service
 	db           *dbx.DB
 	chats        *chats.Service
 	users        *accounts.Repo
@@ -710,8 +712,10 @@ func (s engineSources) api(e *agent.Engine, socket *socketServices) *agent.API {
 			recent, err := s.chats.Recent(ctx, userID, conversationID, window)
 			return recent, window, err
 		},
-		StoreUserMessage: func(ctx context.Context, userID int64, agentID, conversationID, content string) error {
-			return s.chats.AddUserMessage(ctx, chats.Entry{UserID: userID, AgentID: agentID, ChatID: conversationID, Content: content, Metadata: map[string]any{"platform": "flutter"}})
+		Attachments: s.attachments.Of,
+		StoreUserMessage: func(ctx context.Context, userID int64, agentID, conversationID, content string, files []attachments.Attachment) error {
+			return s.chats.AddUserMessage(ctx, chats.Entry{UserID: userID, AgentID: agentID, ChatID: conversationID, Content: content,
+				Metadata: map[string]any{"platform": "flutter", "attachments": files}})
 		},
 	})
 }
@@ -813,7 +817,8 @@ func (l *engineLink) enqueueSteering(runID, task string, o sockets.SteerOptions)
 	if e == nil {
 		return false
 	}
-	return e.EnqueueSteering(runID, task, map[string]any{"platform": o.Platform, "conversationId": o.ConversationID, "socketId": o.SocketID}) > 0
+	return e.EnqueueSteering(runID, attachments.Prompt(task, o.Attachments), map[string]any{"platform": o.Platform, "conversationId": o.ConversationID, "socketId": o.SocketID},
+		agent.Pictures(o.Attachments)...) > 0
 }
 
 func (l *engineLink) run(ctx context.Context, userID int64, task string, o sockets.RunOptions) (sockets.RunResult, error) {
@@ -829,8 +834,9 @@ func (l *engineLink) run(ctx context.Context, userID int64, task string, o socke
 	}
 	originDeviceID, _ := o.Client["originDeviceId"].(string)
 	deviceTarget, _ := o.Client["deviceTarget"].(string)
-	result, err := e.Run(ctx, userID, task, agent.Options{RunID: o.RunID, AgentID: o.AgentID, ConversationID: o.ConversationID, TriggerSource: o.TriggerSource,
-		DeviceTarget: deviceTarget, OriginDeviceID: originDeviceID, PriorMessages: prior})
+	result, err := e.Run(ctx, userID, attachments.Prompt(task, o.Attachments), agent.Options{RunID: o.RunID, Title: attachments.Subject(task, o.Attachments), AgentID: o.AgentID, ConversationID: o.ConversationID, TriggerSource: o.TriggerSource,
+		DeviceTarget: deviceTarget, OriginDeviceID: originDeviceID, PriorMessages: prior,
+		MediaAttachments: agent.Pictures(o.Attachments), Context: agent.RunContext{RawUserMessage: task}})
 	if err != nil {
 		return sockets.RunResult{}, err
 	}
@@ -1174,6 +1180,7 @@ func (t taskResumer) ResumeInterruptedTask(ctx context.Context, taskID, userID i
 // ── Building and running the engine ─────────────────────────────────────────
 
 type engineWiring struct {
+	attachments  *attachments.Service
 	d            Deps
 	link         *engineLink
 	chats        *chats.Service
@@ -1295,7 +1302,7 @@ func (a *App) wireEngine(ctx context.Context, w engineWiring) *agent.API {
 	})
 	sources := engineSources{db: w.d.DB, chats: w.chats, users: w.d.Users, agents: w.agents, settings: w.settings, catalog: w.catalog, memory: w.memory,
 		failures: w.failures, messaging: w.messaging, integrations: w.integrations, mcp: w.mcp, skills: w.skills, timeline: w.timeline,
-		artifacts: w.artifacts, tasks: w.tasks, systemOne: w.systemOne, emitter: w.emitter, registry: registry, policies: policies, guard: guard, behavior: w.behavior, voice: w.voice,
+		artifacts: w.artifacts, attachments: w.attachments, tasks: w.tasks, systemOne: w.systemOne, emitter: w.emitter, registry: registry, policies: policies, guard: guard, behavior: w.behavior, voice: w.voice,
 		surfaces: questions, android: w.android,
 		imageFiles: messageMedia{artifacts: w.artifacts, workspaces: w.workspaces}.Resolve}
 	if a.computer != nil && a.computer.Manager != nil {

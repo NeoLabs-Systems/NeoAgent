@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [локален uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2}, съответстващ на „{arg3}“",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Подробности за настройката",
   "setupRequired": "Изисква се настройка",
   "setupWasCancelled": "Настройката беше отменена.",
-  "sharedAttachmentsFromTheNeoagentClient": "Споделени прикачени файлове от клиента NeoAgent:",
   "sharedFromAnotherApp": "Споделено от друго приложение",
   "sharedProviderKeysAreConfiguredOn": "Споделените ключове на доставчика са конфигурирани на сървъра. За да използвате вместо това свой собствен API ключ или персонализирана крайна точка, отидете на Разширени → Донесете свой собствен ключ.",
   "sharedWithTheNeoagentChatAnd": "Споделено с чата на NeoAgent и неговата памет.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Използвайте сървъра на този компютър",
-  "useTheseForContextIfA": "Използвайте ги за контекст. Ако локален URI адрес не е директно достъпен от сървъра, помолете ме да предоставя файла чрез достъпно работно пространство.",
   "useTlsFromTheStartOf": "Използвайте TLS от началото на връзката, обикновено на порт 465.",
   "useYourOwnApiKeyFor": "Използвайте свой собствен API ключ за доставчик или свържете персонализиран ",
   "usedByEveryAccountOnThis": "Използва се от всеки акаунт на този сървър, който няма ключ ",

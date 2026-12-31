@@ -11,7 +11,6 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
 	"time"
 
@@ -142,8 +141,6 @@ func firstNonEmptyText(values ...string) string {
 	return ""
 }
 
-var unsafeFileChars = regexp.MustCompile(`[^\w.\- ]+`)
-
 // stageMedia copies an inbound attachment into the agent's workspace, where its
 // file tools can open it.
 func (h *inboundHandler) stageMedia(userID int64, m *messaging.Message) {
@@ -159,23 +156,9 @@ func (h *inboundHandler) stageMedia(userID int64, m *messaging.Message) {
 	if name == "" {
 		name = filepath.Base(path)
 	}
-	name = unsafeFileChars.ReplaceAllString(name, "_")
-	if r := []rune(name); len(r) > 120 {
-		name = string(r[len(r)-120:])
+	if target, err := h.workspaces.Receive(userKey(userID), name, data); err == nil {
+		m.WorkspaceMediaPath = target
 	}
-	if name == "" {
-		name = "attachment"
-	}
-	root, err := h.workspaces.Root(userKey(userID))
-	if err != nil {
-		return
-	}
-	target := filepath.Join("inbox", fmt.Sprintf("%d_%s", time.Now().UnixMilli(), name))
-	full := filepath.Join(root, target)
-	if os.MkdirAll(filepath.Dir(full), 0o700) != nil || os.WriteFile(full, data, 0o600) != nil {
-		return
-	}
-	m.WorkspaceMediaPath = target
 }
 
 // incomingPrompt is the request a messaging run starts from.

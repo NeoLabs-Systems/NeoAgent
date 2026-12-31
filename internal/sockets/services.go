@@ -3,6 +3,8 @@ package sockets
 import (
 	"context"
 	"net/http"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/attachments"
 )
 
 // The domains the socket handlers call into. Each interface lists exactly
@@ -60,6 +62,7 @@ type SteerOptions struct {
 	Platform       string
 	ConversationID string
 	SocketID       string
+	Attachments    []attachments.Attachment
 }
 
 // RunOptions are what the web client may influence plus what the socket entry
@@ -70,6 +73,7 @@ type RunOptions struct {
 	ConversationID string
 	TriggerSource  string
 	PriorMessages  []map[string]any
+	Attachments    []attachments.Attachment
 	// Client holds only the keys clientRunOptions lets through: agentId,
 	// agent_id and conversationId of the client's options object.
 	Client map[string]any
@@ -234,6 +238,12 @@ type Services struct {
 	Integrations  Integrations
 	Memory        Memory
 	Surfaces      Surfaces
+	Attachments   Attachments
+}
+
+// Attachments knows the files a user uploaded for a message; it may be nil.
+type Attachments interface {
+	Of(ctx context.Context, userID int64, ids any) ([]attachments.Attachment, error)
 }
 
 // Surfaces answers the A2UI surfaces runs ask with.

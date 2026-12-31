@@ -5,6 +5,7 @@ import (
 	"errors"
 	"slices"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/attachments"
 	"github.com/NeoLabs-Systems/neolabs-go/publicerr"
 	"github.com/NeoLabs-Systems/neolabs-go/realtime"
 	"github.com/google/uuid"
@@ -93,6 +94,8 @@ type webMeta struct {
 	MessageID string `json:"messageId,omitempty"`
 	// A2UI is the surface answer the message is, when it is one.
 	A2UI any `json:"a2ui,omitempty"`
+	// Attachments are the files sent with the message.
+	Attachments []attachments.Attachment `json:"attachments,omitempty"`
 }
 
 type steeringMeta struct {
@@ -101,6 +104,8 @@ type steeringMeta struct {
 	AgentID   *string `json:"agentId"`
 	MessageID string  `json:"messageId,omitempty"`
 	A2UI      any     `json:"a2ui,omitempty"`
+
+	Attachments []attachments.Attachment `json:"attachments,omitempty"`
 }
 
 // surfaceAnswer turns an agent:run that answers an A2UI surface into the
@@ -123,6 +128,15 @@ func (c *client) surfaceAnswer(ctx context.Context, options map[string]any, agen
 		return "", nil, err
 	}
 	return text, meta["a2ui"], nil
+}
+
+// attached are the uploaded files a message names by their ids.
+func (c *client) attached(ctx context.Context, ids any) ([]attachments.Attachment, error) {
+	svc := c.srv.cfg.Services.Attachments
+	if svc == nil {
+		return nil, nil
+	}
+	return svc.Of(ctx, c.userID, ids)
 }
 
 // agentRun takes a message. It is acknowledged once it is stored, or once the
@@ -184,7 +198,12 @@ func (c *client) agentRun(ev *realtime.Event) {
 		fail(err)
 		return
 	}
-	if task == "" {
+	files, err := c.attached(ctx, options["attachmentIds"])
+	if err != nil {
+		fail(err)
+		return
+	}
+	if task == "" && len(files) == 0 {
 		reject("invalid task payload", "Task must be a non-empty string")
 		return
 	}
@@ -232,11 +251,11 @@ func (c *client) agentRun(ev *realtime.Event) {
 		}
 		if steered != "" {
 			queued := svc.Engine.EnqueueSteering(steered, task, SteerOptions{
-				Platform: webSource, ConversationID: conversationID, SocketID: c.sock.ID(),
+				Platform: webSource, ConversationID: conversationID, SocketID: c.sock.ID(), Attachments: files,
 			})
 			if queued {
 				if err := svc.Chat.StoreUserMessage(ctx, UserMessage{UserID: c.userID, AgentID: agentID, RunID: steered, ConversationID: conversationID, Content: task,
-					Metadata: steeringMeta{Platform: webSource, Steering: true, AgentID: nullable(agentID), MessageID: messageID, A2UI: surfaceMeta}}); err != nil {
+					Metadata: steeringMeta{Platform: webSource, Steering: true, AgentID: nullable(agentID), MessageID: messageID, A2UI: surfaceMeta, Attachments: files}}); err != nil {
 					fail(err)
 					return
 				}
@@ -251,7 +270,7 @@ func (c *client) agentRun(ev *realtime.Event) {
 			return
 		}
 		if err := svc.Chat.StoreUserMessage(ctx, UserMessage{UserID: c.userID, AgentID: agentID, ConversationID: conversationID, Content: task,
-			Metadata: webMeta{Platform: webSource, MessageID: messageID, A2UI: surfaceMeta}}); err != nil {
+			Metadata: webMeta{Platform: webSource, MessageID: messageID, A2UI: surfaceMeta, Attachments: files}}); err != nil {
 			fail(err)
 			return
 		}
@@ -261,12 +280,13 @@ func (c *client) agentRun(ev *realtime.Event) {
 			fail(err)
 			return
 		}
-		prior := priorMessages(recent, task, window)
+		prior := priorMessages(recent, attachments.Prompt(task, files), window)
 
 		runID = uuid.NewString()
 		result, err := svc.Engine.Run(ctx, c.userID, task, RunOptions{
 			RunID: runID, AgentID: agentID, ConversationID: conversationID, TriggerSource: webSource,
 			PriorMessages: prior,
+			Attachments:   files,
 			Client:        clientRunOptions(options),
 		})
 		if err != nil {

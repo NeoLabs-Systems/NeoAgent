@@ -999,11 +999,6 @@ class AppL10nEt extends AppL10n {
   }
 
   @override
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '- $arg1 ($arg2) [kohalik uri: $arg3]';
-  }
-
-  @override
   String arg1Arg2MatchingArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '$arg1 $arg2, mis vastab \"$arg3\"';
   }
@@ -6673,10 +6668,6 @@ class AppL10nEt extends AppL10n {
   String get setupWasCancelled => 'Seadistamine tühistati.';
 
   @override
-  String get sharedAttachmentsFromTheNeoagentClient =>
-      'Jagatud manused NeoAgenti kliendilt:';
-
-  @override
   String get sharedFromAnotherApp => 'Jagatud teisest rakendusest';
 
   @override
@@ -8171,10 +8162,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get useTheServerOnThisComputer => 'Kasutage selles arvutis serverit';
-
-  @override
-  String get useTheseForContextIfA =>
-      'Kasutage neid konteksti jaoks. Kui kohalikule URI-le pole serverist otse juurdepääs, paluge mul esitada fail juurdepääsetava tööruumi kaudu.';
 
   @override
   String get useTlsFromTheStartOf =>

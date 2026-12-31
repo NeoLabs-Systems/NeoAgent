@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [vietējais uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} atbilst “{arg3}”",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Iestatīšanas informācija",
   "setupRequired": "Nepieciešama iestatīšana",
   "setupWasCancelled": "Iestatīšana tika atcelta.",
-  "sharedAttachmentsFromTheNeoagentClient": "Koplietotie pielikumi no NeoAgent klienta:",
   "sharedFromAnotherApp": "Kopīgots no citas lietotnes",
   "sharedProviderKeysAreConfiguredOn": "Koplietotās pakalpojumu sniedzēja atslēgas ir konfigurētas serverī. Lai tā vietā izmantotu savu API atslēgu vai pielāgotu galapunktu, atveriet sadaļu Papildu → Atnesiet savu atslēgu.",
   "sharedWithTheNeoagentChatAnd": "Kopīgots ar NeoAgent tērzēšanu un tās atmiņu.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Izmantojiet serveri šajā datorā",
-  "useTheseForContextIfA": "Izmantojiet tos kontekstam. Ja vietējais URI nav tieši pieejams no servera, lūdziet man nodrošināt failu, izmantojot pieejamu darbvietu.",
   "useTlsFromTheStartOf": "Izmantojiet TLS no savienojuma sākuma, parasti portā 465.",
   "useYourOwnApiKeyFor": "Izmantojiet savu API atslēgu pakalpojumu sniedzējam vai pievienojiet pielāgotu ",
   "usedByEveryAccountOnThis": "To izmanto katrs šī servera konts, kuram nav atslēgas ",

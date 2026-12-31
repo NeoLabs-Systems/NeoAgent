@@ -999,11 +999,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '- $arg1 ($arg2) [uri local: $arg3]';
-  }
-
-  @override
   String arg1Arg2MatchingArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '$arg1 $arg2 se potrivește cu „$arg3”';
   }
@@ -6694,10 +6689,6 @@ class AppL10nRo extends AppL10n {
   String get setupWasCancelled => 'Configurarea a fost anulată.';
 
   @override
-  String get sharedAttachmentsFromTheNeoagentClient =>
-      'Atașamente partajate de la clientul NeoAgent:';
-
-  @override
   String get sharedFromAnotherApp => 'Partajat din altă aplicație';
 
   @override
@@ -8205,10 +8196,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get useTheServerOnThisComputer =>
       'Utilizați serverul de pe acest computer';
-
-  @override
-  String get useTheseForContextIfA =>
-      'Folosiți-le pentru context. Dacă un URI local nu este accesibil direct de pe server, cereți-mi să furnizez fișierul printr-un spațiu de lucru accesibil.';
 
   @override
   String get useTlsFromTheStartOf =>

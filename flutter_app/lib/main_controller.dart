@@ -8249,32 +8249,15 @@ class NeoAgentController extends ChangeNotifier {
     _pendingSharedChatAttachments = const <SharedChatAttachment>[];
   }
 
-  String _taskWithSharedAttachments(
-    String task,
-    List<SharedChatAttachment> attachments,
-  ) {
-    final base = task.trim();
-    if (attachments.isEmpty) {
-      return base;
-    }
-    final lines = attachments
-        .map((item) {
-          final type = item.mimeType.trim().isEmpty
-              ? 'unknown'
-              : item.mimeType.trim();
-          return appStrings.arg1Arg2LocalUriArg3(item.name, type, item.uri);
-        })
-        .join('\n');
-    final attachmentBlock = [
-      appStrings.sharedAttachmentsFromTheNeoagentClient,
-      lines,
-      appStrings.useTheseForContextIfA,
-    ].join('\n');
-    if (base.isEmpty) {
-      return attachmentBlock;
-    }
-    return '$base\n\n$attachmentBlock';
-  }
+  /// Brings a file of this device to the server.
+  Future<SharedChatAttachment> uploadAttachment(SharedChatAttachment file) async =>
+      SharedChatAttachment.fromJson(
+        await _backendClient.uploadAttachment(
+          backendUrl,
+          filename: file.name,
+          bytes: file.bytes ?? await readDeviceFile(file.uri),
+        ),
+      );
 
   void openVoiceAssistantSurface() {
     setSelectedSection(AppSection.voiceAssistant);

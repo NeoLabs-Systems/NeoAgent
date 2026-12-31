@@ -12,6 +12,7 @@ import (
 
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
+	"github.com/NeoLabs-Systems/neoagent/internal/attachments"
 	"github.com/NeoLabs-Systems/neoagent/internal/runledger"
 	"github.com/google/uuid"
 
@@ -34,7 +35,9 @@ type APIDeps struct {
 	// RecentMessages is the end of a chat, as many messages as window says.
 	RecentMessages func(ctx context.Context, userID int64, agentID, conversationID string) (recent []map[string]any, window int, err error)
 	// StoreUserMessage adds what the user wrote to a chat.
-	StoreUserMessage func(ctx context.Context, userID int64, agentID, conversationID, content string) error
+	StoreUserMessage func(ctx context.Context, userID int64, agentID, conversationID, content string, files []attachments.Attachment) error
+	// Attachments are the uploaded files a message names by their ids.
+	Attachments func(ctx context.Context, userID int64, ids any) ([]attachments.Attachment, error)
 }
 
 // API serves the run routes under /api/agents.
@@ -122,8 +125,14 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 	body := readJSON(r)
 	options := dyn.Obj(body["options"])
 	agentID := a.agentFromRequest(r, userID, options)
+	ctx := r.Context()
+	files, err := a.deps.Attachments(ctx, userID, options["attachmentIds"])
+	if err != nil {
+		httpx.WriteJSON(w, a.errorStatus(err), map[string]any{"error": a.sanitize(err), "code": publicErrorCode(err)})
+		return
+	}
 	task, ok := body["task"].(string)
-	if !ok || task == "" {
+	if !ok || task == "" && len(files) == 0 {
 		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Task must be a non-empty string"})
 		return
 	}
@@ -131,9 +140,7 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 		httpx.WriteJSON(w, http.StatusBadRequest, map[string]any{"error": "Task exceeds maximum length of 50,000 characters"})
 		return
 	}
-	ctx := r.Context()
 	conversationID := fmtAny(options["conversationId"])
-	var err error
 	if conversationID != "" {
 		var owner string
 		owner, err = a.deps.OwnedConversation(ctx, userID, conversationID)
@@ -158,16 +165,17 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 			return
 		}
 	}
-	if err := a.deps.StoreUserMessage(ctx, userID, agentID, conversationID, task); err != nil {
+	if err := a.deps.StoreUserMessage(ctx, userID, agentID, conversationID, task, files); err != nil {
 		a.e.log.Error("Could not store a chat message", "error", err)
 	}
+	prompt := attachments.Prompt(task, files)
 	var prior []map[string]any
 	if a.deps.RecentMessages != nil {
 		recent, window, err := a.deps.RecentMessages(ctx, userID, agentID, conversationID)
 		if err == nil {
 			last := -1
 			for i, m := range recent {
-				if m["role"] == "user" && m["content"] == task {
+				if m["role"] == "user" && m["content"] == prompt {
 					last = i
 				}
 			}
@@ -190,8 +198,10 @@ func (a *API) handleRun(w http.ResponseWriter, r *http.Request, userID int64) {
 	if deviceTarget == "" && opts != nil {
 		deviceTarget = strings.TrimSpace(dyn.Str(opts["deviceTarget"]))
 	}
-	result, err := a.e.Run(ctx, userID, task, Options{
+	result, err := a.e.Run(ctx, userID, prompt, Options{
+		Title:   attachments.Subject(task, files),
 		AgentID: agentID, ConversationID: conversationID,
+		MediaAttachments: Pictures(files), Context: RunContext{RawUserMessage: task},
 		DeviceTarget: deviceTarget, OriginDeviceID: originDeviceID,
 		PriorMessages: messagesFromRows(prior),
 	})

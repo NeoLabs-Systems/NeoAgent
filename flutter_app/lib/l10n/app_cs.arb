@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [místní adresa: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} odpovídající „{arg3}“",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Podrobnosti nastavení",
   "setupRequired": "Je vyžadováno nastavení",
   "setupWasCancelled": "Nastavení bylo zrušeno.",
-  "sharedAttachmentsFromTheNeoagentClient": "Sdílené přílohy z klienta NeoAgent:",
   "sharedFromAnotherApp": "Sdíleno z jiné aplikace",
   "sharedProviderKeysAreConfiguredOn": "Sdílené klíče poskytovatele jsou nakonfigurovány na serveru. Chcete-li místo toho použít vlastní klíč API nebo vlastní koncový bod, přejděte na Rozšířené → Přinést vlastní klíč.",
   "sharedWithTheNeoagentChatAnd": "Sdíleno s chatem NeoAgent a jeho pamětí.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Použijte server na tomto počítači",
-  "useTheseForContextIfA": "Použijte je pro kontext. Pokud místní identifikátor URI není přímo přístupný ze serveru, požádejte mě o poskytnutí souboru prostřednictvím přístupného pracovního prostoru.",
   "useTlsFromTheStartOf": "Používejte TLS od začátku připojení, obvykle na portu 465.",
   "useYourOwnApiKeyFor": "Použijte svůj vlastní klíč API pro poskytovatele nebo připojte vlastní ",
   "usedByEveryAccountOnThis": "Používá každý účet na tomto serveru, který nemá žádný klíč ",

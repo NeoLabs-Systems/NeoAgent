@@ -1002,11 +1002,6 @@ class AppL10nCs extends AppL10n {
   }
 
   @override
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '- $arg1 ($arg2) [místní adresa: $arg3]';
-  }
-
-  @override
   String arg1Arg2MatchingArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '$arg1 $arg2 odpovídající „$arg3“';
   }
@@ -6671,10 +6666,6 @@ class AppL10nCs extends AppL10n {
   String get setupWasCancelled => 'Nastavení bylo zrušeno.';
 
   @override
-  String get sharedAttachmentsFromTheNeoagentClient =>
-      'Sdílené přílohy z klienta NeoAgent:';
-
-  @override
   String get sharedFromAnotherApp => 'Sdíleno z jiné aplikace';
 
   @override
@@ -8173,10 +8164,6 @@ class AppL10nCs extends AppL10n {
 
   @override
   String get useTheServerOnThisComputer => 'Použijte server na tomto počítači';
-
-  @override
-  String get useTheseForContextIfA =>
-      'Použijte je pro kontext. Pokud místní identifikátor URI není přímo přístupný ze serveru, požádejte mě o poskytnutí souboru prostřednictvím přístupného pracovního prostoru.';
 
   @override
   String get useTlsFromTheStartOf =>

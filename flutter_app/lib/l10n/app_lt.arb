@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "– {arg1} ({arg2}) [vietinis adresas: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} atitinka „{arg3}“",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Išsami sąrankos informacija",
   "setupRequired": "Reikalinga sąranka",
   "setupWasCancelled": "Sąranka buvo atšaukta.",
-  "sharedAttachmentsFromTheNeoagentClient": "Bendrinami NeoAgent kliento priedai:",
   "sharedFromAnotherApp": "Bendrinama iš kitos programos",
   "sharedProviderKeysAreConfiguredOn": "Bendrinami teikėjo raktai sukonfigūruoti serveryje. Jei norite naudoti savo API raktą arba pasirinktinį galinį tašką, eikite į Išplėstinė → Atsineškite savo raktą.",
   "sharedWithTheNeoagentChatAnd": "Bendrinamas su NeoAgent pokalbiu ir jo atmintimi.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Naudokite serverį šiame kompiuteryje",
-  "useTheseForContextIfA": "Naudokite juos kontekstui. Jei vietinis URI nėra tiesiogiai pasiekiamas iš serverio, paprašykite manęs pateikti failą per prieinamą darbo sritį.",
   "useTlsFromTheStartOf": "Naudokite TLS nuo ryšio pradžios, paprastai 465 prievade.",
   "useYourOwnApiKeyFor": "Teikėjui naudokite savo API raktą arba prijunkite pasirinktinį ",
   "usedByEveryAccountOnThis": "Naudojama kiekvienoje šio serverio paskyroje, kuri neturi rakto ",

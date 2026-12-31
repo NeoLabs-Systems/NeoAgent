@@ -2504,10 +2504,10 @@ class ChatEntry {
 
   /// What the user attached in this app.
   List<SharedChatAttachment> get sharedAttachments => <SharedChatAttachment>[
-    if (metadata['sharedAttachments'] case final List<dynamic> items)
+    if (metadata['attachments'] case final List<dynamic> items)
       for (final item in items.whereType<Map<dynamic, dynamic>>())
         SharedChatAttachment.fromJson(item),
-  ].where((item) => item.isValid).toList(growable: false);
+  ].where((item) => item.isUploaded).toList(growable: false);
 
   /// Set on a message an agent wrote as the result of a task another agent
   /// handed it.
@@ -2571,17 +2571,22 @@ class ChatEntry {
   );
 }
 
+/// A file of a chat message: one of this device until it is uploaded, then one
+/// the server has.
 class SharedChatAttachment {
   const SharedChatAttachment({
+    this.id = '',
     required this.uri,
     required this.name,
     required this.mimeType,
     this.sizeBytes,
     this.source = 'share_intent',
+    this.bytes,
   });
 
   factory SharedChatAttachment.fromJson(Map<dynamic, dynamic> json) {
     return SharedChatAttachment(
+      id: json['id']?.toString() ?? '',
       uri: json['uri']?.toString() ?? '',
       name: json['name']?.toString() ?? 'Attachment',
       mimeType:
@@ -2595,14 +2600,22 @@ class SharedChatAttachment {
     );
   }
 
+  /// What the server calls it, empty until it is there.
+  final String id;
+
+  /// Where it is: on this device, or once uploaded on the server.
   final String uri;
   final String name;
   final String mimeType;
   final int? sizeBytes;
   final String source;
 
+  /// The content, when it is not in a file of this device.
+  final Uint8List? bytes;
+
   Map<String, dynamic> toJson() {
     return <String, dynamic>{
+      'id': id,
       'uri': uri,
       'name': name,
       'mimeType': mimeType,
@@ -2611,7 +2624,8 @@ class SharedChatAttachment {
     };
   }
 
-  bool get isValid => uri.trim().isNotEmpty;
+  bool get isValid => uri.trim().isNotEmpty || bytes != null;
+  bool get isUploaded => id.isNotEmpty;
 }
 
 class AgentProfile {

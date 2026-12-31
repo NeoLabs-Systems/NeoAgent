@@ -1714,12 +1714,6 @@ abstract class AppL10n {
   /// **'{arg1} · {arg2} chars'**
   String arg1Arg2Chars(Object? arg1, Object? arg2);
 
-  /// No description provided for @arg1Arg2LocalUriArg3.
-  ///
-  /// In en, this message translates to:
-  /// **'- {arg1} ({arg2}) [local uri: {arg3}]'**
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3);
-
   /// No description provided for @arg1Arg2MatchingArg3.
   ///
   /// In en, this message translates to:
@@ -11170,12 +11164,6 @@ abstract class AppL10n {
   /// **'Setup was cancelled.'**
   String get setupWasCancelled;
 
-  /// No description provided for @sharedAttachmentsFromTheNeoagentClient.
-  ///
-  /// In en, this message translates to:
-  /// **'Shared attachments from the NeoAgent client:'**
-  String get sharedAttachmentsFromTheNeoagentClient;
-
   /// No description provided for @sharedFromAnotherApp.
   ///
   /// In en, this message translates to:
@@ -13629,12 +13617,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Use the server on this computer'**
   String get useTheServerOnThisComputer;
-
-  /// No description provided for @useTheseForContextIfA.
-  ///
-  /// In en, this message translates to:
-  /// **'Use these for context. If a local URI is not directly accessible from the server, ask me to provide the file through an accessible workspace.'**
-  String get useTheseForContextIfA;
 
   /// No description provided for @useTlsFromTheStartOf.
   ///

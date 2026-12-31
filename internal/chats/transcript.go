@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+
+	"github.com/NeoLabs-Systems/neoagent/internal/attachments"
 )
 
 // ofChat is the condition for the rows h of conversation_history that are a
@@ -87,18 +89,22 @@ func (s *Service) AddReply(ctx context.Context, e Entry) error {
 
 // Recent is the end of a chat, oldest message first.
 func (s *Service) Recent(ctx context.Context, userID int64, id string, limit int) (recent []map[string]any, err error) {
-	rows, err := s.DB.R.QueryContext(ctx, `SELECT h.role, COALESCE(h.content, '') FROM conversation_history h WHERE `+ofChat+`
+	rows, err := s.DB.R.QueryContext(ctx, `SELECT h.role, COALESCE(h.content, ''), COALESCE(json_extract(h.metadata, '$.attachments'), '[]') FROM conversation_history h WHERE `+ofChat+`
 		ORDER BY h.created_at DESC, h.id DESC LIMIT @limit`, sql.Named("userId", userID), sql.Named("chatId", id), sql.Named("limit", limit))
 	if err != nil {
 		return nil, err
 	}
 	defer rows.Close()
 	for rows.Next() {
-		var role, content string
-		if err := rows.Scan(&role, &content); err != nil {
+		var role, content, attached string
+		if err := rows.Scan(&role, &content, &attached); err != nil {
 			return nil, err
 		}
-		recent = append([]map[string]any{{"role": role, "content": content}}, recent...)
+		var files []attachments.Attachment
+		if err := json.Unmarshal([]byte(attached), &files); err != nil {
+			return nil, err
+		}
+		recent = append([]map[string]any{{"role": role, "content": attachments.Prompt(content, files)}}, recent...)
 	}
 	return recent, rows.Err()
 }

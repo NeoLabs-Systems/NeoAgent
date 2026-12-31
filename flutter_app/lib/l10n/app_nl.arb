@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [lokale uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} passend bij “{arg3}”",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Instellingsdetails",
   "setupRequired": "Installatie vereist",
   "setupWasCancelled": "Het instellen is geannuleerd.",
-  "sharedAttachmentsFromTheNeoagentClient": "Gedeelde bijlagen van de NeoAgent-client:",
   "sharedFromAnotherApp": "Gedeeld vanuit een andere app",
   "sharedProviderKeysAreConfiguredOn": "Gedeelde providersleutels worden op de server geconfigureerd. Als u in plaats daarvan uw eigen API-sleutel of een aangepast eindpunt wilt gebruiken, gaat u naar Geavanceerd → Breng uw eigen sleutel mee.",
   "sharedWithTheNeoagentChatAnd": "Gedeeld met de NeoAgent-chat en het geheugen ervan.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Gebruik de server op deze computer",
-  "useTheseForContextIfA": "Gebruik deze voor context. Als een lokale URI niet rechtstreeks toegankelijk is vanaf de server, vraag mij dan om het bestand aan te leveren via een toegankelijke werkruimte.",
   "useTlsFromTheStartOf": "Gebruik TLS vanaf het begin van de verbinding, meestal op poort 465.",
   "useYourOwnApiKeyFor": "Gebruik uw eigen API-sleutel voor een provider, of koppel een aangepaste ",
   "usedByEveryAccountOnThis": "Wordt gebruikt door elk account op deze server dat geen sleutel heeft ",

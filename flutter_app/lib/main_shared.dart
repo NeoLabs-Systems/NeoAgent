@@ -1197,7 +1197,8 @@ class _ChatBubble extends StatelessWidget {
                               : null,
                           fallback: _messageMarkdown(isUser),
                         )
-                      else
+                      else if (entry.content.isNotEmpty ||
+                          sharedAttachments.isEmpty)
                         _messageMarkdown(isUser),
                       if (appLinks.isNotEmpty) ...<Widget>[
                         const SizedBox(height: 12),
@@ -1207,7 +1208,7 @@ class _ChatBubble extends StatelessWidget {
                         ),
                       ],
                       if (sharedAttachments.isNotEmpty) ...<Widget>[
-                        const SizedBox(height: 10),
+                        if (entry.content.isNotEmpty) const SizedBox(height: 10),
                         _SharedAttachmentChipWrap(
                           attachments: sharedAttachments,
                           isUser: isUser,

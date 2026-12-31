@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [τοπική διεύθυνση: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} που ταιριάζει με \"{arg3}\"",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Λεπτομέρειες ρύθμισης",
   "setupRequired": "Απαιτείται ρύθμιση",
   "setupWasCancelled": "Η ρύθμιση ακυρώθηκε.",
-  "sharedAttachmentsFromTheNeoagentClient": "Κοινόχρηστα συνημμένα από τον πελάτη NeoAgent:",
   "sharedFromAnotherApp": "Κοινή χρήση από άλλη εφαρμογή",
   "sharedProviderKeysAreConfiguredOn": "Τα κοινόχρηστα κλειδιά παρόχου έχουν ρυθμιστεί στον διακομιστή. Για να χρησιμοποιήσετε το δικό σας κλειδί API ή ένα προσαρμοσμένο τελικό σημείο, μεταβείτε στην ενότητα Για προχωρημένους → Φέρτε το δικό σας κλειδί.",
   "sharedWithTheNeoagentChatAnd": "Κοινή χρήση με τη συνομιλία NeoAgent και τη μνήμη της.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Χρησιμοποιήστε το διακομιστή σε αυτόν τον υπολογιστή",
-  "useTheseForContextIfA": "Χρησιμοποιήστε αυτά για το πλαίσιο. Εάν ένα τοπικό URI δεν είναι άμεσα προσβάσιμο από τον διακομιστή, ζητήστε μου να παράσχω το αρχείο μέσω ενός προσβάσιμου χώρου εργασίας.",
   "useTlsFromTheStartOf": "Χρησιμοποιήστε το TLS από την αρχή της σύνδεσης, συνήθως στη θύρα 465.",
   "useYourOwnApiKeyFor": "Χρησιμοποιήστε το δικό σας κλειδί API για έναν πάροχο ή συνδέστε ένα προσαρμοσμένο ",
   "usedByEveryAccountOnThis": "Χρησιμοποιείται από κάθε λογαριασμό σε αυτόν τον διακομιστή που δεν έχει κλειδί ",

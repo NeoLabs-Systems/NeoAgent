@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [kohalik uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2}, mis vastab \"{arg3}\"",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Seadistuse üksikasjad",
   "setupRequired": "Seadistamine on vajalik",
   "setupWasCancelled": "Seadistamine tühistati.",
-  "sharedAttachmentsFromTheNeoagentClient": "Jagatud manused NeoAgenti kliendilt:",
   "sharedFromAnotherApp": "Jagatud teisest rakendusest",
   "sharedProviderKeysAreConfiguredOn": "Jagatud pakkuja võtmed on serveris konfigureeritud. Selle asemel oma API-võtme või kohandatud lõpp-punkti kasutamiseks avage Täpsem → Tooge oma võti.",
   "sharedWithTheNeoagentChatAnd": "Jagatud NeoAgenti vestluse ja selle mäluga.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Kasutage selles arvutis serverit",
-  "useTheseForContextIfA": "Kasutage neid konteksti jaoks. Kui kohalikule URI-le pole serverist otse juurdepääs, paluge mul esitada fail juurdepääsetava tööruumi kaudu.",
   "useTlsFromTheStartOf": "Kasutage TLS-i ühenduse algusest peale, tavaliselt pordis 465.",
   "useYourOwnApiKeyFor": "Kasutage teenusepakkuja jaoks oma API-võtit või ühendage kohandatud võti ",
   "usedByEveryAccountOnThis": "Seda kasutavad kõik selle serveri kontod, millel pole võtit ",

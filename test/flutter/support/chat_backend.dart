@@ -10,7 +10,8 @@ import 'package:socket_io_client/socket_io_client.dart' as io;
 
 /// A task a chat sent, waiting for its answer.
 class SentTask {
-  SentTask(this.task, this.agentId, this.conversationId);
+  SentTask(this.task, this.agentId, this.conversationId, this.attachmentIds);
+  final List<String> attachmentIds;
   final String task;
   final String? agentId;
   final String? conversationId;
@@ -114,6 +115,27 @@ class ChatBackend extends BackendClient {
     'hasMore': false,
   };
 
+  /// The files uploaded, by name; [uploadError] refuses them.
+  final Map<String, Uint8List> uploads = <String, Uint8List>{};
+  Object? uploadError;
+
+  @override
+  Future<Map<String, dynamic>> uploadAttachment(
+    String baseUrl, {
+    required String filename,
+    required Uint8List bytes,
+  }) async {
+    if (uploadError case final error?) throw error;
+    uploads[filename] = bytes;
+    return <String, dynamic>{
+      'id': 'file-${uploads.length}',
+      'uri': '/api/artifacts/file-${uploads.length}/content',
+      'name': filename,
+      'mimeType': 'image/png',
+      'sizeBytes': bytes.length,
+    };
+  }
+
   @override
   Future<Map<String, dynamic>> runTask(
     String baseUrl,
@@ -121,8 +143,9 @@ class ChatBackend extends BackendClient {
     String? agentId,
     String? conversationId,
     String? originDeviceId,
+    List<String> attachmentIds = const <String>[],
   }) {
-    final call = SentTask(task, agentId, conversationId);
+    final call = SentTask(task, agentId, conversationId, attachmentIds);
     sent.add(call);
     return call._reply.future;
   }

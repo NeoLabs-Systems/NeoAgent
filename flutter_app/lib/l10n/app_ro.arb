@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [uri local: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} se potrivește cu „{arg3}”",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Detalii de configurare",
   "setupRequired": "Configurare necesară",
   "setupWasCancelled": "Configurarea a fost anulată.",
-  "sharedAttachmentsFromTheNeoagentClient": "Atașamente partajate de la clientul NeoAgent:",
   "sharedFromAnotherApp": "Partajat din altă aplicație",
   "sharedProviderKeysAreConfiguredOn": "Cheile de furnizor partajate sunt configurate pe server. Pentru a utiliza propria cheie API sau un punct final personalizat, accesați Avansat → Aduceți propria cheie.",
   "sharedWithTheNeoagentChatAnd": "Partajat cu chat-ul NeoAgent și memoria acestuia.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Utilizați serverul de pe acest computer",
-  "useTheseForContextIfA": "Folosiți-le pentru context. Dacă un URI local nu este accesibil direct de pe server, cereți-mi să furnizez fișierul printr-un spațiu de lucru accesibil.",
   "useTlsFromTheStartOf": "Utilizați TLS de la începutul conexiunii, de obicei pe portul 465.",
   "useYourOwnApiKeyFor": "Utilizați propria cheie API pentru un furnizor sau conectați o cheie personalizată ",
   "usedByEveryAccountOnThis": "Folosit de fiecare cont de pe acest server care nu are cheie ",

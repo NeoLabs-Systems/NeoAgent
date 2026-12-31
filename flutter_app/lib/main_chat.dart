@@ -374,19 +374,46 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
               : file.path?.trim().isNotEmpty == true,
         )
         .map(
-          (file) => SharedChatAttachment(
-            uri: kIsWeb ? file.name : file.path!,
-            name: file.name,
-            mimeType: _mimeTypeForFileName(file.name),
+          (file) => _localAttachment(
+            file.name,
+            path: kIsWeb ? null : file.path,
+            bytes: kIsWeb ? file.bytes : null,
             sizeBytes: file.size,
-            source: 'file_picker',
           ),
         )
-        .where((item) => item.isValid)
         .toList(growable: false);
-    if (attachments.isEmpty) {
-      return;
-    }
+    _addAttachments(attachments);
+  }
+
+  void _attachPasted(List<PastedFile> files) => _addAttachments(
+    files
+        .map(
+          (file) => _localAttachment(
+            file.name,
+            path: file.path,
+            bytes: file.bytes,
+            sizeBytes: file.bytes?.length,
+          ),
+        )
+        .toList(growable: false),
+  );
+
+  SharedChatAttachment _localAttachment(
+    String name, {
+    String? path,
+    Uint8List? bytes,
+    int? sizeBytes,
+  }) => SharedChatAttachment(
+    uri: path ?? '',
+    name: name,
+    mimeType: _mimeTypeForFileName(name),
+    sizeBytes: sizeBytes,
+    source: 'device',
+    bytes: bytes,
+  );
+
+  void _addAttachments(List<SharedChatAttachment> attachments) {
+    if (!mounted || attachments.isEmpty) return;
     setState(() {
       _pendingSharedAttachments = <SharedChatAttachment>[
         ..._pendingSharedAttachments,
@@ -395,6 +422,25 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     });
     if (_stickToBottom) {
       _scheduleScrollToBottom();
+    }
+  }
+
+  /// Uploads what the next message brings along. Files added or removed
+  /// meanwhile count, and what is uploaded stays so when another one fails.
+  Future<void> _uploadAttachments() async {
+    while (mounted) {
+      final next = _pendingSharedAttachments
+          .where((item) => !item.isUploaded)
+          .firstOrNull;
+      if (next == null) return;
+      final uploaded = await widget.controller.uploadAttachment(next);
+      if (!mounted) return;
+      setState(() {
+        _pendingSharedAttachments = <SharedChatAttachment>[
+          for (final item in _pendingSharedAttachments)
+            identical(item, next) ? uploaded : item,
+        ];
+      });
     }
   }
 
@@ -880,16 +926,20 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
     ];
 
     Future<void> sendComposerMessage() async {
-      final task = _composerController.text;
-      if ((task.trim().isEmpty && _pendingSharedAttachments.isEmpty) ||
+      if ((_composerController.text.trim().isEmpty &&
+              _pendingSharedAttachments.isEmpty) ||
           _isSendingChatMessage) {
         return;
       }
       setState(() {
         _isSendingChatMessage = true;
       });
-      final outgoingAttachments = _pendingSharedAttachments;
       try {
+        await _uploadAttachments();
+        // Another chat was opened meanwhile: the message waits as a draft.
+        if (!mounted) return;
+        final task = _composerController.text;
+        final outgoingAttachments = _pendingSharedAttachments;
         if (_view.edit case final edit?) {
           await controller.rewindTo(edit.entry);
           if (!mounted) {
@@ -908,7 +958,8 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
           sharedAttachments: outgoingAttachments,
         );
       } catch (error) {
-        // The chat could not go back; the text is still in the composer.
+        // A file did not get through or the chat could not go back; the message
+        // is still in the composer.
         if (!context.mounted) return;
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(controller.friendlyErrorMessage(error))),
@@ -1082,28 +1133,32 @@ class _ChatPanelState extends State<ChatPanel> with WidgetsBindingObserver {
                               onSend: _isSendingChatMessage
                                   ? null
                                   : sendComposerMessage,
-                              child: TextField(
-                                controller: _composerController,
+                              child: PasteFiles(
                                 focusNode: _composerFocus,
-                                // A new chat is there to be typed into; on a
-                                // phone the keyboard waits for a tap.
-                                autofocus:
-                                    room == null &&
-                                    controller.openChat.isNew &&
-                                    _hasSidebar(context),
-                                minLines: 1,
-                                maxLines: 6,
-                                keyboardType: TextInputType.multiline,
-                                textInputAction: TextInputAction.newline,
-                                decoration: InputDecoration(
-                                  hintText: controller.chatComposerHint,
-                                  isDense: true,
-                                  filled: false,
-                                  border: InputBorder.none,
-                                  enabledBorder: InputBorder.none,
-                                  focusedBorder: InputBorder.none,
-                                  contentPadding: const EdgeInsets.symmetric(
-                                    vertical: 10,
+                                onFiles: room == null ? _attachPasted : null,
+                                child: TextField(
+                                  controller: _composerController,
+                                  focusNode: _composerFocus,
+                                  // A new chat is there to be typed into; on a
+                                  // phone the keyboard waits for a tap.
+                                  autofocus:
+                                      room == null &&
+                                      controller.openChat.isNew &&
+                                      _hasSidebar(context),
+                                  minLines: 1,
+                                  maxLines: 6,
+                                  keyboardType: TextInputType.multiline,
+                                  textInputAction: TextInputAction.newline,
+                                  decoration: InputDecoration(
+                                    hintText: controller.chatComposerHint,
+                                    isDense: true,
+                                    filled: false,
+                                    border: InputBorder.none,
+                                    enabledBorder: InputBorder.none,
+                                    focusedBorder: InputBorder.none,
+                                    contentPadding: const EdgeInsets.symmetric(
+                                      vertical: 10,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -1378,6 +1433,9 @@ class _SharedAttachmentTray extends StatelessWidget {
   final void Function(int index) onRemoveAt;
   final VoidCallback onClear;
 
+  Widget _mimeIcon(String mime) =>
+      Icon(_iconForMime(mime), size: 14, color: _textSecondary);
+
   IconData _iconForMime(String mime) {
     final normalized = mime.toLowerCase();
     if (normalized.startsWith('image/')) return Icons.image_outlined;
@@ -1402,11 +1460,15 @@ class _SharedAttachmentTray extends StatelessWidget {
         children: <Widget>[
           Row(
             children: <Widget>[
-              Icon(Icons.forward_to_inbox_outlined, size: 15, color: _info),
+              Icon(Icons.attach_file_rounded, size: 15, color: _info),
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  appStrings.sharedFromAnotherApp,
+                  attachments.any(
+                        (item) => item.source.endsWith('share_intent'),
+                      )
+                      ? appStrings.sharedFromAnotherApp
+                      : appStrings.files,
                   style: TextStyle(
                     color: _textPrimary,
                     fontSize: 12,
@@ -1439,11 +1501,22 @@ class _SharedAttachmentTray extends StatelessWidget {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Icon(
-                          _iconForMime(item.mimeType),
-                          size: 14,
-                          color: _textSecondary,
-                        ),
+                        if (item.bytes case final bytes?
+                            when item.mimeType.startsWith('image/'))
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(6),
+                            child: Image.memory(
+                              bytes,
+                              width: 32,
+                              height: 32,
+                              cacheHeight: 96,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) =>
+                                  _mimeIcon(item.mimeType),
+                            ),
+                          )
+                        else
+                          _mimeIcon(item.mimeType),
                         const SizedBox(width: 6),
                         ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 170),

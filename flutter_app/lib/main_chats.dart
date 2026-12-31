@@ -397,6 +397,7 @@ extension NeoAgentChats on NeoAgentController {
 
   // ── Sending ──
 
+  /// Sends a message, and with it files that are already uploaded.
   Future<void> sendMessage(
     String task, {
     List<SharedChatAttachment> sharedAttachments =
@@ -409,31 +410,30 @@ extension NeoAgentChats on NeoAgentController {
     final chat = openChat;
     final trimmed = task.trim();
     final attachments = sharedAttachments
-        .where((item) => item.isValid)
+        .where((item) => item.isUploaded)
         .toList(growable: false);
-    final outgoingTask = _taskWithSharedAttachments(trimmed, attachments);
+    final attachmentIds = <String>[for (final item in attachments) item.id];
     final connected = _socket != null && socketConnected;
     final addressed = connected ? addressedRun : null;
     final canSteerLiveRun = chat.sending && connected;
-    if (outgoingTask.isEmpty || (chat.sending && !canSteerLiveRun)) return;
+    if ((trimmed.isEmpty && attachments.isEmpty) ||
+        (chat.sending && !canSteerLiveRun)) {
+      return;
+    }
     final messageId = _randomId();
     chat.messages = <ChatEntry>[
       ...chat.messages,
       ChatEntry(
         id: '',
         role: 'user',
-        content: trimmed.isNotEmpty
-            ? trimmed
-            : (attachments.isNotEmpty
-                  ? 'Sent shared attachments from mobile app.'
-                  : outgoingTask),
+        content: trimmed,
         platform: 'flutter',
         createdAt: DateTime.now(),
         runId: addressed?.runId,
         metadata: <String, dynamic>{
           'messageId': messageId,
           if (attachments.isNotEmpty)
-            'sharedAttachments': attachments
+            'attachments': attachments
                 .map((item) => item.toJson())
                 .toList(growable: false),
         },
@@ -442,7 +442,9 @@ extension NeoAgentChats on NeoAgentController {
     errorMessage = null;
     aiModelsUnavailable = false;
     chat.view.addressedRunId = null;
-    if (!canSteerLiveRun && addressed == null) chat.startSending(outgoingTask);
+    if (!canSteerLiveRun && addressed == null) {
+      chat.startSending(trimmed.ifEmpty(attachments.firstOrNull?.name ?? ''));
+    }
     _notify();
 
     var sentOverSocket = false;
@@ -452,17 +454,21 @@ extension NeoAgentChats on NeoAgentController {
         _emitRun(
           chat,
           messageId,
-          outgoingTask,
-          options: <String, dynamic>{'steerRunId': ?addressed?.runId},
+          trimmed,
+          options: <String, dynamic>{
+            'steerRunId': ?addressed?.runId,
+            if (attachmentIds.isNotEmpty) 'attachmentIds': attachmentIds,
+          },
         );
         sentOverSocket = true;
         return;
       }
       final response = await _backendClient.runTask(
         backendUrl,
-        outgoingTask,
+        trimmed,
         agentId: chat.agentId,
         conversationId: chat.id,
+        attachmentIds: attachmentIds,
         originDeviceId: _originDeviceId,
       );
       chat

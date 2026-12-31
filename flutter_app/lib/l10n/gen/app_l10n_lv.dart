@@ -1002,11 +1002,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String arg1Arg2LocalUriArg3(Object? arg1, Object? arg2, Object? arg3) {
-    return '- $arg1 ($arg2) [vietējais uri: $arg3]';
-  }
-
-  @override
   String arg1Arg2MatchingArg3(Object? arg1, Object? arg2, Object? arg3) {
     return '$arg1 $arg2 atbilst “$arg3”';
   }
@@ -6679,10 +6674,6 @@ class AppL10nLv extends AppL10n {
   String get setupWasCancelled => 'Iestatīšana tika atcelta.';
 
   @override
-  String get sharedAttachmentsFromTheNeoagentClient =>
-      'Koplietotie pielikumi no NeoAgent klienta:';
-
-  @override
   String get sharedFromAnotherApp => 'Kopīgots no citas lietotnes';
 
   @override
@@ -8182,10 +8173,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get useTheServerOnThisComputer => 'Izmantojiet serveri šajā datorā';
-
-  @override
-  String get useTheseForContextIfA =>
-      'Izmantojiet tos kontekstam. Ja vietējais URI nav tieši pieejams no servera, lūdziet man nodrošināt failu, izmantojot pieejamu darbvietu.';
 
   @override
   String get useTlsFromTheStartOf =>

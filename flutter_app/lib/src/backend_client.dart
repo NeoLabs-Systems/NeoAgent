@@ -1044,6 +1044,7 @@ class BackendClient {
     String? agentId,
     String? conversationId,
     String? originDeviceId,
+    List<String> attachmentIds = const <String>[],
   }) async {
     return postMap(baseUrl, '/api/agents', <String, dynamic>{
       'task': task,
@@ -1054,8 +1055,25 @@ class BackendClient {
           'conversationId': conversationId,
         if (originDeviceId != null && originDeviceId.trim().isNotEmpty)
           'originDeviceId': originDeviceId.trim(),
+        if (attachmentIds.isNotEmpty) 'attachmentIds': attachmentIds,
       },
     });
+  }
+
+  /// Uploads a file to send with a message, which names it by its id.
+  Future<Map<String, dynamic>> uploadAttachment(
+    String baseUrl, {
+    required String filename,
+    required Uint8List bytes,
+  }) async {
+    final response = await _httpClient.postMultipart(
+      _resolveUri(baseUrl, '/api/attachments'),
+      fieldName: 'file',
+      filename: filename,
+      bytes: bytes,
+    );
+    _throwIfError(response);
+    return _asMap(_decodeJson(response.body));
   }
 
   Future<Map<String, dynamic>> fetchSettings(

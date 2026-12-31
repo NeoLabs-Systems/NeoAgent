@@ -17,6 +17,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/attachments"
 	"github.com/NeoLabs-Systems/neoagent/internal/schema/schematest"
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
@@ -125,7 +126,7 @@ func (f *fakeBackend) TakesFollowUps(_ int64, conversationID, runID string) bool
 }
 
 func (f *fakeBackend) EnqueueSteering(runID, task string, o SteerOptions) bool {
-	f.record("steer run=%s task=%s platform=%s conv=%s socket=%t", runID, task, o.Platform, o.ConversationID, o.SocketID != "")
+	f.record("steer run=%s task=%s platform=%s conv=%s socket=%t files=%d", runID, task, o.Platform, o.ConversationID, o.SocketID != "", len(o.Attachments))
 	return f.steerQueued
 }
 
@@ -357,7 +358,7 @@ func (f *fakeBackend) Search(_ context.Context, query string, userID int64, agen
 func (f *fakeBackend) services() Services {
 	return Services{
 		Access: f, Agents: f, Engine: f, Commands: f, Conversations: f, Chat: f, RunEvents: f,
-		Messaging: f, Voice: f, Calls: f, Approvals: f, MCP: f, Integrations: f, Memory: f, Surfaces: f,
+		Messaging: f, Voice: f, Calls: f, Approvals: f, MCP: f, Integrations: f, Memory: f, Surfaces: f, Attachments: fakeFiles{},
 	}
 }
 
@@ -707,4 +708,19 @@ func obj(v any) map[string]any {
 		panic(fmt.Sprintf("not an object: %#v", v))
 	}
 	return m
+}
+
+// fakeFiles has one uploaded file, "photo".
+type fakeFiles struct{}
+
+func (fakeFiles) Of(_ context.Context, _ int64, ids any) ([]attachments.Attachment, error) {
+	list, _ := ids.([]any)
+	var found []attachments.Attachment
+	for _, id := range list {
+		if id != "photo" {
+			return nil, errors.New("gone")
+		}
+		found = append(found, attachments.Attachment{ID: "photo"})
+	}
+	return found, nil
 }

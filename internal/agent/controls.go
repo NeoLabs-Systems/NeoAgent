@@ -411,7 +411,7 @@ func (e *Engine) TakesFollowUps(userID int64, conversationID, runID string) bool
 
 // EnqueueSteering adds a follow-up message for a run to read at its next turn;
 // it returns the pending count, or 0 when the run no longer takes follow-ups.
-func (e *Engine) EnqueueSteering(runID, content string, metadata map[string]any) int {
+func (e *Engine) EnqueueSteering(runID, content string, metadata map[string]any, attached ...Attachment) int {
 	r, ok := e.RunInfo(runID)
 	text := strings.TrimSpace(content)
 	if !ok || text == "" {
@@ -422,7 +422,7 @@ func (e *Engine) EnqueueSteering(runID, content string, metadata map[string]any)
 		r.mu.Unlock()
 		return 0
 	}
-	r.steering = append(r.steering, steeringItem{id: uuid.NewString(), content: text, metadata: metadata, createdAt: isoNow()})
+	r.steering = append(r.steering, steeringItem{id: uuid.NewString(), content: text, attachments: attached, metadata: metadata, createdAt: isoNow()})
 	pending := len(r.steering)
 	r.mu.Unlock()
 	e.Emit(r.UserID, "run:steer_queued", map[string]any{"runId": runID, "conversationId": nullString(r.ConversationID), "content": text, "pendingCount": pending})
@@ -469,7 +469,7 @@ func (e *Engine) applySteering(r *Run, s *ai.Session) {
 	if len(queued) > 0 {
 		s.Messages = append(s.Messages, llm.Message{Role: "system", Content: prompts.Render("runtime/steering.md", nil)})
 		for _, item := range queued {
-			s.Messages = append(s.Messages, llm.Message{Role: "user", Content: item.content})
+			s.Messages = append(s.Messages, userTurn(item.content, item.attachments))
 			trust.AddTrustedText(item.content)
 			trust.AddOwnerStatement(item.content)
 			if r.ConversationID != "" {

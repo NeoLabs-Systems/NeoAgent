@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [paikallinen uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} vastaa \"{arg3}\"",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Asennustiedot",
   "setupRequired": "Asennus vaaditaan",
   "setupWasCancelled": "Asennus peruutettiin.",
-  "sharedAttachmentsFromTheNeoagentClient": "Jaetut liitteet NeoAgent-asiakasohjelmasta:",
   "sharedFromAnotherApp": "Jaettu toisesta sovelluksesta",
   "sharedProviderKeysAreConfiguredOn": "Jaetut palveluntarjoajan avaimet on määritetty palvelimella. Jos haluat käyttää sen sijaan omaa API-avainta tai mukautettua päätepistettä, siirry kohtaan Lisäasetukset → Tuo oma avain.",
   "sharedWithTheNeoagentChatAnd": "Jaettu NeoAgent-chatin ja sen muistin kanssa.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Käytä palvelinta tässä tietokoneessa",
-  "useTheseForContextIfA": "Käytä näitä kontekstiin. Jos paikallinen URI ei ole suoraan käytettävissä palvelimelta, pyydä minua toimittamaan tiedosto esteettömän työtilan kautta.",
   "useTlsFromTheStartOf": "Käytä TLS:ää yhteyden alusta lähtien, yleensä portissa 465.",
   "useYourOwnApiKeyFor": "Käytä omaa API-avainta palveluntarjoajalle tai yhdistä mukautettu ",
   "usedByEveryAccountOnThis": "Käyttää jokainen tämän palvelimen tili, jolla ei ole avainta ",

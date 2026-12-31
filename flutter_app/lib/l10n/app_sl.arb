@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [lokalni uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} se ujema z »{arg3}«",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Podrobnosti nastavitve",
   "setupRequired": "Potrebna nastavitev",
   "setupWasCancelled": "Nastavitev je bila preklicana.",
-  "sharedAttachmentsFromTheNeoagentClient": "Skupne priloge iz odjemalca NeoAgent:",
   "sharedFromAnotherApp": "V skupni rabi iz druge aplikacije",
   "sharedProviderKeysAreConfiguredOn": "Ključi ponudnika v skupni rabi so konfigurirani na strežniku. Če želite namesto tega uporabiti svoj ključ API ali končno točko po meri, pojdite na Napredno → Prinesite svoj ključ.",
   "sharedWithTheNeoagentChatAnd": "V skupni rabi s klepetom NeoAgent in njegovim pomnilnikom.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Uporabite strežnik na tem računalniku",
-  "useTheseForContextIfA": "Uporabite jih za kontekst. Če lokalni URI ni neposredno dostopen s strežnika, me prosite, naj zagotovim datoteko prek dostopnega delovnega prostora.",
   "useTlsFromTheStartOf": "Uporabite TLS od začetka povezave, običajno na vratih 465.",
   "useYourOwnApiKeyFor": "Uporabite svoj ključ API za ponudnika ali povežite prilagojenega ",
   "usedByEveryAccountOnThis": "Uporablja ga vsak račun na tem strežniku, ki nima ključa ",

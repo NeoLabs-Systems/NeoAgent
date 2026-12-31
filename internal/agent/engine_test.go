@@ -8,6 +8,7 @@ import (
 	"iter"
 	"log/slog"
 	"maps"
+	"os"
 	"path/filepath"
 	"strings"
 	"sync"
@@ -560,4 +561,44 @@ func TestSubagentRunIsInTheTreeAndCanBeStopped(t *testing.T) {
 	}
 	st.engine.Abort("run-parent", 1, "")
 	<-parentDone
+}
+
+// A picture sent to a run at work is shown to the model like one that starts a
+// run.
+func TestPicturesReachTheModel(t *testing.T) {
+	st := newStack(t, llm.Event{Content: "Working."}, llm.Event{Content: "Done."})
+	picture := filepath.Join(t.TempDir(), "a.png")
+	if err := os.WriteFile(picture, []byte("pixels"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	sent := Attachment{Type: "image", Path: picture}
+	shown := func() (n int) {
+		for _, m := range st.provider.seen[len(st.provider.seen)-1] {
+			if _, parts := m.Content.([]any); parts && m.Role == "user" {
+				n++
+			}
+		}
+		return n
+	}
+	st.provider.block = make(chan struct{})
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		_, _ = st.engine.Run(context.Background(), 1, "Look", Options{RunID: "run-look", MediaAttachments: []Attachment{sent}})
+	}()
+	deadline := time.Now().Add(5 * time.Second)
+	for st.engine.FindSteerableRun(1, "web", "") == nil {
+		if time.Now().After(deadline) {
+			t.Fatal("no steerable run")
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	if st.engine.EnqueueSteering("run-look", "And this", nil, sent) != 1 {
+		t.Fatal("not queued")
+	}
+	close(st.provider.block)
+	<-done
+	if got := shown(); got != 2 {
+		t.Fatalf("the model was shown %d pictures, want 2", got)
+	}
 }

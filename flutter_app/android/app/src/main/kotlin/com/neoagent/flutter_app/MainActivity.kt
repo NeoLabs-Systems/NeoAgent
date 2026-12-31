@@ -37,8 +37,11 @@ import com.neoagent.flutter_app.widgets.HomeWidgets
 import io.flutter.plugin.common.MethodChannel
 import io.flutter.embedding.engine.FlutterEngineCache
 import io.flutter.embedding.engine.dart.DartExecutor
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.IOException
 import java.time.Instant
 
 class MainActivity : FlutterFragmentActivity() {
@@ -186,6 +189,29 @@ class MainActivity : FlutterFragmentActivity() {
                 "stop" -> {
                     voicePlayer.stop()
                     result.success(null)
+                }
+                else -> result.notImplemented()
+            }
+        }
+
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            "neoagent/shared_files",
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "read" -> lifecycleScope.launch {
+                    try {
+                        val uri = Uri.parse(call.arguments as String)
+                        result.success(
+                            withContext(Dispatchers.IO) {
+                                contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                                    ?: throw IOException("The file cannot be opened.")
+                            },
+                        )
+                    } catch (error: Exception) {
+                        // The other app may have ended its grant.
+                        result.error("unreadable", error.message, null)
+                    }
                 }
                 else -> result.notImplemented()
             }

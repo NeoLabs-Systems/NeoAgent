@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [lokalni uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} odgovara \"{arg3}\"",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Pojedinosti postavljanja",
   "setupRequired": "Potrebno postavljanje",
   "setupWasCancelled": "Postavljanje je otkazano.",
-  "sharedAttachmentsFromTheNeoagentClient": "Dijeljeni privici iz NeoAgent klijenta:",
   "sharedFromAnotherApp": "Podijeljeno iz druge aplikacije",
   "sharedProviderKeysAreConfiguredOn": "Dijeljeni ključevi pružatelja konfigurirani su na poslužitelju. Da biste umjesto toga upotrijebili vlastiti API ključ ili prilagođenu krajnju točku, idite na Napredno → Donesite vlastiti ključ.",
   "sharedWithTheNeoagentChatAnd": "Dijeli se s NeoAgent chatom i njegovom memorijom.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Koristite poslužitelj na ovom računalu",
-  "useTheseForContextIfA": "Koristite ih za kontekst. Ako lokalni URI nije izravno dostupan s poslužitelja, zamolite me da dam datoteku putem pristupačnog radnog prostora.",
   "useTlsFromTheStartOf": "Koristite TLS od početka veze, obično na portu 465.",
   "useYourOwnApiKeyFor": "Upotrijebite vlastiti API ključ za pružatelja ili povežite prilagođeni ",
   "usedByEveryAccountOnThis": "Koristi ga svaki račun na ovom poslužitelju koji nema ključ ",

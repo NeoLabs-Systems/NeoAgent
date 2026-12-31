@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [helyi uri: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} „{arg3}”",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Beállítás részletei",
   "setupRequired": "Beállítás szükséges",
   "setupWasCancelled": "A beállítás megszakadt.",
-  "sharedAttachmentsFromTheNeoagentClient": "Megosztott mellékletek a NeoAgent klienstől:",
   "sharedFromAnotherApp": "Megosztva egy másik alkalmazásból",
   "sharedProviderKeysAreConfiguredOn": "A megosztott szolgáltatói kulcsok a kiszolgálón vannak konfigurálva. Ha helyette saját API-kulcsot vagy egyéni végpontot szeretne használni, lépjen a Speciális → Saját kulcs létrehozása lehetőségre.",
   "sharedWithTheNeoagentChatAnd": "Megosztva a NeoAgent chattel és annak memóriájával.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Használja a szervert ezen a számítógépen",
-  "useTheseForContextIfA": "Használja ezeket a kontextushoz. Ha egy helyi URI nem érhető el közvetlenül a szerverről, kérjen meg, hogy biztosítsam a fájlt egy elérhető munkaterületen keresztül.",
   "useTlsFromTheStartOf": "Használja a TLS-t a kapcsolat kezdetétől, általában a 465-ös porton.",
   "useYourOwnApiKeyFor": "Használja saját API-kulcsát egy szolgáltatóhoz, vagy csatlakoztasson egy egyéni kulcsot ",
   "usedByEveryAccountOnThis": "Ezen a kiszolgálón minden olyan fiók használja, amelyhez nincs kulcs ",

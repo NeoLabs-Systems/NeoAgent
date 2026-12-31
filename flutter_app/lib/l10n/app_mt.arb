@@ -798,20 +798,6 @@
       }
     }
   },
-  "arg1Arg2LocalUriArg3": "- {arg1} ({arg2}) [uri lokali: {arg3}]",
-  "@arg1Arg2LocalUriArg3": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      },
-      "arg2": {
-        "type": "Object?"
-      },
-      "arg3": {
-        "type": "Object?"
-      }
-    }
-  },
   "arg1Arg2MatchingArg3": "{arg1} {arg2} li taqbel “{arg3}”",
   "@arg1Arg2MatchingArg3": {
     "placeholders": {
@@ -4456,7 +4442,6 @@
   "setupDetails": "Dettalji tas-setup",
   "setupRequired": "Setup Meħtieġa",
   "setupWasCancelled": "Is-setup ġie kkanċellat.",
-  "sharedAttachmentsFromTheNeoagentClient": "Annessi kondiviżi mill-klijent NeoAgent:",
   "sharedFromAnotherApp": "Maqsuma minn app oħra",
   "sharedProviderKeysAreConfiguredOn": "Iċ-ċwievet tal-fornitur kondiviżi huma kkonfigurati fuq is-server. Biex tuża ċ-ċavetta API tiegħek stess jew endpoint personalizzat minflok, mur Avvanzata → Ġib iċ-ċavetta tiegħek stess.",
   "sharedWithTheNeoagentChatAnd": "Maqsuma maċ-chat NeoAgent u l-memorja tiegħu.",
@@ -5278,7 +5263,6 @@
     }
   },
   "useTheServerOnThisComputer": "Uża s-server fuq dan il-kompjuter",
-  "useTheseForContextIfA": "Uża dawn għall-kuntest. Jekk URI lokali ma jkunx aċċessibbli direttament mis-server, staqsini biex nipprovdi l-fajl permezz ta' spazju tax-xogħol aċċessibbli.",
   "useTlsFromTheStartOf": "Uża TLS mill-bidu tal-konnessjoni, ġeneralment fuq il-port 465.",
   "useYourOwnApiKeyFor": "Uża ċ-ċavetta API tiegħek stess għal fornitur, jew qabbad custom ",
   "usedByEveryAccountOnThis": "Użat minn kull kont fuq dan is-server li m'għandux ċavetta ",

@@ -524,3 +524,22 @@ func TestAStoredMessageIsKnownByTheIDTheAppGaveIt(t *testing.T) {
 		}
 	}
 }
+
+// What came with a message stays known to the agent in later messages, and the
+// user's text stays as it was written.
+func TestRecentNamesTheFilesOfAMessage(t *testing.T) {
+	f := newFixture(t)
+	ctx := context.Background()
+	chat := f.create(t, "a1")
+	if err := f.chats.AddUserMessage(ctx, Entry{UserID: 1, AgentID: "a1", ChatID: chat.ID, Content: "Look",
+		Metadata: map[string]any{"attachments": []map[string]any{{"id": "x", "name": "a.png", "mimeType": "image/png", "path": "inbox/1_a.png"}}}}); err != nil {
+		t.Fatal(err)
+	}
+	recent, err := f.chats.Recent(ctx, 1, chat.ID, 5)
+	if err != nil || len(recent) != 1 || !strings.Contains(recent[0]["content"].(string), "- inbox/1_a.png (image/png)") {
+		t.Fatalf("%v %v", recent, err)
+	}
+	if _, page := f.call(t, 1, "GET", "/api/agents/chat-history?conversationId="+chat.ID, ""); !strings.Contains(page, `"content":"Look"`) {
+		t.Fatal(page)
+	}
+}
