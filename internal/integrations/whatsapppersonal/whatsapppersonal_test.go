@@ -47,6 +47,8 @@ func (d *fakeDevice) emit(evt any) {
 }
 func (d *fakeDevice) IsPaired() bool { d.mu.Lock(); defer d.mu.Unlock(); return d.paired }
 func (d *fakeDevice) QRChannel(context.Context) (<-chan QRItem, error) {
+	d.mu.Lock()
+	defer d.mu.Unlock()
 	d.codes = make(chan QRItem, 4)
 	return d.codes, nil
 }
