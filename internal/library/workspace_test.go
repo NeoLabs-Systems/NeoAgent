@@ -100,6 +100,7 @@ func TestAProjectIsOneFolder(t *testing.T) {
 			t.Fatalf("%+v", item)
 		}
 	}
+	f.service.late.Wait() // the list still compares itself with the files so far
 	f.put("cloud", File{Path: "site/index.html", Changed: time.Now().Add(time.Second)}, File{Path: "site-2/index.html", Changed: now})
 	f.service.Finished(Run{ID: "chat", AgentID: "second", UserID: 1}, "cloud", time.Minute)
 	f.heard(t)
