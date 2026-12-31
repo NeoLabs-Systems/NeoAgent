@@ -45,6 +45,10 @@ type Gate interface {
 type Checkpointer interface {
 	Begin(ctx context.Context, s *Session, call Call, meta tools.Meta) any
 	Record(ctx context.Context, s *Session, started any)
+	// Unchecked lists the repositories that declare a ProjectCheck and changed
+	// since Checked last named them.
+	Unchecked(ctx context.Context) []string
+	Checked(root string)
 }
 
 // ResumeReview says a call of a resumed run must not run again.
@@ -361,9 +365,8 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 	)
 	review := s.reviewCall(ctx, planned, stepIndex)
 	if review.allowed {
-		// Rollback undoing itself would only confuse what the run owns.
 		var started any
-		if s.Env.Checkpoints != nil && !planned.isReadOnly && (meta.Group == "files" || meta.Group == "shell") && call.Name != "workspace_rollback" {
+		if s.Env.Checkpoints != nil && !planned.isReadOnly && (meta.Group == "files" || meta.Group == "shell") {
 			started = s.Env.Checkpoints.Begin(ctx, s, call, meta)
 		}
 		var err error
@@ -623,7 +626,7 @@ func (s *Session) executeToolTurn(ctx context.Context, decision Decision) (ToolT
 		if answer == "" {
 			answer = "[NO RESPONSE]"
 		}
-		out.TerminalAnswer = &answer
+		out.TerminalAnswer, out.AsksUser = &answer, hasEndsTurn
 	} else if reply := s.replyWithActions(outcomes); reply != "" {
 		out.TerminalAnswer, out.ReplyOwed = &reply, true
 	}

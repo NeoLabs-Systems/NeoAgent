@@ -1,0 +1,15 @@
+#!/bin/sh
+# What every change to the Go code must pass. CI runs this, and NeoAgent runs it
+# before it finishes a run that changed this repository.
+set -eu
+cd "$(dirname "$0")/.."
+
+unformatted=$(gofmt -l cmd internal registry)
+if [ -n "$unformatted" ]; then
+  echo "gofmt needed:"
+  echo "$unformatted"
+  exit 1
+fi
+go vet ./...
+go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+go test -race -count=1 ./...

@@ -95,7 +95,7 @@ firmware/            ESP32 wearable firmware
 
 ### Tests
 
-- `gofmt`, `go vet ./...`, `staticcheck ./...`, and `go test -race ./...` must pass (CI runs them).
+- `./.neoagent/check` must pass: `gofmt`, `go vet ./...`, `staticcheck ./...`, and `go test -race ./...`. CI runs the same script, so a new required check goes there.
 - Use a real temp SQLite (`dbx.Open` + `schema.Ensure`) and `httptest`, not mocks of the database.
 - Table-driven tests for behaviour; recorded scenarios (testdata JSON) for API responses and byte-exact texts.
 

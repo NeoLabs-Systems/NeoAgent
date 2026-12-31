@@ -60,9 +60,7 @@ Run the tests of the package you changed while developing, then everything
 before submitting:
 
 ```bash
-gofmt -l cmd internal
-go vet ./...
-go test -race ./...
+./.neoagent/check
 ```
 
 For Flutter changes:

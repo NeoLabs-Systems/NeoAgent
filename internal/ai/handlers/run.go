@@ -216,7 +216,6 @@ type Engine interface {
 	MarkRunVisibleReply(runID string)
 	Emit(userID int64, event string, payload any)
 
-	RollbackWorkspace(ctx context.Context, runID string) (any, error)
 	// RunRepositories is what the run's checkpoints recorded it changed.
 	RunRepositories(runID string) []dyn.Map
 	// FileDiagnosticsHistory keeps the diagnostics a run has seen per file.

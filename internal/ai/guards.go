@@ -45,6 +45,8 @@ type ToolTurnOutcome struct {
 	// ReplyOwed: TerminalAnswer has not reached the user yet, so delivery still
 	// sends it.
 	ReplyOwed bool
+	// AsksUser: TerminalAnswer puts a question to the user.
+	AsksUser bool
 }
 
 // RecordToolTurn updates the streaks after a tool turn.

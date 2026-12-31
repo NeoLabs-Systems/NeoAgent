@@ -17,7 +17,6 @@ import (
 )
 
 var fileHandlers = map[string]handler{
-	"workspace_rollback":    workspaceRollback,
 	"read_file":             readFile,
 	"read_files":            readFiles,
 	"read_artifact":         readArtifact,
@@ -155,13 +154,6 @@ func (c *call) fileRequest(args dyn.Map) FileRequest {
 }
 
 func hasRange(args dyn.Map) bool { return args["start_line"] != nil || args["end_line"] != nil }
-
-func workspaceRollback(ctx context.Context, c *call) (any, error) {
-	if c.b.d.Engine == nil || c.run.RunID == "" || c.b.d.Engine.Run(c.run.RunID) == nil {
-		return dyn.Ordered{{Key: "success", Value: false}, {Key: "error", Value: "This run has no workspace checkpoint to go back to."}}, nil
-	}
-	return c.b.d.Engine.RollbackWorkspace(ctx, c.run.RunID)
-}
 
 // readServerFile reads an owned artifact or server-staged workspace file
 // (such as an inbound messaging attachment under inbox/) directly from server

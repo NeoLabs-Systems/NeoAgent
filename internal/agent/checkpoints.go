@@ -39,6 +39,8 @@ type checkpointRepo struct {
 	paths   map[string]checkpointPath
 	order   []string
 	tooSlow bool
+	// unchecked: the run changed it, or may have, since its check last ran.
+	unchecked bool
 }
 
 // checkpointState is what a run's checkpoints know.
@@ -213,6 +215,9 @@ func (c checkpoints) Begin(ctx context.Context, s *ai.Session, call ai.Call, met
 	}
 	st.mu.Lock()
 	slow := knownRoot != "" && st.repositories[knownRoot] != nil && st.repositories[knownRoot].tooSlow
+	if slow {
+		st.repositories[knownRoot].unchecked = true
+	}
 	st.mu.Unlock()
 	if slow {
 		c.noteUntracked(call, "repository_too_slow")
@@ -250,6 +255,7 @@ func (c checkpoints) Begin(ctx context.Context, s *ai.Session, call ai.Call, met
 	if !tooSlow && time.Since(started) > checkpointSlowRead {
 		repo.tooSlow = true
 	}
+	repo.unchecked = repo.unchecked || tooSlow
 	st.mu.Unlock()
 	if created {
 		c.e.RecordEvent(c.r.UserID, c.r.ID, c.r.AgentID, runledger.EventCheckpointCreated, map[string]any{"kind": "workspace", "duration_ms": time.Since(started).Milliseconds()})
@@ -270,6 +276,7 @@ func (c checkpoints) Record(ctx context.Context, s *ai.Session, started any) {
 	}
 	end, err := c.readTree(ctx, m.root)
 	if err != nil || end.tree == "" {
+		c.changed(m.root)
 		c.noteUntracked(m.call, "read_failed")
 		return
 	}
@@ -284,6 +291,7 @@ func (c checkpoints) Record(ctx context.Context, s *ai.Session, started any) {
 		if err == nil && dyn.Truthy(diff["truncated"]) {
 			reason = "too_many_changes"
 		}
+		c.changed(m.root)
 		c.noteUntracked(m.call, reason)
 		return
 	}
@@ -318,6 +326,7 @@ func (c checkpoints) Record(ctx context.Context, s *ai.Session, started any) {
 		}
 		repo.paths[p] = checkpointPath{source: source}
 	}
+	repo.unchecked = repo.unchecked || len(changes) > 0
 	st.mu.Unlock()
 	if len(changes) > 0 {
 		shown := changes
@@ -326,6 +335,44 @@ func (c checkpoints) Record(ctx context.Context, s *ai.Session, started any) {
 		}
 		c.e.RecordEvent(c.r.UserID, c.r.ID, c.r.AgentID, runledger.EventWorkspaceChanged, map[string]any{"count": len(changes), "paths": shown})
 	}
+}
+
+func (c checkpoints) changed(root string) {
+	st := c.state()
+	st.mu.Lock()
+	st.repositories[root].unchecked = true
+	st.mu.Unlock()
+}
+
+// Checked says a repository's check ran on it as it stands. What the check
+// itself wrote is not the run's work.
+func (c checkpoints) Checked(root string) {
+	st := c.state()
+	st.mu.Lock()
+	st.repositories[root].unchecked = false
+	st.mu.Unlock()
+}
+
+// Unchecked lists the repositories that declare a check and changed since it
+// last ran.
+func (c checkpoints) Unchecked(ctx context.Context) []string {
+	st := c.state()
+	st.mu.Lock()
+	var changed []string
+	for _, root := range st.repoOrder {
+		if st.repositories[root].unchecked {
+			changed = append(changed, root)
+		}
+	}
+	st.mu.Unlock()
+	var out []string
+	for _, root := range changed {
+		found, err := c.run(ctx, "test -f "+repotools.ShellQuote(root+"/"+ai.ProjectCheck))
+		if code, ok := exitCode(found); err == nil && ok && code == 0 {
+			out = append(out, root)
+		}
+	}
+	return out
 }
 
 // RunRepositories is what a run's checkpoints recorded it changed, for repo_diff.
@@ -369,14 +416,6 @@ func (r *Run) checkpointChangedPaths() []string {
 		out = append(out, st.repositories[root].order...)
 	}
 	return out
-}
-
-// RollbackWorkspace: a before/after tree cannot tell the run's writes from an
-// external editor's, and a check followed by restore cannot exclude an external
-// write in between, so no destructive Git command is ever guessed.
-func (e *Engine) RollbackWorkspace(ctx context.Context, runID string) any {
-	return dyn.Ordered{{Key: "success", Value: false},
-		{Key: "error", Value: "Automatic workspace rollback is disabled: this shared workspace cannot prove exclusive ownership of changes. Inspect repo_diff and correct specific edits forward."}}
 }
 
 // FileDiagnosticsHistory is the diagnostics a run has seen per file.

@@ -61,7 +61,7 @@ type Controls interface {
 	// OpenSteeringIntake says whether follow-ups may still be steered in.
 	OpenSteeringIntake(open bool)
 	// Settle waits for the run's own background work (its sub-agents) and closes
-	// the intake for good. False means the run cannot end yet: follow-ups,
+	// the intake. False means the run cannot end yet: follow-ups,
 	// harness notes or news of that work wait to be read.
 	Settle(ctx context.Context) bool
 }
@@ -698,7 +698,7 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 			// Follow-ups that arrived while the model wrote this, and the results
 			// of work it started in the background, are read before anything is
 			// delivered.
-			if !env.Controls.Settle(turnCtx) {
+			if !s.finished(turnCtx) {
 				continue
 			}
 			return LoopResult{Type: "answer", Content: answer}, nil
@@ -714,7 +714,12 @@ func RunAgentLoop(ctx context.Context, s *Session) (LoopResult, error) {
 		if env.AfterToolTurn != nil {
 			env.AfterToolTurn(ctx, s, decision, turn)
 		}
-		if turn.TerminalAnswer != nil && env.Controls.Settle(turnCtx) {
+		// A question is not the end of the work, so the checks wait for that.
+		ends := s.finished
+		if turn.AsksUser {
+			ends = env.Controls.Settle
+		}
+		if turn.TerminalAnswer != nil && ends(turnCtx) {
 			return LoopResult{Type: "answer", Content: *turn.TerminalAnswer}, nil
 		}
 	}

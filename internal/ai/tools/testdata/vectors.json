@@ -4344,26 +4344,6 @@
    }
   },
   {
-   "name": "workspace_rollback",
-   "withDescriptions": {
-    "access": "write",
-    "description": "Automatic rollback is disabled in shared workspaces because ownership of changes cannot be proven. Use repo_diff and correct specific edits forward. Use for: your changes made things worse and you cannot fix them forward.",
-    "name": "workspace_rollback",
-    "parameters": {
-     "properties": {},
-     "type": "object"
-    }
-   },
-   "withoutDescriptions": {
-    "access": "write",
-    "name": "workspace_rollback",
-    "parameters": {
-     "properties": {},
-     "type": "object"
-    }
-   }
-  },
-  {
    "name": "repo_overview",
    "withDescriptions": {
     "access": "read",
@@ -14930,107 +14910,6 @@
    ]
   },
   {
-   "name": "workspace_rollback",
-   "def": null,
-   "meta": {
-    "group": "files",
-    "stepType": null,
-    "access": "write",
-    "sideEffect": "workspace",
-    "stateScope": "workspace",
-    "latencyClass": "local",
-    "repeatable": false,
-    "untrusted": false,
-    "exclusive": false,
-    "capabilities": [
-     "git",
-     "undo",
-     "rollback",
-     "restore",
-     "checkpoint"
-    ],
-    "prerequisites": [
-     "computer"
-    ],
-    "policy": {
-     "category": "file_write"
-    },
-    "whenToUse": [
-     "your changes made things worse and you cannot fix them forward"
-    ],
-    "whenNotToUse": [],
-    "selection": null,
-    "persistent": false,
-    "egress": false,
-    "recipientArgs": null,
-    "resultShape": null,
-    "fileArgs": [],
-    "name": "workspace_rollback",
-    "description": "Automatic rollback is disabled in shared workspaces because ownership of changes cannot be proven. Use repo_diff and correct specific edits forward.",
-    "parameters": {
-     "type": "object",
-     "properties": {}
-    },
-    "known": true
-   },
-   "stepType": "files",
-   "budget": "file",
-   "calls": [
-    {
-     "args": {},
-     "access": "write",
-     "readOnly": false,
-     "parallel": false,
-     "changes": true
-    },
-    {
-     "args": {
-      "command": "ls"
-     },
-     "access": "write",
-     "readOnly": false,
-     "parallel": false,
-     "changes": true
-    },
-    {
-     "args": {
-      "command": "rm -rf x"
-     },
-     "access": "write",
-     "readOnly": false,
-     "parallel": false,
-     "changes": true
-    },
-    {
-     "args": {
-      "method": "POST"
-     },
-     "access": "write",
-     "readOnly": false,
-     "parallel": false,
-     "changes": true
-    },
-    {
-     "args": {
-      "method": "get"
-     },
-     "access": "write",
-     "readOnly": false,
-     "parallel": false,
-     "changes": true
-    },
-    {
-     "args": {
-      "http_method": "HEAD"
-     },
-     "access": "write",
-     "readOnly": false,
-     "parallel": false,
-     "changes": true
-    }
-   ]
-  },
-  {
    "name": "repo_overview",
    "def": null,
    "meta": {
@@ -20034,7 +19913,6 @@
   "search_files",
   "code_navigate",
   "query_structured_data",
-  "workspace_rollback",
   "repo_overview",
   "repo_diff",
   "run_tests",

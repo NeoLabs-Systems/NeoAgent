@@ -99,7 +99,7 @@ func (p *fakeProvider) Stream(_ context.Context, msgs []llm.Message, ts []llm.To
 	}
 }
 
-type noControls struct{ pendingSteering bool }
+type noControls struct{ pendingSteering, intakeClosed bool }
 
 func (noControls) Aborted() bool                             { return false }
 func (noControls) Terminal() (bool, string)                  { return false, "" }
@@ -108,8 +108,11 @@ func (noControls) PendingControl() (string, string)          { return "", "" }
 func (noControls) Checkpoint(context.Context, string) string { return "" }
 func (noControls) Interrupt(string)                          {}
 func (noControls) ApplySteering(*Session)                    {}
-func (noControls) OpenSteeringIntake(bool)                   {}
-func (c noControls) Settle(context.Context) bool             { return !c.pendingSteering }
+func (c *noControls) OpenSteeringIntake(open bool)           { c.intakeClosed = !open }
+func (c *noControls) Settle(context.Context) bool {
+	c.intakeClosed = !c.pendingSteering
+	return c.intakeClosed
+}
 
 type fakeModels struct {
 	failed   []string

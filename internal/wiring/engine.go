@@ -1121,16 +1121,8 @@ func (h handlerEngine) Emit(userID int64, event string, payload any) {
 	}
 }
 
-// RollbackWorkspace, RunRepositories and FileDiagnosticsHistory are the run's
-// workspace checkpoints.
-func (h handlerEngine) RollbackWorkspace(ctx context.Context, runID string) (any, error) {
-	e, err := h.engine()
-	if err != nil {
-		return nil, err
-	}
-	return e.RollbackWorkspace(ctx, runID), nil
-}
-
+// RunRepositories and FileDiagnosticsHistory are the run's workspace
+// checkpoints.
 func (h handlerEngine) RunRepositories(runID string) []dyn.Map {
 	if e := h.link.get(); e != nil {
 		return e.RunRepositories(runID)
