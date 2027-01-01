@@ -11,4 +11,4 @@ PRODUCT_NAME = NeoAgent
 PRODUCT_BUNDLE_IDENTIFIER = com.neoagent.neoagentFlutter
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2027 NeoAgent Inc. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2027 NeoLabs Systems. All rights reserved.
