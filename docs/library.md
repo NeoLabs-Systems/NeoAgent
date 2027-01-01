@@ -30,6 +30,12 @@ Open **Library** in the menu. On a phone it is a tab at the bottom.
 - **Look.** Pictures, tables, Markdown and text show right away. From there you can download, open, go to the folder, the chat or the [canvas](canvas.md).
 - **All files.** Choose a computer to browse its whole workspace.
 
+## Pictures in answers
+
+A picture that an agent puts into its answer is shown right in the message, and a tap enlarges it. It is read from the agent's workspace the same way the Library reads it, so the same rules apply: a computer that is off isn't started, and the message says why a picture is missing. Tap that note to look again.
+
+A picture from the web stays a link until you open it, so no other server learns that you read the message.
+
 ## Several computers
 
 The Library works the same for the cloud computer, a sandbox, and every computer of your own with the [desktop app](devices.md#this-device).
@@ -48,6 +54,7 @@ The Library works the same for the cloud computer, a sandbox, and every computer
 | `internal/artifacts` | Stored files, each with the agent, run and computer it is from |
 | `internal/wiring/library.go` | Lists the sources and connects the computers |
 | `flutter_app/lib/main_library*.dart`, `lib/src/library/` | The page, its preview, and the state behind it |
+| `flutter_app/lib/main_answer_picture.dart` | A picture of the Library in a message |
 
 - **A new kind of entry** is a type with one method, `Items`, and one line in `newLibrary`. Paging, search, filters and the page stay as they are.
 - **The agent loop knows nothing of it.** Tools run in a context that says which run and computer they work for; `internal/artifacts` stores that with a file. When a run ends, each computer it used is asked what changed since.
@@ -60,6 +67,7 @@ The Library works the same for the cloud computer, a sandbox, and every computer
 | `GET /api/library/series/{id}` | All pictures of an entry that stands for several |
 | `GET /api/library/folder?device=&path=` | What is in a folder of a workspace |
 | `GET /api/library/file?device=&path=` | A file of a workspace |
+| `GET /api/library/named?run=&path=` | The entry of a file as an answer of a run names it: by its path in the workspace of the computer the run used last, or by the address of a stored file |
 
 The event `library:changed` tells the apps that there is something new.
 

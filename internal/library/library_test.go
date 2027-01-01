@@ -1,6 +1,7 @@
 package library
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -37,6 +38,10 @@ func (c *computers) List(_ context.Context, userID int64) []Computer {
 		return nil
 	}
 	return slices.Clone(c.list)
+}
+
+func (c *computers) Meant(_ context.Context, _ int64, target string) string {
+	return cmp.Or(target, "cloud")
 }
 
 func (c *computers) have(computer string) ([]File, error) {
@@ -345,6 +350,7 @@ func TestRequestsThatMakeNoSense(t *testing.T) {
 		{1, "/api/library/folder?device=local%3Amac&path=site", http.StatusConflict},
 		{1, "/api/library/file?device=cloud&path=never.txt", http.StatusNotFound},
 		{1, "/api/library/folder?device=cloud&path=never/there", http.StatusNotFound},
+		{0, "/api/library/named?run=plan&path=costs.csv", http.StatusUnauthorized},
 	} {
 		if code, _, body := f.get(t, c.user, c.address); code != c.code {
 			t.Errorf("%s: %d %s", c.address, code, body)

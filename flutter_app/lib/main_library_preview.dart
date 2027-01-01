@@ -398,10 +398,23 @@ class _LibraryIconView extends StatelessWidget {
 }
 
 class _LibraryPicture extends StatelessWidget {
-  const _LibraryPicture({required this.controller, required this.entry});
+  const _LibraryPicture({
+    required this.controller,
+    required this.entry,
+    this.label = '',
+    this.notShown,
+  });
 
   final NeoAgentController controller;
   final LibraryEntry entry;
+
+  /// What is on it, when more is known than its title.
+  final String label;
+
+  /// Stands for a picture that the app cannot draw.
+  final Widget? notShown;
+
+  String get _label => label.ifEmpty(entry.title);
 
   void _enlarge(BuildContext context, ImageProvider picture) =>
       showDialog<void>(
@@ -413,7 +426,7 @@ class _LibraryPicture extends StatelessWidget {
             children: <Widget>[
               InteractiveViewer(
                 maxScale: 8,
-                child: Image(image: picture, semanticLabel: entry.title),
+                child: Image(image: picture, semanticLabel: _label),
               ),
               SafeArea(
                 child: Align(
@@ -445,7 +458,7 @@ class _LibraryPicture extends StatelessWidget {
           constraints: const BoxConstraints(maxHeight: 460),
           child: Image(
             image: picture,
-            semanticLabel: entry.title,
+            semanticLabel: _label,
             // The small picture is there already.
             frameBuilder: (_, child, frame, _) => frame != null
                 ? child
@@ -456,14 +469,16 @@ class _LibraryPicture extends StatelessWidget {
                       entry: entry,
                     ),
                   ),
-            errorBuilder: (_, _, _) => _LibraryIconView(
-              entry: entry,
-              child: Text(
-                appStrings.libraryNoPreview,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: _textMuted, fontSize: 13),
-              ),
-            ),
+            errorBuilder: (_, _, _) =>
+                notShown ??
+                _LibraryIconView(
+                  entry: entry,
+                  child: Text(
+                    appStrings.libraryNoPreview,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(color: _textMuted, fontSize: 13),
+                  ),
+                ),
           ),
         ),
       ),

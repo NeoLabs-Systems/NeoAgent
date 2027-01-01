@@ -1073,7 +1073,8 @@ class _ChatBubble extends StatelessWidget {
   /// Closes the bubble.
   final Widget? footer;
 
-  /// Opens the links in the message and names the app places they point at.
+  /// Opens the links in the message, names the app places they point at and
+  /// loads the pictures of an answer.
   final NeoAgentController? linkController;
 
   /// Sends the answer to a question the agent asked as an A2UI surface.
@@ -1088,6 +1089,15 @@ class _ChatBubble extends StatelessWidget {
         height: 1.62,
       ),
       onOpenLink: linkController?.openMessageLink,
+      pictureBuilder: switch (linkController) {
+        final controller? when !isUser => (path, alt) => _AnswerPicture(
+          controller: controller,
+          runId: entry.runId ?? '',
+          path: path,
+          alt: alt,
+        ),
+        _ => null,
+      },
     );
   }
 

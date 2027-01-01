@@ -34,6 +34,7 @@ func (a *API) Routes(mux *http.ServeMux) {
 	mux.Handle("GET /api/library", jsonapi.Handler(a.Log, a.list))
 	mux.Handle("GET /api/library/series/{id}", jsonapi.Handler(a.Log, a.series))
 	mux.Handle("GET /api/library/folder", jsonapi.Handler(a.Log, a.folder))
+	mux.Handle("GET /api/library/named", jsonapi.Handler(a.Log, a.named))
 	mux.HandleFunc("GET /api/library/file", a.file)
 }
 
@@ -128,12 +129,11 @@ func (a *API) file(w http.ResponseWriter, r *http.Request) {
 	fileview.Serve(w, r, fileview.File{Name: path.Base(at), Content: bytes.NewReader(content)})
 }
 
-// inWorkspace is the computer and the path a request names. The computer keeps
-// the path inside its workspace.
+// inWorkspace is the computer and the path a request names.
 func inWorkspace(r *http.Request) (device, at string, err error) {
 	device = r.URL.Query().Get("device")
 	if device == "" {
 		return "", "", apperr.New(http.StatusBadRequest, "Which computer?", "LIBRARY_COMPUTER")
 	}
-	return device, path.Clean(strings.TrimPrefix(r.URL.Query().Get("path"), "/")), nil
+	return device, workspacePath(r.URL.Query().Get("path")), nil
 }

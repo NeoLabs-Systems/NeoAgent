@@ -96,6 +96,15 @@ func (c libraryComputers) List(ctx context.Context, userID int64) []library.Comp
 	return out
 }
 
+// Meant leaves a target as it is when its computer is out of reach, so that
+// asking it says so.
+func (c libraryComputers) Meant(ctx context.Context, userID int64, target string) string {
+	if computer, _, err := (toolDeviceResolver{m: c.m}).ResolveDeviceArg(ctx, userID, "", target, ""); err == nil {
+		return computer
+	}
+	return target
+}
+
 // reachable says that asking a computer for a file does not start it.
 func (c libraryComputers) reachable(userID int64, computer string) bool {
 	return c.files.UsesLocal(userID, computer) || c.m.FilesReachable(userKey(userID), computer)

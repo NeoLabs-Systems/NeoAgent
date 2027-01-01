@@ -12,7 +12,7 @@ import 'code_block.dart';
 /// * It looks for the theme of the Flutter SDK's own Material, while the app
 ///   uses material_ui. It finds none and falls back to dark text on white, so
 ///   every style is given to it, see [_styleSheet].
-/// * It loads images by itself, see [_imageLink].
+/// * It loads images by itself, see [_imageLink] and [pictureBuilder].
 class AppMarkdown extends StatelessWidget {
   const AppMarkdown(
     this.data, {
@@ -21,6 +21,7 @@ class AppMarkdown extends StatelessWidget {
     this.selectable = false,
     this.softLineBreak = false,
     this.onOpenLink,
+    this.pictureBuilder,
   });
 
   final String data;
@@ -37,6 +38,10 @@ class AppMarkdown extends StatelessWidget {
 
   final void Function(String link)? onOpenLink;
 
+  /// Shows a picture that is named by a path instead of an address on the web.
+  /// Only who shows the text knows where that path starts.
+  final Widget Function(String path, String alt)? pictureBuilder;
+
   @override
   Widget build(BuildContext context) {
     final body = Theme.of(context).textTheme.bodyMedium!
@@ -50,7 +55,7 @@ class AppMarkdown extends StatelessWidget {
       data: data,
       selectable: selectable,
       softLineBreak: softLineBreak,
-      imageBuilder: _imageLink,
+      imageBuilder: _image,
       builders: <String, MarkdownElementBuilder>{
         // The block has a background already, the one that code within a line
         // brings along would show as stripes on it.
@@ -110,9 +115,25 @@ class AppMarkdown extends StatelessWidget {
     );
   }
 
-  /// Markdown from the model never loads an image by itself: an image URL
-  /// built from private data leaks it to that host the moment it renders. The
-  /// image shows as a chip naming its host, and opens only when tapped.
+  Widget _image(Uri uri, String? title, String? alt) {
+    final isPath = uri.host.isEmpty && const {'', 'file'}.contains(uri.scheme);
+    return isPath && pictureBuilder != null
+        ? pictureBuilder!(_decoded(uri.path), alt?.trim() ?? '')
+        : _imageLink(uri, title, alt);
+  }
+
+  static String _decoded(String path) {
+    try {
+      return Uri.decodeComponent(path);
+    } on FormatException {
+      return path; // what it escapes is not text
+    }
+  }
+
+  /// Markdown from the model never loads an image from the web by itself: an
+  /// image URL built from private data leaks it to that host the moment it
+  /// renders. The image shows as a chip naming its host, and opens only when
+  /// tapped.
   static Widget _imageLink(Uri uri, String? title, String? alt) {
     final altText = alt?.trim() ?? '';
     final host = uri.host.isNotEmpty ? uri.host : uri.toString();

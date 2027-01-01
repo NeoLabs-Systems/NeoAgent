@@ -62,6 +62,20 @@ func (s Artifacts) Series(ctx context.Context, userID int64, id string) ([]Item,
 	return s.read(ctx, c, 500)
 }
 
+// one is the entry of a single artifact.
+func (s Artifacts) one(ctx context.Context, userID int64, id string) (*Item, error) {
+	var c conditions
+	c.add("a.user_id = ? AND a.id = ?", userID, id)
+	items, err := s.read(ctx, c, 1)
+	if err != nil {
+		return nil, err
+	}
+	if len(items) == 0 {
+		return nil, ErrGone
+	}
+	return &items[0], nil
+}
+
 func (s Artifacts) read(ctx context.Context, c conditions, limit int) ([]Item, error) {
 	rows, err := s.DB.R.QueryContext(ctx, artifactRows+c.where()+`ORDER BY a.created_at DESC, a.rowid DESC LIMIT ?`, append(c.args, limit)...)
 	if err != nil {

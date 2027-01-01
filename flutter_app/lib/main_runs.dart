@@ -1790,6 +1790,8 @@ class _RunDetailViewState extends State<_RunDetailView>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
             _RunResponseCard(
+              controller: widget.controller,
+              runId: run.id,
               response: detail.response,
               onCopy: () => _copy(detail.response, appStrings.copiedFinalResponse),
             ),
@@ -3203,8 +3205,15 @@ class _RunPromptToolsBlock extends StatelessWidget {
 }
 
 class _RunResponseCard extends StatelessWidget {
-  const _RunResponseCard({required this.response, required this.onCopy});
+  const _RunResponseCard({
+    required this.controller,
+    required this.runId,
+    required this.response,
+    required this.onCopy,
+  });
 
+  final NeoAgentController controller;
+  final String runId;
   final String response;
   final VoidCallback onCopy;
 
@@ -3233,7 +3242,16 @@ class _RunResponseCard extends StatelessWidget {
                 style: TextStyle(color: _textSecondary),
               )
             else
-              AppMarkdown(response, selectable: true),
+              AppMarkdown(
+                response,
+                selectable: true,
+                pictureBuilder: (path, alt) => _AnswerPicture(
+                  controller: controller,
+                  runId: runId,
+                  path: path,
+                  alt: alt,
+                ),
+              ),
           ],
         ),
       ),

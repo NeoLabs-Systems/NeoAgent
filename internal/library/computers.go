@@ -41,6 +41,9 @@ type File struct {
 type Computers interface {
 	// List are those whose files are still there, on or not.
 	List(ctx context.Context, userID int64) []Computer
+	// Meant is the ID of the computer that a run was given as target; without one
+	// it is the user's usual computer.
+	Meant(ctx context.Context, userID int64, target string) string
 	// Changed are the files that changed within the last while.
 	Changed(ctx context.Context, userID int64, computer string, within time.Duration) ([]File, error)
 	// Folder is what is directly in a folder, "." being the workspace.

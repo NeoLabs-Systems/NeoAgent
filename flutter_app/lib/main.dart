@@ -208,6 +208,7 @@ part 'main_phone_sync.dart';
 part 'main_phone_sync_setup.dart';
 part 'main_models.dart';
 part 'main_shared.dart';
+part 'main_answer_picture.dart';
 part 'main_app_links.dart';
 part 'main_mascot.dart';
 part 'main_call_screen.dart';

@@ -55,6 +55,13 @@ func TestLibraryKnowsWhatARunWrote(t *testing.T) {
 	if folder, err := computers.Folder(ctx, 1, item.Device, "."); err != nil || len(folder) != 1 || !folder[0].Folder {
 		t.Fatalf("workspace %+v, %v", folder, err)
 	}
+	// A run that was given no computer uses the usual one; one that is away stays
+	// the one that was meant.
+	for target, want := range map[string]string{"": "cloud", "cloud": "cloud", "local:mac": "local:mac"} {
+		if got := computers.Meant(ctx, 1, target); got != want {
+			t.Errorf("%q means %q", target, got)
+		}
+	}
 	// A device that is not connected is asked for nothing.
 	if _, err := computers.Read(context.Background(), 1, "local:mac", "x"); err != library.ErrNotOn {
 		t.Fatalf("read from a computer that is away: %v", err)

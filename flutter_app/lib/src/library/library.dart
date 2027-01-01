@@ -307,6 +307,18 @@ class Library extends ChangeNotifier {
         ),
       );
 
+  /// The file an answer of a run names by [path]: where it is in the workspace,
+  /// or the address of one the server keeps.
+  Future<LibraryEntry> named(String path, {required String runId}) async =>
+      LibraryEntry.fromJson(
+        await _get(
+          Uri(
+            path: '/api/library/named',
+            queryParameters: <String, String>{'run': runId, 'path': path},
+          ).toString(),
+        ),
+      );
+
   static List<LibraryEntry> _entries(Map<String, dynamic> answer) =>
       <LibraryEntry>[
         for (final item in answer['items'] as List? ?? const [])
