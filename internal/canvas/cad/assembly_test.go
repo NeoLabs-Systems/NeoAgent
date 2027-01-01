@@ -211,12 +211,12 @@ func TestFilm(t *testing.T) {
 	if _, err := look(`{"at":[0,0.2,0.4,0.6,0.8,1]}`); err != nil {
 		t.Error(err)
 	}
-	for _, view := range []string{`{"at":0.2,"around":"pinion"}`, `{"at":[0,0.5],"around":"pinion","from":[10,80]}`} {
+	for _, view := range []string{`{"at":0.2,"focus":"pinion"}`, `{"at":[0,0.5],"focus":"pinion","from":[10,80]}`} {
 		if _, err := look(view); err != nil {
 			t.Errorf("%s: %v", view, err)
 		}
 	}
-	for _, view := range []string{`{"at":0.2,"around":"moon"}`, `{"at":2}`, `{"at":[0,0,0,0,0,0,0]}`, `{"at":0.5,"printed":true}`, `{"at":"now"}`} {
+	for _, view := range []string{`{"at":0.2,"focus":"moon"}`, `{"at":2}`, `{"at":[0,0,0,0,0,0,0]}`, `{"at":0.5,"printed":true}`, `{"at":"now"}`} {
 		var mistake *canvas.SourceError
 		if _, err := look(view); !errors.As(err, &mistake) {
 			t.Errorf("%s gave %v, want a mistake", view, err)

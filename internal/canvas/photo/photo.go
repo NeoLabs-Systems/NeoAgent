@@ -57,7 +57,7 @@ func (p Photographer) Export(ctx context.Context, userID int64, thing Thing, req
 		return nil, err
 	}
 	if req.Part != "" {
-		w.Only = names{req.Part}
+		w.Only = render.Names{req.Part}
 	}
 	if req.Format != film && w.moves() {
 		return nil, wrong("to and seconds belong to a film: save it as mp4")

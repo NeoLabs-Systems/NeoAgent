@@ -9,7 +9,6 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/photo"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
-	"github.com/NeoLabs-Systems/neoagent/internal/canvas/studio"
 )
 
 func newBody(p part, m kernel.Mesh) render.Body {
@@ -111,7 +110,7 @@ func placeOf(pivot render.Vec, p pose) render.Place {
 
 // thing is the model as it stands before a camera.
 func (m model) thing() photo.Thing {
-	out := photo.Thing{Bodies: assembled(m.parts), Groups: make([]string, len(m.parts)), From: studio.Angle{Around: 30, Above: 20}}
+	out := photo.Thing{Bodies: assembled(m.parts), Groups: make([]string, len(m.parts)), From: render.Angle{Around: 30, Above: 20}}
 	for i, p := range m.parts {
 		out.Groups[i] = p.Group
 	}

@@ -22,7 +22,7 @@ func sheetOf(middle render.Vec, half float64, paint string) render.Body {
 }
 
 // take is a quick picture from an angle.
-func take(t *testing.T, bodies []render.Body, from Angle, change func(*Shot)) *image.NRGBA {
+func take(t *testing.T, bodies []render.Body, from render.Angle, change func(*Shot)) *image.NRGBA {
 	t.Helper()
 	var points []render.Vec
 	for _, b := range bodies {
@@ -30,7 +30,7 @@ func take(t *testing.T, bodies []render.Body, from Angle, change func(*Shot)) *i
 	}
 	size := image.Pt(120, 90)
 	shot := Shot{Set: NewSet(bodies), Light: Soft, Backdrop: Plain("#e8e8e8"), Size: size, Quality: Quick,
-		Camera: Framed(points, []Angle{from}, Lens{Length: 70, Zoom: 1, Place: [2]float64{0.5, 0.5}}, size)[0]}
+		Camera: Framed(points, []render.Angle{from}, Lens{Length: 70, Zoom: 1, Place: [2]float64{0.5, 0.5}}, size)[0]}
 	if change != nil {
 		change(&shot)
 	}
@@ -63,7 +63,7 @@ func TestPaintAndHoles(t *testing.T) {
 	above.Paint = func(p render.Vec) render.Look {
 		return render.Look{Color: render.ParseColor("#20a030"), Gone: p[0] > -4 && p[0] < 4 && p[1] > -4 && p[1] < 4}
 	}
-	img := take(t, []render.Body{below, above}, Angle{0, 90}, nil)
+	img := take(t, []render.Body{below, above}, render.Angle{Above: 90}, nil)
 	if c := img.NRGBAAt(60, 45); !red(c) {
 		t.Errorf("through the hole one sees %v", c)
 	}
@@ -76,7 +76,7 @@ func TestNearThingsLookLarger(t *testing.T) {
 	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	bodies := []render.Body{sheetOf(render.Vec{-6, 0, 20}, 4, "#c02020"), sheetOf(render.Vec{6, 0, -20}, 4, "#20a030")}
-	img := take(t, bodies, Angle{0, 90}, nil)
+	img := take(t, bodies, render.Angle{Above: 90}, nil)
 	near, _, _ := count(img, red)
 	far, _, _ := count(img, green)
 	if far == 0 || near < far*5/4 {
@@ -88,8 +88,8 @@ func TestPlacesMoveBodies(t *testing.T) {
 	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	bodies := []render.Body{sheetOf(render.Vec{}, 10, "#d0d0d0"), sheetOf(render.Vec{-6, 0, 1}, 2, "#c02020")}
-	_, before, _ := count(take(t, bodies, Angle{0, 90}, nil), red)
-	_, after, _ := count(take(t, bodies, Angle{0, 90}, func(s *Shot) { s.Places = []render.Place{render.Still, moved(render.Vec{12, 0, 0})} }), red)
+	_, before, _ := count(take(t, bodies, render.Angle{Above: 90}, nil), red)
+	_, after, _ := count(take(t, bodies, render.Angle{Above: 90}, func(s *Shot) { s.Places = []render.Place{render.Still, moved(render.Vec{12, 0, 0})} }), red)
 	if before >= 60 || after <= 60 {
 		t.Errorf("the square goes from %d to %d of 120", before, after)
 	}
@@ -106,8 +106,8 @@ func TestPlaceInThePicture(t *testing.T) {
 	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	bodies := []render.Body{sheetOf(render.Vec{}, 10, "#c02020")}
-	img := take(t, bodies, Angle{0, 90}, func(s *Shot) {
-		s.Camera = Framed(bodies[0].Points, []Angle{{0, 90}}, Lens{Length: 70, Zoom: 0.5, Place: [2]float64{0.25, 0.7}}, s.Size)[0]
+	img := take(t, bodies, render.Angle{Above: 90}, func(s *Shot) {
+		s.Camera = Framed(bodies[0].Points, []render.Angle{{Above: 90}}, Lens{Length: 70, Zoom: 0.5, Place: [2]float64{0.25, 0.7}}, s.Size)[0]
 	})
 	if _, x, y := count(img, red); max(x-30, 30-x, y-63, 63-y) > 2 {
 		t.Errorf("the middle lies at %d, %d, not at 30, 63", x, y)
@@ -119,7 +119,7 @@ func TestPlaceInThePicture(t *testing.T) {
 func TestClearBackdrop(t *testing.T) {
 	canvastest.SkipUnderRace(t)
 	t.Parallel()
-	img := take(t, []render.Body{sheetOf(render.Vec{0, 0, 3}, 10, "#c02020"), sheetOf(render.Vec{}, 1, "#c02020")}, Angle{0, 60}, func(s *Shot) { s.Backdrop = Backdrop{Clear: true} })
+	img := take(t, []render.Body{sheetOf(render.Vec{0, 0, 3}, 10, "#c02020"), sheetOf(render.Vec{}, 1, "#c02020")}, render.Angle{Above: 60}, func(s *Shot) { s.Backdrop = Backdrop{Clear: true} })
 	if c := img.NRGBAAt(60, 42); c.A != 255 || !red(c) {
 		t.Errorf("the thing is %v", c)
 	}
@@ -140,7 +140,7 @@ func TestPictureAsBackdrop(t *testing.T) {
 			picture.Set(x, y, color.NRGBA{30, uint8(140 - 3*y), 40, 255})
 		}
 	}
-	img := take(t, []render.Body{sheetOf(render.Vec{}, 10, "#c02020")}, Angle{0, 60}, func(s *Shot) { s.Backdrop = Backdrop{Picture: picture} })
+	img := take(t, []render.Body{sheetOf(render.Vec{}, 10, "#c02020")}, render.Angle{Above: 60}, func(s *Shot) { s.Backdrop = Backdrop{Picture: picture} })
 	if c := img.NRGBAAt(4, 4); !green(c) || c.G < 120 {
 		t.Errorf("at the top there is %v, not the picture", c)
 	}
@@ -157,7 +157,7 @@ func TestGlow(t *testing.T) {
 		lamp := sheetOf(render.Vec{0, 0, 6}, 3, "#ffffff")
 		slices.Reverse(lamp.Triangles) // it looks down
 		lamp.Finish.Glow = glow
-		img := take(t, []render.Body{sheetOf(render.Vec{}, 10, "#909090"), lamp}, Angle{0, 35}, func(s *Shot) { s.Light = Dark })
+		img := take(t, []render.Body{sheetOf(render.Vec{}, 10, "#909090"), lamp}, render.Angle{Above: 35}, func(s *Shot) { s.Light = Dark })
 		return img.NRGBAAt(60, 56).G
 	}
 	if off, on := shining(0), shining(1); on < off+20 {
@@ -169,7 +169,7 @@ func TestTheSameShotIsTheSamePicture(t *testing.T) {
 	canvastest.SkipUnderRace(t)
 	t.Parallel()
 	bodies := []render.Body{sheetOf(render.Vec{}, 10, "#c02020"), sheetOf(render.Vec{0, 0, 4}, 3, "#20a030")}
-	one, two := take(t, bodies, Angle{30, 30}, nil), take(t, bodies, Angle{30, 30}, nil)
+	one, two := take(t, bodies, render.Angle{Around: 30, Above: 30}, nil), take(t, bodies, render.Angle{Around: 30, Above: 30}, nil)
 	if !slices.Equal(one.Pix, two.Pix) { // or films flicker
 		t.Error("two pictures of the same differ")
 	}
@@ -182,7 +182,7 @@ func TestTakeCanBeStopped(t *testing.T) {
 	body := sheetOf(render.Vec{}, 10, "#c02020")
 	size := image.Pt(160, 120)
 	_, err := crew.Take(ctx, Shot{Set: NewSet([]render.Body{body}), Light: Soft, Size: size, Quality: Quick,
-		Camera: Framed(body.Points, []Angle{{30, 30}}, Lens{Length: 70, Zoom: 1}, size)[0]})
+		Camera: Framed(body.Points, []render.Angle{{Around: 30, Above: 30}}, Lens{Length: 70, Zoom: 1}, size)[0]})
 	if !errors.Is(err, context.Canceled) {
 		t.Errorf("a stopped picture gives %v", err)
 	}

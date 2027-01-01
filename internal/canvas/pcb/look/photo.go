@@ -8,11 +8,10 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/board"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/photo"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
-	"github.com/NeoLabs-Systems/neoagent/internal/canvas/studio"
 )
 
 // The sides from which a board looks best. Seen from above is its front.
-var front, back = studio.Angle{Around: -20, Above: 54}, studio.Angle{Around: 200, Above: -54}
+var front, back = render.Angle{Around: -20, Above: 54}, render.Angle{Around: 200, Above: -54}
 
 // Thing is the board as it stands before a camera. What belongs to a component has its
 // name, and scale is how many pixels a millimetre of the board's faces has.

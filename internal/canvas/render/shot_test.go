@@ -20,7 +20,8 @@ func TestFacesInTheSamePlace(t *testing.T) {
 	for i := range within.Points {
 		within.Points[i] = within.Points[i].Add(Vec{7.7, 9.3, 0})
 	}
-	for name, cam := range Cameras {
+	for name, side := range Sides {
+		cam := side.Camera()
 		v := aim([]Body{around}, cam, 300, 200)
 		v.see([]Body{around, within}, cam, nil)
 		for _, p := range v.pixels {
@@ -49,7 +50,7 @@ func TestSheetsFollowTheShape(t *testing.T) {
 	} {
 		shots := make([]Shot, len(c.views))
 		for i, v := range c.views {
-			shots[i] = Shot{Bodies: []Body{c.body}, Camera: Cameras[v]}
+			shots[i] = Shot{Bodies: []Body{c.body}, Camera: Sides[v].Camera()}
 		}
 		width, height := min(Columns, len(shots))*tileWidth, (len(shots)+Columns-1)/Columns*tileHeight
 		if got := columns(shots, width, height); got != c.want {

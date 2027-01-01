@@ -7,10 +7,6 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
 )
 
-// Angle is where a camera stands: degrees around the set, 0 in front of it and 90 to
-// the right, and above the ground.
-type Angle struct{ Around, Above float64 }
-
 // Lens is how a camera looks at things. Length is measured like on a camera for 35 mm
 // film, Zoom 2 shows things twice as large, and Place is where in the picture their
 // middle lies, from 0 to 1 to the right and down.
@@ -33,7 +29,7 @@ const filled = 0.74
 // Framed puts a camera at every angle so that the points fit into a picture of this
 // size. They all look at the same place from the same distance, so nothing jumps in a
 // film.
-func Framed(points []render.Vec, angles []Angle, lens Lens, size image.Point) []Camera {
+func Framed(points []render.Vec, angles []render.Angle, lens Lens, size image.Point) []Camera {
 	points = Outermost(points)
 	cameras := turned(angles, lens, size)
 	lo, hi := render.Body{Points: points}.Bounds()
@@ -65,7 +61,7 @@ func Framed(points []render.Vec, angles []Angle, lens Lens, size image.Point) []
 
 // Aimed puts a camera at every angle so that it looks right at a point, and a ball of
 // this radius around it fits into a picture of this size.
-func Aimed(at render.Vec, radius float64, angles []Angle, lens Lens, size image.Point) []Camera {
+func Aimed(at render.Vec, radius float64, angles []render.Angle, lens Lens, size image.Point) []Camera {
 	cameras, away := turned(angles, lens, size), 1e-6
 	for _, c := range cameras {
 		away = max(away, radius*math.Hypot(1, 1/(min(c.wide, c.high)*filled)))
@@ -74,7 +70,7 @@ func Aimed(at render.Vec, radius float64, angles []Angle, lens Lens, size image.
 }
 
 // turned are cameras that look in the right direction, but do not stand anywhere yet.
-func turned(angles []Angle, lens Lens, size image.Point) []Camera {
+func turned(angles []render.Angle, lens Lens, size image.Point) []Camera {
 	cameras := make([]Camera, len(angles))
 	longer := float64(max(size.X, size.Y))
 	for i, a := range angles {

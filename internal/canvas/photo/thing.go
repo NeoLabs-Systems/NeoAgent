@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
-	"github.com/NeoLabs-Systems/neoagent/internal/canvas/studio"
 )
 
 // Thing is what stands before the camera.
@@ -14,7 +13,7 @@ type Thing struct {
 	// Groups are second names of the bodies; nil if they have none.
 	Groups []string
 	// From is the side it looks best from.
-	From studio.Angle
+	From render.Angle
 	// Motion is nil if nothing moves.
 	Motion *Motion
 }
@@ -34,7 +33,7 @@ func (t Thing) places(at float64) []render.Place {
 }
 
 // only is the thing without its other bodies.
-func (t Thing) only(wanted names) (Thing, error) {
+func (t Thing) only(wanted render.Names) (Thing, error) {
 	if len(wanted) == 0 {
 		return t, nil
 	}
@@ -63,7 +62,7 @@ func pick[T any](from []T, which []int) []T {
 }
 
 // find tells which bodies have one of these names.
-func (t Thing) find(wanted names) ([]int, error) {
+func (t Thing) find(wanted render.Names) ([]int, error) {
 	var out []int
 	var known []string
 	for i, b := range t.Bodies {

@@ -18,7 +18,7 @@ type scene struct {
 	size     image.Point
 	// The camera goes from one side to another, and looks at a point, at focus, at the
 	// near bodies or, without any of them, at all there is.
-	from, to studio.Angle
+	from, to render.Angle
 	lens     studio.Lens
 	point    *render.Vec
 	focus    []render.Vec
@@ -57,19 +57,19 @@ func (p Photographer) scene(ctx context.Context, userID int64, thing Thing, w Wo
 		return nil, err
 	}
 	s := &scene{thing: thing, light: m.light, backdrop: backdrop, size: size, from: thing.From, at: w.At, seconds: w.Seconds,
-		lens: lens(w), point: w.Focus.point}
-	if len(w.Focus.parts) > 0 {
-		if s.near, err = thing.find(w.Focus.parts); err != nil {
+		lens: lens(w), point: w.Focus.Point}
+	if len(w.Focus.Names) > 0 {
+		if s.near, err = thing.find(w.Focus.Names); err != nil {
 			return nil, err
 		}
 	}
 	if w.From != nil {
-		s.from = studio.Angle(*w.From)
+		s.from = *w.From
 	}
 	s.to = s.from
 	switch {
 	case w.To != nil:
-		s.to = studio.Angle(*w.To)
+		s.to = *w.To
 	case thing.Motion == nil: // in a film something should happen
 		s.to.Around += 360
 	}
@@ -96,7 +96,7 @@ func or(v, usual float64) float64 {
 // take is one picture of a series: where the bodies are, and the camera.
 type take struct {
 	places []render.Place
-	angle  studio.Angle
+	angle  render.Angle
 }
 
 // still is the series of one picture.
@@ -114,7 +114,7 @@ func (s *scene) series(count int) []take {
 		if circle {
 			on = float64(i) / float64(count)
 		}
-		out[i].angle = studio.Angle{Around: s.from.Around + on*(s.to.Around-s.from.Around), Above: s.from.Above + on*(s.to.Above-s.from.Above)}
+		out[i].angle = render.Angle{Around: s.from.Around + on*(s.to.Around-s.from.Around), Above: s.from.Above + on*(s.to.Above-s.from.Above)}
 		if s.thing.Motion != nil {
 			out[i].places = s.thing.places(part * s.thing.Motion.Until)
 		}
@@ -128,7 +128,7 @@ const framedMoments = 24
 // cameras stand so that all there is to see fits into every picture of a series. Around
 // a point they show as much as the whole thing is large.
 func (s *scene) cameras(takes []take) []studio.Camera {
-	angles := make([]studio.Angle, len(takes))
+	angles := make([]render.Angle, len(takes))
 	for i, t := range takes {
 		angles[i] = t.angle
 	}

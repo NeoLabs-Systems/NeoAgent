@@ -22,7 +22,6 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/canvastest"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
-	"github.com/NeoLabs-Systems/neoagent/internal/canvas/studio"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/video"
 )
 
@@ -47,7 +46,7 @@ func plate(name string, middle render.Vec, paint string) render.Body {
 // signal is a red and a green plate. With a motion the red one goes up.
 func signal(moves bool) Thing {
 	out := Thing{Bodies: []render.Body{plate("stop", render.Vec{-8, 0, 0}, "#c02020"), plate("go", render.Vec{8, 0, 0}, "#20a030")},
-		Groups: []string{"", "light"}, From: studio.Angle{Above: 70}}
+		Groups: []string{"", "light"}, From: render.Angle{Above: 70}}
 	if moves {
 		out.Motion = &Motion{Until: 2, Seconds: 0.5, Places: func(at float64) []render.Place {
 			up := render.Still
@@ -282,7 +281,7 @@ func TestSeries(t *testing.T) {
 		t.Errorf("the motion goes along %+v", got)
 	}
 	got = series(signal(false), `{"from": "front", "to": [60, 40]}`, 5)
-	if got[4].angle != (studio.Angle{Around: 60, Above: 40}) || got[1].angle.Around >= 15 || got[2].angle.Around != 30 {
+	if got[4].angle != (render.Angle{Around: 60, Above: 40}) || got[1].angle.Around >= 15 || got[2].angle.Around != 30 {
 		t.Errorf("from side to side goes along %+v", got)
 	}
 }

@@ -18,11 +18,10 @@ const supersample = 2
 // Camera looks at the model without perspective, so that lengths compare.
 type Camera struct{ right, up, toward Vec }
 
-// LookFrom is a camera at these angles, in degrees. Azimuth 0 looks from the
-// front, elevation 90 from above.
-func LookFrom(azimuth, elevation float64) Camera {
-	sa, ca := math.Sincos(azimuth * math.Pi / 180)
-	se, ce := math.Sincos(elevation * math.Pi / 180)
+// Camera looks at the model from there.
+func (a Angle) Camera() Camera {
+	sa, ca := math.Sincos(a.Around * math.Pi / 180)
+	se, ce := math.Sincos(a.Above * math.Pi / 180)
 	right, toward := Vec{ca, sa, 0}, Vec{sa * ce, -ca * ce, se}
 	return Camera{right: right, up: toward.Cross(right), toward: toward}
 }
@@ -35,22 +34,6 @@ func (c Camera) Window(middle Vec, size float64) Body {
 	right, up := c.right.Scale(size/2), c.up.Scale(size/2)
 	return Body{Points: []Vec{middle.Sub(right), middle.Add(right), middle.Sub(up), middle.Add(up)}}
 }
-
-// Sides are the usual views by name: how many degrees around, to the right from the
-// front, and above.
-var Sides = map[string][2]float64{
-	"front": {0, 0}, "right": {90, 0}, "back": {180, 0}, "left": {270, 0}, "top": {0, 90}, "bottom": {0, -90},
-	"iso": {35, 30}, "iso-back": {215, 30}, "iso-below": {35, -30},
-}
-
-// Cameras look from the Sides.
-var Cameras = func() map[string]Camera {
-	out := make(map[string]Camera, len(Sides))
-	for name, at := range Sides {
-		out[name] = LookFrom(at[0], at[1])
-	}
-	return out
-}()
 
 // Section cuts the bodies open across x, y or z: what lies on the camera's side
 // of the plane is left away.

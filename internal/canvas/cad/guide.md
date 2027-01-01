@@ -129,11 +129,11 @@ Most parts come out of a printer that lays plastic in lines, layer on layer. Dec
 
 ## Looking closer
 
-Every build comes with a picture: three slanted views, front, top, and one cut open. `view` on canvas_read asks for one large picture instead, such as `{ "from": [30, 15], "around": "handle" }`:
+Every build comes with a picture: three slanted views, front, top, and one cut open. `view` on canvas_read asks for one large picture instead, such as `{ "from": [30, 15], "focus": "handle" }`:
 
-- `"from"` — front, back, left, right, top, bottom, iso, iso-back, iso-below, or the degrees around to the right of the front and up.
-- `"around"` — goes close to a part or a group, or to a point [x, y, z], and leaves what is around it in the picture.
-- `"size": 40` — how many millimetres to show.
+- `"from"` — front, back, left, right, top, bottom, iso, iso-back, iso-below, or [degrees around to the right of the front, degrees up].
+- `"focus"` — goes close to parts or groups, or to a point [x, y, z], and leaves what is around it in the picture.
+- `"width": 40` — how many millimetres to show.
 - `"section": { "axis": "x", "at": 0 }` — cuts it open.
 - `"only": ["lid"]` — some of the parts or groups. Of a large model you get the groups; this also tells the measurements of what it shows.
 - `"printed": true` — how the parts lie on the bed.

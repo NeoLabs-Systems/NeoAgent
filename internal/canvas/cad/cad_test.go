@@ -333,8 +333,8 @@ func TestPictures(t *testing.T) {
 	r := build(t, src.Files[mainFile])
 	seen := map[string]bool{}
 	for _, view := range []string{"", `{"from":"front"}`, `{"from":"iso","section":{"axis":"x","at":0}}`, `{"from":"top","only":["lid"]}`, `{"printed":true}`,
-		`{"from":[20,-15]}`, `{"from":"front","around":"lid"}`, `{"from":"front","around":["base"],"size":8}`, `{"from":"front","around":[10,0,31]}`, `{"from":"front","around":[10,0,31],"size":4}`, `{"from":"front","size":12}`,
-		`{"from":null,"around":null,"size":12,"section":null,"only":null,"printed":null,"at":null}`} {
+		`{"from":[20,-15]}`, `{"from":"front","focus":"lid"}`, `{"from":"front","focus":["base"],"width":8}`, `{"from":"front","focus":[10,0,31]}`, `{"from":"front","focus":[10,0,31],"width":4}`, `{"from":"front","width":12}`,
+		`{"from":null,"focus":null,"width":12,"section":null,"only":null,"printed":null,"at":null}`} {
 		p, err := module.Picture(t.Context(), src, r, json.RawMessage(view))
 		if err != nil {
 			t.Fatalf("%s: %v", view, err)
@@ -345,7 +345,7 @@ func TestPictures(t *testing.T) {
 		seen[string(p.PNG)] = true
 	}
 	for _, view := range []string{`{"from":"moon"}`, `{"only":["nose"]}`, `{"section":{"axis":"w"}}`, `{"form":"top"}`,
-		`{"from":[20]}`, `{"from":[0,120]}`, `{"around":"nose"}`, `{"around":[1,2]}`, `{"around":[0,0,300]}`, `{"around":"lid","size":-2}`, `{"size":-5}`} {
+		`{"from":[20]}`, `{"from":[0,120]}`, `{"focus":"nose"}`, `{"focus":[1,2]}`, `{"focus":[0,0,300]}`, `{"focus":"lid","width":-2}`, `{"width":-5}`} {
 		var mistake *canvas.SourceError
 		if _, err := module.Picture(t.Context(), src, r, json.RawMessage(view)); !errors.As(err, &mistake) {
 			t.Errorf("%s gave %v, want a mistake", view, err)
@@ -379,7 +379,7 @@ func TestCloseUpsShowWhatTheyAreAbout(t *testing.T) {
 		return count
 	}
 	whole := red(`{"from":"front"}`)
-	for _, view := range []string{`{"from":"front","around":"lamp"}`, `{"from":"front","around":["lamp"],"size":20}`, `{"from":"front","around":[0,0,606],"size":20}`} {
+	for _, view := range []string{`{"from":"front","focus":"lamp"}`, `{"from":"front","focus":["lamp"],"width":20}`, `{"from":"front","focus":[0,0,606],"width":20}`} {
 		if near := red(view); near < 500*max(whole, 1) {
 			t.Errorf("%s shows the lamp on %d pixels, the whole on %d", view, near, whole)
 		}

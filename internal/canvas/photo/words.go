@@ -19,8 +19,8 @@ import (
 // be left out.
 type Words struct {
 	// From is where the camera stands, and To where it ends in a film.
-	From *side `json:"from"`
-	To   *side `json:"to"`
+	From *render.Angle `json:"from"`
+	To   *render.Angle `json:"to"`
 	// Zoom 2 shows things twice as large. Lens is its length in millimetres.
 	Zoom float64 `json:"zoom"`
 	Lens float64 `json:"lens"`
@@ -33,65 +33,11 @@ type Words struct {
 	// At is the moment of the motion in a picture.
 	At float64 `json:"at"`
 	// Only shows nothing but these parts, and Focus goes close to something.
-	Only  names `json:"only"`
-	Focus spot  `json:"focus"`
+	Only  render.Names `json:"only"`
+	Focus render.Spot  `json:"focus"`
 
-	Background names  `json:"background"`
-	Light      string `json:"light"`
-}
-
-// side is a name out of render.Sides, or degrees around and above.
-type side studio.Angle
-
-func (s *side) UnmarshalJSON(raw []byte) error {
-	var name string
-	if json.Unmarshal(raw, &name) == nil {
-		at, ok := render.Sides[name]
-		if !ok {
-			return fmt.Errorf("there is no side %q: use %s, or [degrees around, degrees above]", name, strings.Join(slices.Sorted(maps.Keys(render.Sides)), ", "))
-		}
-		*s = side{at[0], at[1]}
-		return nil
-	}
-	var at []float64
-	if json.Unmarshal(raw, &at) != nil || len(at) != 2 {
-		return fmt.Errorf("a side is a name such as \"iso\", or [degrees around, degrees above], not %s", raw)
-	}
-	if at[1] < -90 || at[1] > 90 {
-		return fmt.Errorf("a camera stands from -90 to 90 degrees above, not %s", render.Number(at[1]))
-	}
-	*s = side{at[0], at[1]}
-	return nil
-}
-
-// names are one, or a list of them.
-type names []string
-
-func (n *names) UnmarshalJSON(raw []byte) error {
-	var one string
-	if string(raw) != "null" && json.Unmarshal(raw, &one) == nil {
-		*n = names{one}
-		return nil
-	}
-	return json.Unmarshal(raw, (*[]string)(n))
-}
-
-// spot is what to look at: parts and groups by their names, or a point of the model.
-type spot struct {
-	parts names
-	point *render.Vec
-}
-
-func (s *spot) UnmarshalJSON(raw []byte) error {
-	var at []float64
-	if json.Unmarshal(raw, &at) != nil || len(at) == 0 {
-		return json.Unmarshal(raw, &s.parts)
-	}
-	if len(at) != 3 {
-		return fmt.Errorf("a point is [x, y, z] in millimetres, not %s", raw)
-	}
-	s.point = &render.Vec{at[0], at[1], at[2]}
-	return nil
+	Background render.Names `json:"background"`
+	Light      string       `json:"light"`
 }
 
 func wrong(format string, args ...any) error {

@@ -26,12 +26,12 @@ func overview(parts []part) *image.NRGBA {
 	}
 	size := func(axis int) string { return render.Number(hi[axis] - lo[axis]) }
 	out := render.Tiles([]render.Shot{
-		{Bodies: used, Camera: render.Cameras["iso"], Label: "iso, from the front right"},
-		{Bodies: used, Camera: render.Cameras["iso-back"], Label: "iso-back, from the back left"},
-		{Bodies: bodies, Camera: render.Cameras["iso-below"], Label: "iso-below, from below"},
-		{Bodies: bodies, Camera: render.Cameras["front"], Label: "front, x " + size(0) + " by z " + size(2)},
-		{Bodies: bodies, Camera: render.Cameras["top"], Label: "top, x " + size(0) + " by y " + size(1)},
-		{Bodies: bodies, Camera: render.Cameras["iso-back"], Cut: &render.Section{Axis: across, At: middle[across]}, Label: "cut open at " + "xyz"[across:across+1] + " = " + render.Number(middle[across])},
+		{Bodies: used, Camera: render.Sides["iso"].Camera(), Label: "iso, from the front right"},
+		{Bodies: used, Camera: render.Sides["iso-back"].Camera(), Label: "iso-back, from the back left"},
+		{Bodies: bodies, Camera: render.Sides["iso-below"].Camera(), Label: "iso-below, from below"},
+		{Bodies: bodies, Camera: render.Sides["front"].Camera(), Label: "front, x " + size(0) + " by z " + size(2)},
+		{Bodies: bodies, Camera: render.Sides["top"].Camera(), Label: "top, x " + size(0) + " by y " + size(1)},
+		{Bodies: bodies, Camera: render.Sides["iso-back"].Camera(), Cut: &render.Section{Axis: across, At: middle[across]}, Label: "cut open at " + "xyz"[across:across+1] + " = " + render.Number(middle[across])},
 	})
 	legend(out, parts, 14, out.Bounds().Dy()-14)
 	return out
