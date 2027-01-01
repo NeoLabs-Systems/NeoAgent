@@ -61,9 +61,15 @@ class Viewer extends Space {
     this.drawChips();
   }
 
+  render() {
+    const seen = this.parts.filter((p) => p.visible).map((p) => p.name);
+    return { from: this.angle(), ...(seen.length && seen.length < this.parts.length && { only: seen }) };
+  }
+
   addPart(part) {
     const surface = new Drawn(part.mesh.geometry(), new MeshStandardMaterial({
       color: part.color, roughness: 0.62, metalness: 0, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1,
+      ...(part.material === "glass" && { transparent: true, opacity: 0.4, depthWrite: false }),
     }));
     surface.castShadow = surface.receiveShadow = true;
     const lines = new LineSegments(part.mesh.outline(), new LineBasicMaterial({ color: 0x1c2117, transparent: true, opacity: 0.42 }));

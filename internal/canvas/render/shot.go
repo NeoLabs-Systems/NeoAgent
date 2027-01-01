@@ -25,8 +25,6 @@ type Shot struct {
 	Camera Camera
 	Cut    *Section
 	Label  string
-	// Ground puts the shadow of the bodies on the plane they stand on.
-	Ground bool
 }
 
 func (s Shot) frame() []Body {
@@ -40,9 +38,6 @@ func (s Shot) frame() []Body {
 func (s Shot) Draw(width, height int) *image.NRGBA {
 	v := aim(s.frame(), s.Camera, width, height)
 	v.see(s.Bodies, s.Camera, s.Cut)
-	if s.Ground {
-		v.ground(s.Bodies, s.Camera, [2]float64{0.35, 0.2})
-	}
 	return v.shade(s.Bodies, s.Camera)
 }
 

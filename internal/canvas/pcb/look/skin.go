@@ -19,9 +19,11 @@ type skin struct {
 }
 
 const (
-	skinScale  = 40   // pixels per millimetre for the viewer
-	photoScale = 44   // and for photos
-	skinSize   = 4096 // the longest side
+	skinScale  = 40 // pixels per millimetre for the viewer
+	photoScale = 44 // for a look at it
+	// FineScale is for pictures for people.
+	FineScale = 100
+	skinSize  = 4096 // the longest side
 )
 
 // newSkin paints a face.
@@ -128,7 +130,7 @@ func (s *skin) paint(mask [3][3]uint8, layers []*image.Alpha, rims *image.Alpha)
 func clamp(v, n int) int { return min(n-1, max(0, v)) }
 
 // at is what the face looks like at a point, smoothed between the pixels.
-func (s *skin) at(p geom.Point, facing float64) render.Look {
+func (s *skin) at(p geom.Point) render.Look {
 	x, y := s.pixel(p)
 	x, y = x-0.5, y-0.5
 	x0, y0 := math.Floor(x), math.Floor(y)
@@ -149,7 +151,7 @@ func (s *skin) at(p geom.Point, facing float64) render.Look {
 		tx += k.share * (float64(s.relief.Pix[i]) - 127.5) / 127
 		ty += k.share * (float64(s.relief.Pix[i+1]) - 127.5) / 127
 	}
-	return render.Look{Color: c, Finish: render.Finish{Metal: shiny, Gloss: 1 - rough}, Tilt: render.Vec{tx, ty, 0}.Scale(math.Abs(facing)), Gone: alpha < 0.5}
+	return render.Look{Color: c, Finish: render.Finish{Metal: shiny, Gloss: 1 - rough}, Tilt: render.Vec{tx, ty, 0}, Gone: alpha < 0.5}
 }
 
 // light are the shades of a picture as light.

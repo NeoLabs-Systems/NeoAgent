@@ -12,8 +12,8 @@ description: How agents build designs, 3D parts and circuit boards beside the ch
 
 | Kind | For | Sources | Saves as |
 |---|---|---|---|
-| `cad` | Real objects with exact measurements, from a bracket to a machine that moves | `model.js` | STL, 3MF, GLB, PNG, parts list as CSV |
-| `pcb` | Circuit boards with two layers of copper, ready for a manufacturer | `board.js`, `<part>.part.json` | Gerber and drill files as ZIP, parts list and placement as CSV, GLB, PNG |
+| `cad` | Real objects with exact measurements, from a bracket to a machine that moves | `model.js` | STL, 3MF, GLB, PNG, MP4, parts list as CSV |
+| `pcb` | Circuit boards with two layers of copper, ready for a manufacturer | `board.js`, `<part>.part.json` | Gerber and drill files as ZIP, parts list and placement as CSV, GLB, PNG, MP4 |
 | `design` | Anything flat: posters, screens, slides, click-through prototypes | HTML artboards, CSS, SVG, `controls.json` | PNG, PDF, one HTML file |
 
 3D parts are computed in the server itself, with the [Manifold](https://github.com/elalish/manifold) geometry kernel; nothing has to be installed, and there is no STEP export. Circuit boards are placed, routed, checked and drawn there too, without KiCad or any other program. Pictures of a design, and its PNG and PDF, are drawn by the browser of the user's [cloud computer](runtime-and-tools.md), or, with `TERMINAL_ENV=host`, by the Chromium or Chrome installed on the server. Without one the design still shows live in the app.
@@ -25,6 +25,7 @@ description: How agents build designs, 3D parts and circuit boards beside the ch
 - **Find it again.** The message that built it has a button for it, also while the agent is still at work. The button at the top of the chat lists all canvases of the agent, and the [Library](library.md) those of all agents.
 - **Minimize or close.** Minimized, a canvas leaves a tab at the edge and comes back as it was, with the same view. Closed, it stays closed until it is opened again.
 - **See it in use.** 3D designs come with what they are for, such as a letter that runs through a letter opener. It can be hidden like any part, is in pictures, and never in STL, 3MF, GLB or the parts list. In a model these are parts with `prop: true`.
+- **Get a picture or a film of it.** Ask the agent for a render, or choose Picture or Video where files are saved: that one is taken from where you look at it, with the parts you see. The canvas shows how far it is and can stop it. The file is in the [Library](library.md), too.
 - **Change it.** Move the controls, type into the texts of a design, or pick a part or an element and mention it in the message field. Every change is a version; older ones can be brought back.
 - **In other chats.** In a messenger the agent sends a picture, or the file the user asked for.
 
@@ -33,7 +34,7 @@ description: How agents build designs, 3D parts and circuit boards beside the ch
 1. **`canvas_open`** makes a canvas or goes on with one, and returns the guide of its kind.
 2. **`canvas_edit`** writes files, replaces exact text or sets controls. The server builds the result and returns measured facts, findings with their line, and a picture. A mistake in the source comes back with its line; the last good version stays on screen.
 3. **`canvas_read`** looks again: files, measurements, or another view. A 3D part can be seen from any angle, close to one of its parts, cut open, or at a moment of its motion.
-4. **`canvas_export`** saves a file as an artifact, to send with `send_message`.
+4. **`canvas_export`** saves a file as an artifact, to send with `send_message`. With a picture or a film, the agent gets to see the result before it hands it over.
 
 **Drafts.** The model writes a `canvas_edit` bit by bit. About once a second the agent engine hands over what is there (`ai.CallWatcher`), and the module builds it with `Source.Draft` set: quickly, without checks, leaving out what is only half written. This happens only while somebody has the canvas open, and nothing of it is stored. A canvas is unfinished from the first change of a run until every run that works on it has ended.
 
@@ -44,6 +45,24 @@ The guide for 3D parts asks the agent to look at photos of what it copies before
 ## Round shapes
 
 Bodies can be joined and cut with `blend`, a radius that rounds the edge where they meet, as on a cast part. `internal/canvas/script/kernel/build/seam.h` works out where a ball of that radius cannot get; everything else of the bodies stays exact. An outline can change its size while it is swept along a path, for handles, horns and limbs.
+
+## Pictures and films
+
+3D parts and circuit boards can be rendered as a picture (PNG) or a film (MP4, H.264 without sound). The server follows the light itself, on the processor: no Blender, no graphics card, no ffmpeg and no cloud computer. The agent describes a render in a few words, which [`photo/guide.md`](https://github.com/NeoLabs-Systems/neoagent/blob/main/internal/canvas/photo/guide.md) explains to it:
+
+| Word | Means |
+|---|---|
+| `from`, `to` | Where the camera stands, and in a film where it ends |
+| `zoom`, `lens`, `place`, `focus`, `only` | What is in the picture, how large and where |
+| `size`, `seconds`, `at` | Pixels, length of a film, moment of a motion |
+| `light` | `soft`, `sun`, `warm` or `dark` |
+| `background` | Left out, a quiet one that fits the light. Otherwise `transparent` (pictures only), one color or two, `studio`, or a picture of the user |
+
+- **Materials.** In a model, `part(…, { material: "wood" })` says what a part is made of, which changes only how it looks. Without it, parts look like plastic, and bought ones like metal.
+- **Motion.** A model that moves goes through its motion once in a film. Anything else turns around once, unless `to` says otherwise.
+- **Drafts.** `canvas_read` with the view `{ "render": { … } }` takes a rough picture in a moment, or six moments of a film.
+- **Time.** A picture takes seconds to a minute, a film minutes, depending on its size and the server. Renders take turns and leave at least a quarter of the processors free, as far as there is more than one. After 20 minutes one is given up; a film that would take longer says so after its first pictures.
+- **Limits.** Up to 3840 pixels a side for pictures and 1920 for films. No sound, and no video as a background.
 
 ## Printing
 
@@ -73,6 +92,7 @@ The agent writes which parts there are, what connects them and what matters abou
 |---|---|
 | `internal/canvas` | Storage, versions, builds, access, the page around every canvas, and the agent's tools. It knows no kind. |
 | `internal/canvas/script`, `render`, `gltf`, `wasm`, `parallel` | What kinds share: scripts in a sandbox with the geometry kernel, pictures of solid bodies without a browser, 3D files, and work on all processors whose crash fails one build and not the server. |
+| `internal/canvas/studio`, `video`, `photo` | Renders: `studio` follows the light through a set of bodies, `video` turns pictures into an MP4 file, and `photo` connects both with the words of the agent. |
 | `internal/canvas/cad` | 3D parts. `lib/` is the language of the models, `viewer/` the 3D view. |
 | `internal/canvas/pcb` | Circuit boards, see below. |
 | `internal/canvas/design` | Designs. `page/` runs inside the artboards, `viewer/` around them. |
@@ -81,7 +101,9 @@ The agent writes which parts there are, what connects them and what matters abou
 
 A new kind is a package that implements `canvas.Module` (what it is for, its guide, build, picture, export, viewer) and one entry in `canvasModules`. Tools, storage, versions, page and app stay as they are. Two optional interfaces add changes by hand (`HandEditor`) and keep files of the user that a source names (`Adopter`).
 
-`internal/canvas/script/kernel/build/build.sh` rebuilds the kernel from pinned versions of Manifold and QuickJS.
+A kind whose things can be photographed describes them as a `photo.Thing` (bodies, materials and how they move) and gets all formats, words and the guide from `photo`.
+
+`internal/canvas/script/kernel/build/build.sh` rebuilds the kernel from pinned versions of Manifold and QuickJS, `internal/canvas/video/build/build.sh` the encoder from a pinned version of [minih264](https://github.com/lieff/minih264).
 
 Inside `internal/canvas/pcb` each package does one thing, and those that check import none of those that make:
 

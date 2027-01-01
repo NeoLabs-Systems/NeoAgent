@@ -1,6 +1,7 @@
 package cad
 
 import (
+	"bytes"
 	"encoding/binary"
 	"encoding/csv"
 	"encoding/json"
@@ -97,7 +98,7 @@ part("rail", box(140, 20, 5).move(50, 0, 8), { print: false });`)
 		if err != nil {
 			t.Fatal(err)
 		}
-		return binary.LittleEndian.Uint32(out[80:])
+		return binary.LittleEndian.Uint32(out.Content[80:])
 	}
 	if all, feet, rail := export(""), export("foot"), export("rail"); all != feet || rail != 12 {
 		t.Errorf("triangles: all %d, feet %d, rail %d", all, feet, rail)
@@ -107,7 +108,7 @@ part("rail", box(140, 20, 5).move(50, 0, 8), { print: false });`)
 	if err != nil {
 		t.Fatal(err)
 	}
-	rows, err := csv.NewReader(strings.NewReader(string(list))).ReadAll()
+	rows, err := csv.NewReader(bytes.NewReader(list.Content)).ReadAll()
 	if err != nil || len(rows) != 3 || !slices.Equal(rows[1][:4], []string{"foot", "", "3", "printed"}) || rows[2][3] != "bought" {
 		t.Errorf("the parts list is %v, %v", rows, err)
 	}
@@ -178,7 +179,7 @@ cycle({ until: 2, seconds: 3 });`)
 	tip := m.parts[1]
 	for i := range 101 {
 		share := float64(i) / 100
-		c := posed(render.Body{Points: []render.Vec{tip.Pivot}}, tip.Pivot, poseAt(tip.Poses, share)).Points[0]
+		c := placeOf(tip.Pivot, poseAt(tip.Poses, share)).Of(tip.Pivot)
 		sin, cos := math.Sincos(4 * math.Pi * share)
 		if want := (render.Vec{100 * cos, 100 * sin, 2}); c.Sub(want).Length() > 0.35 {
 			t.Fatalf("at %v of the cycle the tip is at %v, want %v", share, c, want)
@@ -231,10 +232,11 @@ func TestFilm(t *testing.T) {
 func TestGLBMoves(t *testing.T) {
 	t.Parallel()
 	src := source(`part("still", box(5, 5, 5)); part("hand", box(4, 4, 4).move(50), { motion: (p, t) => p.turn("z", 90 * t) }); cycle({ seconds: 2 });`)
-	raw, err := module.Export(t.Context(), src, build(t, src.Files[mainFile]), canvas.ExportRequest{Format: "glb"})
+	out, err := module.Export(t.Context(), src, build(t, src.Files[mainFile]), canvas.ExportRequest{Format: "glb"})
 	if err != nil {
 		t.Fatal(err)
 	}
+	raw := out.Content
 	size := binary.LittleEndian.Uint32(raw[12:])
 	var scene struct {
 		Nodes       []struct{ Translation []float64 }

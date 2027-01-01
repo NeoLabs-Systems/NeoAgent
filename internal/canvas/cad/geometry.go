@@ -6,8 +6,10 @@ import (
 	"math"
 	"slices"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/photo"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/studio"
 )
 
 func newBody(p part, m kernel.Mesh) render.Body {
@@ -17,7 +19,7 @@ func newBody(p part, m kernel.Mesh) render.Body {
 			b.Points[i][k] = float64(m.Positions[3*i+k])
 		}
 	}
-	return b
+	return b.Of(render.Materials[p.Material])
 }
 
 // plateGap is the space between two parts on the print bed.
@@ -95,16 +97,37 @@ func poseAt(poses []pose, share float64) pose {
 	return out
 }
 
-// posed puts a body where its pose says.
-func posed(b render.Body, pivot render.Vec, p pose) render.Body {
-	shift, w, turn := render.Vec{float64(p[0]), float64(p[1]), float64(p[2])}, float64(p[6]), render.Vec{float64(p[3]), float64(p[4]), float64(p[5])}
-	points := make([]render.Vec, len(b.Points))
-	for i, v := range b.Points {
-		side := turn.Cross(v.Sub(pivot)).Scale(2)
-		points[i] = v.Add(side.Scale(w)).Add(turn.Cross(side)).Add(shift)
+// placeOf is where a pose puts the points of a part.
+func placeOf(pivot render.Vec, p pose) render.Place {
+	w, turn := float64(p[6]), render.Vec{float64(p[3]), float64(p[4]), float64(p[5])}
+	turned := func(v render.Vec) render.Vec {
+		side := turn.Cross(v).Scale(2)
+		return v.Add(side.Scale(w)).Add(turn.Cross(side))
 	}
-	b.Points = points
-	return b
+	out := render.Place{Axes: [3]render.Vec{turned(render.Vec{1, 0, 0}), turned(render.Vec{0, 1, 0}), turned(render.Vec{0, 0, 1})}}
+	out.Shift = pivot.Add(render.Vec{float64(p[0]), float64(p[1]), float64(p[2])}).Sub(turned(pivot))
+	return out
+}
+
+// thing is the model as it stands before a camera.
+func (m model) thing() photo.Thing {
+	out := photo.Thing{Bodies: assembled(m.parts), Groups: make([]string, len(m.parts)), From: studio.Angle{Around: 30, Above: 20}}
+	for i, p := range m.parts {
+		out.Groups[i] = p.Group
+	}
+	if m.motion != nil {
+		out.Motion = &photo.Motion{Until: m.motion.Until, Seconds: m.motion.Seconds, Places: func(t float64) []render.Place {
+			places := make([]render.Place, len(m.parts))
+			for i, p := range m.parts {
+				places[i] = render.Still
+				if p.Poses != nil {
+					places[i] = placeOf(p.Pivot, poseAt(p.Poses, t/m.motion.Until))
+				}
+			}
+			return places
+		}}
+	}
+	return out
 }
 
 // meshAsset is a mesh the way the viewer reads it: the counts of points and of

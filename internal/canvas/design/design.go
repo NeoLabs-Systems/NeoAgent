@@ -121,7 +121,7 @@ func (m *Module) Picture(ctx context.Context, src canvas.Source, built *canvas.R
 }
 
 // Export saves the artboards, or one of them.
-func (m *Module) Export(ctx context.Context, src canvas.Source, built *canvas.Result, req canvas.ExportRequest) ([]byte, error) {
+func (m *Module) Export(ctx context.Context, src canvas.Source, built *canvas.Result, req canvas.ExportRequest) (*canvas.Output, error) {
 	d := built.Kept.(*design)
 	boards := d.boards
 	if req.Part != "" {
@@ -131,15 +131,22 @@ func (m *Module) Export(ctx context.Context, src canvas.Source, built *canvas.Re
 		}
 		boards = []artboard{one}
 	}
+	var content []byte
+	var err error
 	switch req.Format {
 	case "png":
-		return m.png(ctx, src.UserID, d, boards)
+		content, err = m.png(ctx, src.UserID, d, boards)
 	case "pdf":
-		return m.pdf(ctx, src.UserID, d, boards)
+		content, err = m.pdf(ctx, src.UserID, d, boards)
 	case "html":
-		return d.export(boards), nil
+		content = d.export(boards)
+	default:
+		err = &canvas.SourceError{Message: "a design cannot be saved as " + req.Format}
 	}
-	return nil, &canvas.SourceError{Message: "a design cannot be saved as " + req.Format}
+	if err != nil {
+		return nil, err
+	}
+	return &canvas.Output{Content: content}, nil
 }
 
 //go:embed viewer

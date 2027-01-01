@@ -32,6 +32,8 @@ const changedEvent = "canvas:changed"
 type Config struct {
 	Store   *Store
 	Modules []Module
+	// Keep stores a file for the user and returns the path other tools take.
+	Keep func(ctx context.Context, userID int64, f File) (string, error)
 	// Emit tells the user's apps about something; nil tells nobody.
 	Emit func(userID int64, event string, payload any)
 	// Working says whether a run is still going on; nil takes that for granted.
@@ -42,6 +44,7 @@ type Config struct {
 type Service struct {
 	cfg     Config
 	builds  *builds
+	renders *renders
 	watch   watchers
 	drafts  drafts
 	seed    maphash.Seed
@@ -50,7 +53,7 @@ type Service struct {
 
 // New creates a service.
 func New(cfg Config) *Service {
-	return &Service{cfg: cfg, builds: newBuilds(), drafts: drafts{open: map[string]*draft{}}, seed: maphash.MakeSeed()}
+	return &Service{cfg: cfg, builds: newBuilds(), renders: newRenders(), drafts: drafts{open: map[string]*draft{}}, seed: maphash.MakeSeed()}
 }
 
 // Kinds describes the modules there are.
@@ -244,6 +247,8 @@ func (s *Service) Picture(ctx context.Context, state *State, view json.RawMessag
 type File struct {
 	Name, ContentType string
 	Content           []byte
+	// Picture shows the agent what is in it, as a PNG. Often there is none.
+	Picture []byte
 	// Internal says that the user did not ask for it, such as a picture for the
 	// agent to look at.
 	Internal bool
@@ -251,23 +256,43 @@ type File struct {
 
 // Export saves an opened canvas in one of the formats of its module.
 func (s *Service) Export(ctx context.Context, state *State, req ExportRequest) (*File, error) {
-	m, err := s.module(state.Canvas.Kind)
+	format, _, err := s.format(state, req.Format)
 	if err != nil {
 		return nil, err
 	}
-	info := m.Info()
-	at := slices.IndexFunc(info.Exports, func(e Export) bool { return e.Format == req.Format })
+	if format.Rendered {
+		return s.renderAlong(ctx, state, req)
+	}
+	return s.export(ctx, state, req)
+}
+
+// format finds a format of a canvas that has something to save.
+func (s *Service) format(state *State, name string) (Export, Module, error) {
+	m, err := s.module(state.Canvas.Kind)
+	if err != nil {
+		return Export{}, nil, err
+	}
+	exports := m.Info().Exports
+	at := slices.IndexFunc(exports, func(e Export) bool { return e.Format == name })
 	if at < 0 {
 		var known []string
-		for _, e := range info.Exports {
+		for _, e := range exports {
 			known = append(known, e.Format)
 		}
-		return nil, apperr.New(http.StatusBadRequest, fmt.Sprintf("Unknown format %q. There are: %s.", req.Format, strings.Join(known, ", ")), "CANVAS_FORMAT")
+		return Export{}, nil, apperr.New(http.StatusBadRequest, fmt.Sprintf("Unknown format %q. There are: %s.", name, strings.Join(known, ", ")), "CANVAS_FORMAT")
 	}
 	if state.Result == nil {
-		return nil, apperr.New(http.StatusConflict, "There is nothing to save yet: the canvas has no version that builds.", "CANVAS_EMPTY")
+		return Export{}, nil, apperr.New(http.StatusConflict, "There is nothing to save yet: the canvas has no version that builds.", "CANVAS_EMPTY")
 	}
-	content, err := guarded(func() ([]byte, error) {
+	return exports[at], m, nil
+}
+
+func (s *Service) export(ctx context.Context, state *State, req ExportRequest) (*File, error) {
+	format, m, err := s.format(state, req.Format)
+	if err != nil {
+		return nil, err
+	}
+	made, err := guarded(func() (*Output, error) {
 		return m.Export(ctx, s.source(state.Canvas, state.Version.Files, state.Version.Values), state.Result, req)
 	})
 	if err != nil {
@@ -277,7 +302,7 @@ func (s *Service) Export(ctx context.Context, state *State, req ExportRequest) (
 	if req.Part != "" {
 		name += " " + req.Part
 	}
-	return &File{Name: slug(name) + "." + req.Format, ContentType: info.Exports[at].ContentType, Content: content}, nil
+	return &File{Name: slug(name) + "." + req.Format, ContentType: format.ContentType, Content: made.Content, Picture: made.Picture}, nil
 }
 
 // summary is a canvas as the user's apps know it. Runs lets them show it with

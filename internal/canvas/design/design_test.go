@@ -242,7 +242,7 @@ func TestExportedPagesStandAlone(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		return string(out)
+		return string(out.Content)
 	}
 	one := save("Two")
 	if !strings.Contains(one, "second") || strings.Contains(one, "first") || strings.Contains(one, "data-at") || strings.Contains(one, "<!--text") || !strings.Contains(one, "height:100vh") {

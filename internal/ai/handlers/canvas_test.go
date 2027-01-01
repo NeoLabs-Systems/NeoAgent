@@ -45,7 +45,7 @@ func (f *fakeCanvases) Edit(_ context.Context, _ canvas.Caller, _ string, change
 
 func (f *fakeCanvases) Export(_ context.Context, _ canvas.Caller, _ string, req canvas.ExportRequest) (*canvas.Answer, error) {
 	f.export = req
-	return &canvas.Answer{Success: true}, nil
+	return &canvas.Answer{Success: true, Picture: "/moments.png"}, nil
 }
 
 func TestCanvasToolsPassOnWhatTheAgentAsked(t *testing.T) {
@@ -88,9 +88,15 @@ func TestCanvasToolsPassOnWhatTheAgentAsked(t *testing.T) {
 	if out := call("canvas_edit", dyn.Map{"id": "c", "note": "nothing"}); out["error"] == nil {
 		t.Errorf("an edit without a change answers %v", out)
 	}
-	call("canvas_export", dyn.Map{"id": "c", "format": "stl", "part": "lid"})
-	if fake.export != (canvas.ExportRequest{Format: "stl", Part: "lid"}) {
-		t.Errorf("export = %+v", fake.export)
+	if out := call("canvas_export", dyn.Map{"id": "c", "format": "mp4", "part": "lid", "render": dyn.Map{"seconds": 4.0}}); out["picture"] != "/moments.png" {
+		t.Errorf("export answers %v", out)
+	}
+	if got := fake.export; got.Format != "mp4" || got.Part != "lid" || string(got.Render) != `{"seconds":4}` {
+		t.Errorf("export = %+v", got)
+	}
+	call("canvas_export", dyn.Map{"id": "c", "format": "stl"})
+	if fake.export.Render != nil {
+		t.Errorf("nothing was said about a render, but %s", fake.export.Render)
 	}
 }
 

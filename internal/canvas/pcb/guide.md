@@ -133,4 +133,4 @@ Every build comes with a picture: the finished board from both sides, and the co
 - `{ "part": "U1" }` — everything about one part: how it stands, its copper and its circuit. With `show` one large picture of it.
 - `{ "net": "SDA" }` — a net on both sides and in the circuit.
 
-The photo is an illustration: heights and colors of the parts are typical ones. The color of the board is chosen again when it is ordered.
+Pictures of the board are illustrations: heights and colors of the parts are typical ones. The color of the board is chosen again when it is ordered.

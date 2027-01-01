@@ -1,10 +1,11 @@
 // The page of one canvas. It knows versions, controls and files; how a kind of
 // canvas looks is up to its viewer.js, whose default export is
 //
-//   mount(stage, host) -> { show(build) }
+//   mount(stage, host) -> { show(build), render() }
 //
 // show can take its time. When the files of the build do not come, it clears the stage,
-// so that nothing old is taken for the new build, and fails.
+// so that nothing old is taken for the new build, and fails. render says how a picture
+// looks like the stage now, in the words of the guide; it may be missing.
 //
 // host = { t, theme, el, icon, iconButton, menu, closeMenu, say, tray, asset(build, name),
 // mention(text), change(hand) }; mention is missing when there is no chat around the page.
@@ -12,6 +13,7 @@
 // findings of a build itself.
 import { closeMenu, el, icon, iconButton, menu, say } from "./dom.js";
 import { Controls } from "./controls.js";
+import { Renders } from "./renders.js";
 import { addWords, language, t, when } from "./strings.js";
 
 const query = new URLSearchParams(location.search);
@@ -38,8 +40,8 @@ function tell(message) {
   else parent.postMessage(text, location.origin);
 }
 
-async function call(path, body) {
-  const response = await fetch(path, body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+async function call(path, body, method = body ? "POST" : "GET") {
+  const response = await fetch(path, { method, headers: { "Content-Type": "application/json" }, body: body && JSON.stringify(body) });
   const answer = await response.json().catch(() => ({}));
   if (response.status === 401 && embedded) tell({ type: "expired" }); // the app opens the page anew
   if (!response.ok) throw Object.assign(new Error(answer.problem ?? answer.error ?? t("failed")), { status: response.status });
@@ -175,16 +177,18 @@ function visit(version) {
 // only there to look at.
 function formatList() {
   const parts = (state.build.scene?.parts ?? []).filter((p) => !p.prop), byPart = parts.length > 1 ? state.exports.filter((e) => e.byPart) : [];
-  const file = (format, part) => `export/${format}?version=${state.version.version}${part ? `&part=${encodeURIComponent(part)}` : ""}`;
-  const one = (p) => byPart.map((e) => formatButton(e.label, p.name, file(e.format, p.name)));
-  const whole = state.exports.map((e) => formatButton(e.label, byPart.includes(e) ? t("whole") : "", file(e.format)));
+  const { version } = state.version;
+  const file = ({ format }, part) => () => save(`export/${format}?version=${version}${part ? `&part=${encodeURIComponent(part)}` : ""}`);
+  const rendered = ({ format }) => () => busy(() => renders.start({ version, format, render: viewer?.render?.() }));
+  const one = (p) => byPart.map((e) => formatButton(e.label, p.name, file(e, p.name)));
+  const whole = state.exports.map((e) => formatButton(e.label, byPart.includes(e) ? t("whole") : "", e.rendered ? rendered(e) : file(e)));
   if (parts.length * byPart.length <= 8) return [...whole, ...parts.flatMap(one)];
   const pick = (p) => el("button", { type: "button", role: "menuitem", onclick: () => { closeMenu(); menu(saveButton, one(p)); } }, el("span", {}, p.name));
   return [...whole, el("button", { type: "button", role: "menuitem", onclick: () => { closeMenu(); menu(saveButton, parts.map(pick)); } }, el("span", {}, t("onePart")), el("small", {}, "›"))];
 }
 
-function formatButton(label, what, path) {
-  return el("button", { type: "button", role: "menuitem", onclick: () => { closeMenu(); save(path); } }, el("span", {}, t(label)), el("small", {}, what));
+function formatButton(label, what, onclick) {
+  return el("button", { type: "button", role: "menuitem", onclick: () => { closeMenu(); onclick(); } }, el("span", {}, t(label)), el("small", {}, what));
 }
 
 // save fetches first, so that a failure can be told instead of saved.
@@ -276,6 +280,7 @@ function listen() {
   const events = new EventSource("events");
   events.onopen = () => { if (lost) refresh().catch(() => {}); lost = false; };
   events.onmessage = () => { refresh().catch(() => {}); };
+  events.addEventListener("renders", (event) => renders.show(JSON.parse(event.data)));
   events.onerror = () => {
     if (!lost) say(t("offline"));
     lost = true;
@@ -290,7 +295,8 @@ function reconnect() {
 
 const coming = (text = "") => [el("div", { className: "pulse" }), el("b", {}, t("emptyTitle")), el("p", {}, text)];
 const empty = el("div", { className: "empty", hidden: true }, coming()); // until it is known what there is
-const tray = el("div", { className: "tray" }, hints);
+const renders = new Renders({ call, save, label: (format) => t(state.exports.find((e) => e.format === format).label) });
+const tray = el("div", { className: "tray" }, renders.node, hints);
 const sign = el("div", { className: "sign", hidden: true }, el("div", { className: "pulse" }), t("making"));
 stage.append(empty, banner, working, tray);
 stage.after(sign);

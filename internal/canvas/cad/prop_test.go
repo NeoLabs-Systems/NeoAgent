@@ -30,20 +30,20 @@ part("phone", box(68, 14, 140).move(0, 0, 4), { prop: true, motion: (p, t) => p.
 		t.Errorf("a phone too thick for its stand is all there is to say, got %q", told)
 	}
 
-	files := func(r *canvas.Result, format string) []byte {
+	files := func(r *canvas.Result, format, words string) []byte {
 		t.Helper()
-		out, err := module.Export(t.Context(), canvas.Source{}, r, canvas.ExportRequest{Format: format})
+		out, err := module.Export(t.Context(), canvas.Source{}, r, canvas.ExportRequest{Format: format, Render: json.RawMessage(words)})
 		if err != nil {
 			t.Fatalf("%s: %v", format, err)
 		}
-		return out
+		return out.Content
 	}
 	for _, format := range []string{"stl", "3mf", "glb", "csv"} {
-		if !bytes.Equal(files(used, format), files(alone, format)) {
+		if !bytes.Equal(files(used, format, ""), files(alone, format, "")) {
 			t.Errorf("the %s has the phone in it", format)
 		}
 	}
-	if bytes.Equal(files(used, "png"), files(alone, "png")) {
+	if bytes.Equal(files(used, "png", `{"size":[96,72]}`), files(alone, "png", `{"size":[96,72]}`)) {
 		t.Error("the picture does not show the phone")
 	}
 	if _, err := module.Export(t.Context(), canvas.Source{}, used, canvas.ExportRequest{Format: "stl", Part: "phone"}); err == nil {

@@ -560,8 +560,9 @@ func Build(ctx context.Context, d Deps) (*App, error) {
 	inbound.behavior = app.behavior
 	gitProxy := gitproxy.New(gitproxy.Config{Connections: gitproxy.DBConnections{DB: d.DB, Box: localBox}, Port: d.Cfg.Port, Log: d.Log})
 	a2aStore := newA2AStore(d.DB, localBox)
-	modules := canvasModules(canvasFiles{messageMedia{artifacts: &artifacts.Store{DB: d.DB, Root: artifactsDir}, workspaces: workspaces}}, app.computer.Manager)
-	canvases := newCanvases(d.DB, emitter.EmitToUser, link, modules)
+	kept := &artifacts.Store{DB: d.DB, Root: artifactsDir}
+	modules := canvasModules(canvasFiles{messageMedia{artifacts: kept, workspaces: workspaces}}, app.computer.Manager)
+	canvases := newCanvases(d.DB, kept, emitter.EmitToUser, link, modules)
 	app.library = newLibrary(d, app.computer, workspaces, modules, emitter.EmitToUser)
 	engineAPI := app.wireEngine(ctx, engineWiring{
 		d: d, link: link, chats: chatList, emitter: emitter, agents: agents, settings: baseSettings.Store, catalog: catalog, memory: memMgr, failures: failures,

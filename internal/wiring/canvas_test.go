@@ -39,7 +39,7 @@ func TestAgentLearnsEveryKindOfCanvas(t *testing.T) {
 		described[def.Name] = def.Description + dyn.Stringify(def.Parameters)
 	}
 	modules := canvasModules(canvasFiles{}, nil)
-	service := newCanvases(db, nil, &engineLink{}, modules)
+	service := newCanvases(db, nil, nil, &engineLink{}, modules)
 	agent := &canvas.AgentTools{Service: service}
 	shaper, policy := &ai.Shaper{Tools: registry}, ai.BuildLoopPolicy(dyn.Map{}, dyn.Map{})
 	for _, module := range modules {
@@ -77,7 +77,7 @@ func TestEveryFileOfTheCanvasPageIsServed(t *testing.T) {
 		todo = append(todo, "/canvas-app/"+module.Info().Kind+"/viewer.js")
 	}
 	mux := http.NewServeMux()
-	(&canvas.API{Service: newCanvases(nil, nil, nil, modules)}).Routes(mux)
+	(&canvas.API{Service: newCanvases(nil, nil, nil, nil, modules)}).Routes(mux)
 	for seen := map[string]bool{}; len(todo) > 0; {
 		file := todo[0]
 		if todo = todo[1:]; seen[file] {

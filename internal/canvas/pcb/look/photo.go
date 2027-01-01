@@ -1,69 +1,52 @@
 package look
 
 import (
+	"context"
 	"image"
-	"slices"
+	"sync"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/board"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/photo"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/studio"
 )
 
-// photo takes a picture of the board on a table, from the front or turned over; close
-// to a component, or of all of it.
-func photo(b Board, turned bool, near, width, height int) *image.NRGBA {
-	scale := float64(photoScale)
-	if near != board.NoComp {
-		scale *= 2
-	}
-	faces, bodies := plate(b)
-	layer, facing := board.Top, 1.0 // the other face lies on the table
-	if turned {
-		layer, facing = board.Back, -1
-	}
-	skin := newSkin(b, layer, scale)
-	faces[layer].Paint = func(p render.Vec) render.Look { return skin.at(flat(p), facing) }
-	bodies = append(bodies, faces[layer])
+// The sides from which a board looks best. Seen from above is its front.
+var front, back = studio.Angle{Around: -20, Above: 54}, studio.Angle{Around: 200, Above: -54}
 
-	var frame []render.Body
+// Thing is the board as it stands before a camera. What belongs to a component has its
+// name, and scale is how many pixels a millimetre of the board's faces has.
+func Thing(b Board, scale float64) photo.Thing {
+	faces, bodies := plate(b)
+	for layer := range faces {
+		skin := sync.OnceValue(func() *skin { return newSkin(b, board.Layer(layer), scale) })
+		faces[layer].Paint = func(p render.Vec) render.Look { return skin().at(flat(p)) }
+		bodies = append(bodies, faces[layer])
+	}
+	for i := range bodies {
+		bodies[i].Name = "board"
+	}
 	for _, part := range Bodies(b) {
-		bodies = append(bodies, part.Bodies...)
-		if part.Comp == near {
-			frame = slices.Clone(part.Bodies)
+		for _, body := range part.Bodies {
+			body.Name = b.Design.Comps[part.Comp].Ref
+			bodies = append(bodies, body)
 		}
 	}
-	if near == board.NoComp {
-		frame = slices.Clone(bodies)
-	} else { // with some of what is around it
-		court := b.Layout.Places[near].Box(b.Design.Comps[near].Footprint.Court).Grow(1.2)
-		frame = append(frame, render.Body{Points: level(court.Corners(), 0)})
-	}
-	if turned {
-		for _, some := range [][]render.Body{bodies, frame} {
-			for i := range some {
-				some[i] = over(some[i])
-			}
-		}
-	}
-	lo, hi := render.Extent(frame)
-	size, middle := hi.Sub(lo).Length(), lo.Add(hi).Scale(0.5)
-	camera := render.LookFrom(-20, 54).Close(middle, 3.6*size)
-	return render.Shot{Bodies: bodies, Frame: frame, Camera: camera}.Photo(width, height)
+	return photo.Thing{Bodies: bodies, From: front}
 }
 
-// over turns a body around y, as a hand turns a board.
-func over(b render.Body) render.Body {
-	turn := func(p render.Vec) render.Vec { return render.Vec{-p[0], p[1], -p[2]} }
-	points := make([]render.Vec, len(b.Points))
-	for i, p := range b.Points {
-		points[i] = turn(p)
+// quick is a small photo of the board from its front or its back; close to a component,
+// or of all of it.
+func quick(ctx context.Context, b Board, turned bool, near, width, height int) (*image.NRGBA, error) {
+	scale, focus := float64(photoScale), []render.Vec(nil)
+	if near != board.NoComp { // with some of what is around it
+		scale *= 2
+		court := b.Layout.Places[near].Box(b.Design.Comps[near].Footprint.Court).Grow(1.2)
+		focus = level(court.Corners(), 0)
 	}
-	b.Points = points
-	if paint := b.Paint; paint != nil {
-		b.Paint = func(p render.Vec) render.Look {
-			out := paint(turn(p))
-			out.Tilt = turn(out.Tilt)
-			return out
-		}
+	thing := Thing(b, scale)
+	if turned {
+		thing.From = back
 	}
-	return b
+	return photo.Quick(ctx, thing, focus, image.Pt(width, height))
 }

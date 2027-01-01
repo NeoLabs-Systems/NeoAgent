@@ -2,7 +2,7 @@
 // camera and what a finger or a mouse does with it; what stands there is up to
 // the viewer.
 import {
-  Box3, Color, DirectionalLight, GridHelper, Group, HemisphereLight, Mesh, PerspectiveCamera, PlaneGeometry, Raycaster, Scene, ShadowMaterial,
+  Box3, Color, DirectionalLight, GridHelper, Group, HemisphereLight, Mesh, PerspectiveCamera, PlaneGeometry, Quaternion, Raycaster, Scene, ShadowMaterial,
   Vector2, Vector3, WebGLRenderer, PCFShadowMap,
 } from "./vendor/three.module.js";
 import { OrbitControls } from "./vendor/OrbitControls.js";
@@ -136,6 +136,13 @@ export class Space {
     this.orbit.maxDistance = 6 * size;
     this.orbit.update();
     this.draw();
+  }
+
+  // angle is where the camera stands, seen from a thing on the stage: how many degrees
+  // around from its front to the right, and above.
+  angle(thing = this.model) {
+    const { x, y, z } = this.camera.position.clone().sub(this.orbit.target).normalize().applyQuaternion(thing.getWorldQuaternion(new Quaternion()).invert());
+    return [Math.atan2(x, -y), Math.asin(Math.max(-1, Math.min(1, z)))].map((a) => Math.round((1800 * a) / Math.PI) / 10);
   }
 
   // narrow is below 1 where the stage is higher than wide and shows less.

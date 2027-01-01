@@ -60,6 +60,8 @@ func (a *API) Routes(mux *http.ServeMux) {
 	mux.HandleFunc("POST /canvas/{id}/change", a.as(a.change))
 	mux.HandleFunc("GET /canvas/{id}/build/{key}/{name}", a.as(a.asset))
 	mux.HandleFunc("GET /canvas/{id}/export/{format}", a.as(a.export))
+	mux.HandleFunc("POST /canvas/{id}/renders", a.as(a.startRender))
+	mux.HandleFunc("DELETE /canvas/{id}/renders/{render}", a.as(a.stopRender))
 }
 
 func (a *API) list(r *http.Request, userID int64, _ map[string]any) (any, error) {
@@ -263,14 +265,9 @@ func (a *API) asset(w http.ResponseWriter, r *http.Request, userID int64) error 
 	return err
 }
 
+// export sends a file of a canvas: one that is made now, or a finished render.
 func (a *API) export(w http.ResponseWriter, r *http.Request, userID int64) error {
-	q := r.URL.Query()
-	number, _ := strconv.Atoi(q.Get("version"))
-	state, err := a.Service.Open(r.Context(), userID, r.PathValue("id"), number)
-	if err != nil {
-		return err
-	}
-	file, err := a.Service.Export(r.Context(), state, ExportRequest{Format: r.PathValue("format"), Part: q.Get("part")})
+	file, err := a.file(r, userID)
 	if err != nil {
 		return err
 	}
@@ -281,7 +278,45 @@ func (a *API) export(w http.ResponseWriter, r *http.Request, userID int64) error
 	return err
 }
 
-// events tells the page when to load the state again.
+func (a *API) file(r *http.Request, userID int64) (*File, error) {
+	q := r.URL.Query()
+	if render := q.Get("render"); render != "" {
+		return a.Service.Rendered(r.Context(), userID, r.PathValue("id"), render)
+	}
+	number, _ := strconv.Atoi(q.Get("version"))
+	state, err := a.Service.Open(r.Context(), userID, r.PathValue("id"), number)
+	if err != nil {
+		return nil, err
+	}
+	return a.Service.Export(r.Context(), state, ExportRequest{Format: r.PathValue("format"), Part: q.Get("part")})
+}
+
+func (a *API) startRender(w http.ResponseWriter, r *http.Request, userID int64) error {
+	var body struct {
+		Version int             `json:"version"`
+		Format  string          `json:"format"`
+		Render  json.RawMessage `json:"render"`
+	}
+	if err := readBody(r, &body); err != nil {
+		return err
+	}
+	id, err := a.Service.StartRender(r.Context(), userID, r.PathValue("id"), body.Version, ExportRequest{Format: body.Format, Render: body.Render})
+	if err != nil {
+		return err
+	}
+	httpx.WriteJSON(w, http.StatusOK, map[string]any{"id": id})
+	return nil
+}
+
+func (a *API) stopRender(w http.ResponseWriter, r *http.Request, userID int64) error {
+	if err := a.Service.StopRender(r.Context(), userID, r.PathValue("id"), r.PathValue("render")); err != nil {
+		return err
+	}
+	httpx.WriteJSON(w, http.StatusOK, map[string]any{"success": true})
+	return nil
+}
+
+// events tells the page when to load the state again, and how far renders are.
 func (a *API) events(w http.ResponseWriter, r *http.Request, userID int64) error {
 	id := r.PathValue("id")
 	if _, err := a.Service.cfg.Store.get(r.Context(), userID, id); err != nil {
@@ -289,12 +324,18 @@ func (a *API) events(w http.ResponseWriter, r *http.Request, userID int64) error
 	}
 	changes, stop := a.Service.watch.add(id)
 	defer stop()
+	progress, done := a.Service.renders.watch.add(id)
+	defer done()
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.WriteHeader(http.StatusOK)
 	out := http.NewResponseController(w)
 	beat := time.NewTicker(heartbeat)
 	defer beat.Stop()
-	for line := ": open\n\n"; ; {
+	renders := func() string {
+		raw, _ := json.Marshal(a.Service.renders.list(id)) // only numbers and texts
+		return "event: renders\ndata: " + string(raw) + "\n\n"
+	}
+	for line := renders(); ; {
 		if _, err := io.WriteString(w, line); err != nil {
 			return nil // the page is gone
 		}
@@ -304,6 +345,8 @@ func (a *API) events(w http.ResponseWriter, r *http.Request, userID int64) error
 		select {
 		case <-changes:
 			line = "data: changed\n\n"
+		case <-progress:
+			line = renders()
 		case <-beat.C:
 			line = ": still here\n\n"
 		case <-r.Context().Done():

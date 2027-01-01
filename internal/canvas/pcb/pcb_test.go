@@ -91,13 +91,20 @@ func TestBoardWithAPartOfItsOwn(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	files, err := zip.NewReader(bytes.NewReader(archive), int64(len(archive)))
+	files, err := zip.NewReader(bytes.NewReader(archive.Content), int64(len(archive.Content)))
 	if err != nil || len(files.File) < 9 {
 		t.Errorf("the archive has %d files: %v", len(files.File), err)
 	}
 	for _, e := range module.Info().Exports {
-		if content, err := module.Export(t.Context(), src, built, canvas.ExportRequest{Format: e.Format}); err != nil || len(content) < 40 {
-			t.Errorf("%s has %d bytes: %v", e.Format, len(content), err)
+		req := canvas.ExportRequest{Format: e.Format}
+		if e.Rendered {
+			req.Render = json.RawMessage(`{"size": [96, 64]}`)
+		}
+		if e.Format == "mp4" {
+			req.Render = json.RawMessage(`{"size": [96, 64], "seconds": 0.5}`)
+		}
+		if out, err := module.Export(t.Context(), src, built, req); err != nil || len(out.Content) < 40 {
+			t.Errorf("%s: %v", e.Format, err)
 		}
 	}
 	if _, err := json.Marshal(built.Scene); err != nil {

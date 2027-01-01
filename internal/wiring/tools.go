@@ -161,8 +161,8 @@ func buildToolBackend(s toolSources) *handlers.Backend {
 	if s.Credentials != nil {
 		d.Credentials = toolCredentials{b: s.Credentials, computers: s.Computer}
 	}
-	if s.Canvases != nil && s.Artifacts != nil {
-		d.Canvases = &canvas.AgentTools{Service: s.Canvases, Keep: keepCanvasFile(s.Artifacts)}
+	if s.Canvases != nil {
+		d.Canvases = &canvas.AgentTools{Service: s.Canvases}
 	}
 	if s.Artifacts != nil {
 		d.Artifacts = toolArtifacts{s: s.Artifacts}

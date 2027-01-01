@@ -2468,7 +2468,7 @@
    "name": "canvas_export",
    "withDescriptions": {
     "access": "write",
-    "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png, csv (parts list). pcb: gerber.zip, bom.csv, placement.csv, glb, png. design: png, pdf, html. Use for: the user wants a file of a canvas, or reads along in a chat that shows no canvas.",
+    "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png, mp4, csv (parts list). pcb: gerber.zip, bom.csv, placement.csv, glb, png, mp4. design: png, pdf, html. Use for: the user wants a file of a canvas, or reads along in a chat that shows no canvas; the user wants a render, a good-looking picture or a video of a 3D object or a board.",
     "name": "canvas_export",
     "parameters": {
      "properties": {
@@ -2483,6 +2483,10 @@
       "part": {
        "description": "One part or artboard by its name; all of it without.",
        "type": "string"
+      },
+      "render": {
+       "description": "How a png or mp4 of cad and pcb is taken: camera, light, background, size, as the guide describes it. A good plain one without.",
+       "type": "object"
       }
      },
      "required": [
@@ -2505,6 +2509,9 @@
       },
       "part": {
        "type": "string"
+      },
+      "render": {
+       "type": "object"
       }
      },
      "required": [

@@ -147,7 +147,7 @@ func TestFilesComeInFullSize(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		return out
+		return out.Content
 	}
 	for part, want := range map[string]image.Point{
 		"card.html": {1006, 650}, "phone.html": {1170, 2532}, "post.html": {1080, 1350}, "site.html": {1200, 2000},

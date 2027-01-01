@@ -2,6 +2,7 @@ package look
 
 import (
 	"bytes"
+	"context"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -46,7 +47,7 @@ const (
 )
 
 // Picture draws a view as a PNG. An error says what of the view does not exist.
-func Picture(b Board, raw json.RawMessage) ([]byte, error) {
+func Picture(ctx context.Context, b Board, raw json.RawMessage) ([]byte, error) {
 	var v view
 	if len(raw) > 0 {
 		words := json.NewDecoder(bytes.NewReader(raw))
@@ -63,13 +64,13 @@ func Picture(b Board, raw json.RawMessage) ([]byte, error) {
 	case v.Show == "pads":
 		return Pads(v.Part, b.Design.Comps[on.comp].Footprint)
 	case v.Show != "":
-		return b.sheet([]string{v.Show}, on, largeWidth, largeHeight)
+		return b.sheet(ctx, []string{v.Show}, on, largeWidth, largeHeight)
 	case on.net != board.NoNet:
-		return b.sheet([]string{"copper", "copper-back", "circuit"}, on, tileWidth, tileHeight)
+		return b.sheet(ctx, []string{"copper", "copper-back", "circuit"}, on, tileWidth, tileHeight)
 	case on.comp != board.NoComp:
-		return b.sheet([]string{"photo", "copper", "circuit"}, on, tileWidth, tileHeight)
+		return b.sheet(ctx, []string{"photo", "copper", "circuit"}, on, tileWidth, tileHeight)
 	}
-	return b.sheet([]string{"photo", "back", "copper", "copper-back"}, on, tileWidth, tileHeight)
+	return b.sheet(ctx, []string{"photo", "back", "copper", "copper-back"}, on, tileWidth, tileHeight)
 }
 
 func (b Board) find(view view) (focus, error) {
@@ -123,7 +124,7 @@ func (b Board) caption(look string, on focus) string {
 }
 
 // show draws one look.
-func (b Board) show(look string, on focus, width, height int) (*image.NRGBA, error) {
+func (b Board) show(ctx context.Context, look string, on focus, width, height int) (*image.NRGBA, error) {
 	view := geom.Box{Hi: geom.Point{b.Layout.Outline.W, b.Layout.Outline.H}}.Grow(1)
 	if on.comp != board.NoComp {
 		court := b.Layout.Places[on.comp].Box(b.Design.Comps[on.comp].Footprint.Court)
@@ -131,7 +132,7 @@ func (b Board) show(look string, on focus, width, height int) (*image.NRGBA, err
 	}
 	switch look {
 	case "photo", "back":
-		return photo(b, look == "back", on.comp, width, height), nil
+		return quick(ctx, b, look == "back", on.comp, width, height)
 	case "copper":
 		return copper(b, board.Top, view, width, height, on).NRGBA, nil
 	case "copper-back":
@@ -161,7 +162,7 @@ func (p *plan) around(comp int) geom.Box {
 const captionHeight = 34
 
 // sheet puts looks side by side, each below its caption.
-func (b Board) sheet(looks []string, on focus, width, height int) ([]byte, error) {
+func (b Board) sheet(ctx context.Context, looks []string, on focus, width, height int) ([]byte, error) {
 	across := min(2, len(looks))
 	out := image.NewNRGBA(image.Rect(0, 0, across*width, (len(looks)+1)/2*height))
 	draw.Draw(out, out.Rect, image.White, image.Point{}, draw.Src)
@@ -174,7 +175,7 @@ func (b Board) sheet(looks []string, on focus, width, height int) ([]byte, error
 		}
 		r.Min.Y += captionHeight
 		places[i] = r
-		wait.Go(func() { pictures[i], errs[i] = b.show(look, on, r.Dx(), r.Dy()) })
+		wait.Go(func() { pictures[i], errs[i] = b.show(ctx, look, on, r.Dx(), r.Dy()) })
 	}
 	wait.Wait()
 	for i, look := range looks {

@@ -65,6 +65,8 @@ class Viewer {
     return this.solid?.show(scene, (name) => this.host.asset(build, name));
   }
 
+  render() { return this.solid && { from: this.solid.angle(this.solid.board) }; }
+
   // again is what was picked, in another scene. It may have another number there.
   again(scene) {
     const { comp, net } = this.picked;

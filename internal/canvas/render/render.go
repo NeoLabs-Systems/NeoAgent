@@ -15,13 +15,8 @@ import (
 // supersample is how many times finer than its picture a view is drawn.
 const supersample = 2
 
-// Camera looks at the model without perspective, so that lengths compare, unless it
-// is brought close.
-type Camera struct {
-	right, up, toward Vec
-	middle            Vec     // what a close camera looks at
-	distance          float64 // of a close camera, 0 for one without perspective
-}
+// Camera looks at the model without perspective, so that lengths compare.
+type Camera struct{ right, up, toward Vec }
 
 // LookFrom is a camera at these angles, in degrees. Azimuth 0 looks from the
 // front, elevation 90 from above.
@@ -30,43 +25,6 @@ func LookFrom(azimuth, elevation float64) Camera {
 	se, ce := math.Sincos(elevation * math.Pi / 180)
 	right, toward := Vec{ca, sa, 0}, Vec{sa * ce, -ca * ce, se}
 	return Camera{right: right, up: toward.Cross(right), toward: toward}
-}
-
-// Close is the camera at a distance from a point, so that what is nearer looks larger.
-func (c Camera) Close(middle Vec, distance float64) Camera {
-	c.middle, c.distance = middle, distance
-	return c
-}
-
-// flat is where the camera sees a point, in millimetres: to the right, up and
-// towards it. size is how much larger it looks than in the middle.
-func (c Camera) flat(p Vec) (x, y, z, size float64) {
-	if c.distance == 0 {
-		return p.Dot(c.right), p.Dot(c.up), p.Dot(c.toward), 1
-	}
-	p = p.Sub(c.middle)
-	z = p.Dot(c.toward)
-	size = c.distance / (c.distance - z)
-	return p.Dot(c.right) * size, p.Dot(c.up) * size, z, size
-}
-
-// solid is the point that is seen there.
-func (c Camera) solid(x, y, z float64) Vec {
-	size := 1.0
-	if c.distance != 0 {
-		size = c.distance / (c.distance - z)
-	}
-	return c.middle.Add(c.right.Scale(x / size)).Add(c.up.Scale(y / size)).Add(c.toward.Scale(z))
-}
-
-// sizes is how large the corners of a triangle look.
-func (c Camera) sizes(b Body, t int) (out [3]float64) {
-	if c.distance != 0 {
-		for i := range out {
-			_, _, _, out[i] = c.flat(b.Corner(t + i))
-		}
-	}
-	return out
 }
 
 // Sees is how much of a face across an axis the camera sees, 0 for none.
@@ -78,12 +36,21 @@ func (c Camera) Window(middle Vec, size float64) Body {
 	return Body{Points: []Vec{middle.Sub(right), middle.Add(right), middle.Sub(up), middle.Add(up)}}
 }
 
-// Cameras are the usual views by name.
-var Cameras = map[string]Camera{
-	"front": LookFrom(0, 0), "right": LookFrom(90, 0), "back": LookFrom(180, 0), "left": LookFrom(270, 0),
-	"top": LookFrom(0, 90), "bottom": LookFrom(0, -90),
-	"iso": LookFrom(35, 30), "iso-back": LookFrom(215, 30), "iso-below": LookFrom(35, -30),
+// Sides are the usual views by name: how many degrees around, to the right from the
+// front, and above.
+var Sides = map[string][2]float64{
+	"front": {0, 0}, "right": {90, 0}, "back": {180, 0}, "left": {270, 0}, "top": {0, 90}, "bottom": {0, -90},
+	"iso": {35, 30}, "iso-back": {215, 30}, "iso-below": {35, -30},
 }
+
+// Cameras look from the Sides.
+var Cameras = func() map[string]Camera {
+	out := make(map[string]Camera, len(Sides))
+	for name, at := range Sides {
+		out[name] = LookFrom(at[0], at[1])
+	}
+	return out
+}()
 
 // Section cuts the bodies open across x, y or z: what lies on the camera's side
 // of the plane is left away.
@@ -103,20 +70,13 @@ type pixel struct {
 type view struct {
 	width, height int
 	pixels        []pixel
-	shadow        []float64 // how dark the ground is, if there is one
-	scale         float64   // pixels per millimetre
-	midX, midY    float64   // what is in the middle of the picture
+	scale         float64 // pixels per millimetre
+	midX, midY    float64 // what is in the middle of the picture
 }
 
 // place turns a point of the model into one of the picture and its depth.
 func (v *view) place(p Vec, cam Camera) Vec {
-	x, y, z, _ := cam.flat(p)
-	return Vec{(x-v.midX)*v.scale + float64(v.width)/2, float64(v.height)/2 - (y-v.midY)*v.scale, z * v.scale}
-}
-
-// find is the point of the model that is seen at the middle of a pixel.
-func (v *view) find(x, y int, depth float64, cam Camera) Vec {
-	return cam.solid((float64(x)+0.5-float64(v.width)/2)/v.scale+v.midX, (float64(v.height)/2-float64(y)-0.5)/v.scale+v.midY, depth/v.scale)
+	return Vec{(p.Dot(cam.right)-v.midX)*v.scale + float64(v.width)/2, float64(v.height)/2 - (p.Dot(cam.up)-v.midY)*v.scale, p.Dot(cam.toward) * v.scale}
 }
 
 // span is how far the bodies reach in the picture, in millimetres.
@@ -124,7 +84,7 @@ func (c Camera) span(bodies []Body) (lo, hi [2]float64) {
 	lo, hi = [2]float64{math.Inf(1), math.Inf(1)}, [2]float64{math.Inf(-1), math.Inf(-1)}
 	for _, b := range bodies {
 		for _, p := range b.Points {
-			x, y, _, _ := c.flat(p)
+			x, y := p.Dot(c.right), p.Dot(c.up)
 			lo[0], lo[1], hi[0], hi[1] = min(lo[0], x), min(lo[1], y), max(hi[0], x), max(hi[1], y)
 		}
 	}
@@ -172,18 +132,10 @@ func (v *view) fill(b Body, id int16, cam Camera, cut *Section) {
 		if area == 0 || (cut == nil && area > 0) {
 			continue // edge on, or facing away
 		}
-		near := cam.sizes(b, t)
 		v.cover(p, q, r, area, func(x, y int, wp, wq, wr float64) {
-			if cam.distance != 0 { // what is far takes less of the picture
-				sum := wp*near[0] + wq*near[1] + wr*near[2]
-				wp, wq, wr = wp*near[0]/sum, wq*near[1]/sum, wr*near[2]/sum
-			}
 			depth := wp*p[2] + wq*q[2] + wr*r[2]
 			at := &v.pixels[y*v.width+x]
 			if depth <= at.depth+hair {
-				return
-			}
-			if b.Paint != nil && b.Paint(v.find(x, y, depth, cam)).Gone {
 				return
 			}
 			if cut != nil {
@@ -217,57 +169,6 @@ func (v *view) cover(p, q, r Vec, area float64, visit func(x, y int, wp, wq, wr 
 	}
 }
 
-// ground puts the shadow of the bodies on the plane they stand on. lean is how far
-// it reaches along x and y for every millimetre of height.
-func (v *view) ground(bodies []Body, cam Camera, lean [2]float64) {
-	floor := math.Inf(1)
-	for _, b := range bodies {
-		lo, _ := b.Bounds()
-		floor = min(floor, lo[2])
-	}
-	v.shadow = make([]float64, len(v.pixels))
-	for _, b := range bodies {
-		flat := make([]Vec, len(b.Points))
-		for i, p := range b.Points {
-			up := p[2] - floor
-			flat[i] = v.place(Vec{p[0] + lean[0]*up, p[1] + lean[1]*up, floor}, cam)
-		}
-		for t := 0; t < len(b.Triangles); t += 3 {
-			p, q, r := flat[b.Triangles[t]], flat[b.Triangles[t+1]], flat[b.Triangles[t+2]]
-			if area := (q[0]-p[0])*(r[1]-p[1]) - (q[1]-p[1])*(r[0]-p[0]); area != 0 {
-				v.cover(p, q, r, area, func(x, y int, _, _, _ float64) { v.shadow[y*v.width+x] = 1 })
-			}
-		}
-	}
-	for range 3 { // three box blurs look like one soft one
-		v.shadow = blur(v.shadow, v.width, v.height, v.width/60)
-	}
-}
-
-// blur averages over a square around every pixel, first along rows and then,
-// by turning the picture twice, along columns.
-func blur(in []float64, width, height, radius int) []float64 {
-	for range 2 {
-		out := make([]float64, len(in))
-		parallel.Rows(height, func(y int) {
-			line, sum := in[y*width:(y+1)*width], 0.0
-			for x := -radius; x < width; x++ {
-				if x+radius < width {
-					sum += line[x+radius]
-				}
-				if x-radius > 0 {
-					sum -= line[x-radius-1]
-				}
-				if x >= 0 {
-					out[x*height+y] = sum / float64(2*radius+1)
-				}
-			}
-		})
-		in, width, height = out, height, width
-	}
-	return in
-}
-
 var (
 	paper  = color.NRGBA{250, 249, 246, 255}
 	pencil = Vec{0.10, 0.09, 0.08}
@@ -288,9 +189,6 @@ func (v *view) shade(bodies []Body, cam Camera) *image.NRGBA {
 			at := v.pixels[y*v.width+x]
 			ink := v.edge(x, y)
 			if at.body == 0 {
-				if v.shadow != nil {
-					ink = max(ink, 0.32*v.shadow[y*v.width+x])
-				}
 				fine[y*v.width+x] = [4]float64{pencil[0], pencil[1], pencil[2], ink}
 				continue
 			}

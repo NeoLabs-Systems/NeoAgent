@@ -1,7 +1,6 @@
 package canvas
 
 import (
-	"context"
 	"encoding/json"
 	"slices"
 	"strings"
@@ -11,9 +10,7 @@ import (
 var me = Caller{Owner: Owner{UserID: 1, AgentID: "ada", ConversationID: "chat"}}
 
 func (f *fixture) tools() *AgentTools {
-	return &AgentTools{Service: f.service, Keep: func(_ context.Context, _ int64, file File) (string, error) {
-		return "/kept/" + file.Name + "?" + string(file.Content), nil
-	}}
+	return &AgentTools{Service: f.service}
 }
 
 func TestAgentMakesACanvas(t *testing.T) {

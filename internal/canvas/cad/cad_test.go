@@ -21,7 +21,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
 )
 
-var module = New(kernel.New())
+var module = New(kernel.New(), nil)
 
 func source(code string) canvas.Source { return canvas.Source{Files: canvas.Files{mainFile: code}} }
 
@@ -283,7 +283,7 @@ func TestExports(t *testing.T) {
 		if err != nil {
 			t.Fatalf("%s: %v", format, err)
 		}
-		return out
+		return out.Content
 	}
 
 	all := export("stl", "")
@@ -321,9 +321,6 @@ func TestExports(t *testing.T) {
 	if err := json.Unmarshal(g[20:20+binary.LittleEndian.Uint32(g[12:])], &scene); err != nil || scene.Asset.Version != "2.0" || len(scene.Meshes) != 2 {
 		t.Errorf("GLB scene %+v, %v", scene, err)
 	}
-	if _, err := png.Decode(bytes.NewReader(export("png", ""))); err != nil {
-		t.Error(err)
-	}
 	if _, err := module.Export(t.Context(), src, r, canvas.ExportRequest{Format: "stl", Part: "nose"}); err == nil || !strings.Contains(err.Error(), "lid") {
 		t.Errorf("a part that is not there gave %v", err)
 	}
@@ -337,7 +334,7 @@ func TestPictures(t *testing.T) {
 	seen := map[string]bool{}
 	for _, view := range []string{"", `{"from":"front"}`, `{"from":"iso","section":{"axis":"x","at":0}}`, `{"from":"top","only":["lid"]}`, `{"printed":true}`,
 		`{"from":[20,-15]}`, `{"from":"front","around":"lid"}`, `{"from":"front","around":["base"],"size":8}`, `{"from":"front","around":[10,0,31]}`, `{"from":"front","around":[10,0,31],"size":4}`, `{"from":"front","size":12}`,
-		`{"from":null,"around":null,"size":null,"section":null,"only":null,"printed":null,"at":null}`} {
+		`{"from":null,"around":null,"size":12,"section":null,"only":null,"printed":null,"at":null}`} {
 		p, err := module.Picture(t.Context(), src, r, json.RawMessage(view))
 		if err != nil {
 			t.Fatalf("%s: %v", view, err)

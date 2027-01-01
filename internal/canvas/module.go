@@ -39,7 +39,7 @@ type Module interface {
 	// empty one gives the usual overview.
 	Picture(ctx context.Context, src Source, built *Result, view json.RawMessage) (*Picture, error)
 	// Export makes a file in one of the formats of Info.
-	Export(ctx context.Context, src Source, built *Result, req ExportRequest) ([]byte, error)
+	Export(ctx context.Context, src Source, built *Result, req ExportRequest) (*Output, error)
 	// Viewer holds viewer.js, the module's side of the canvas page, and what it
 	// loads.
 	Viewer() fs.FS
@@ -83,11 +83,27 @@ type Export struct {
 	ContentType string `json:"-"`
 	// ByPart says that one part alone can be saved too.
 	ByPart bool `json:"byPart,omitempty"`
+	// Rendered says that it takes a while to make, and much of the processor.
+	Rendered bool `json:"rendered,omitempty"`
 }
 
-// ExportRequest asks for a file. Part names one piece of the result, or is
-// empty for all of it.
-type ExportRequest struct{ Format, Part string }
+// ExportRequest asks for a file.
+type ExportRequest struct {
+	Format string
+	// Part names one piece of the result, or is empty for all of it.
+	Part string
+	// Render is how a rendered file is to look, in the words of the guide.
+	Render json.RawMessage
+	// Progress is told how much is done, from 0 to 1. It may be nil.
+	Progress func(done float64)
+}
+
+// Output is a file a module made.
+type Output struct {
+	Content []byte
+	// Picture shows the agent what came out, as a PNG, if that is worth a look.
+	Picture []byte
+}
 
 // Result is a built source.
 type Result struct {

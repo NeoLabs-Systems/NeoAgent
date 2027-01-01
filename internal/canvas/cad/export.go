@@ -117,9 +117,6 @@ func partsList(parts []part) ([]byte, error) {
 	return out.Bytes(), err
 }
 
-// plastic is how printed parts look in other programs.
-var plastic = render.Finish{Gloss: 0.4}
-
 // glb writes the model with its motion for other 3D programs.
 func glb(m model) ([]byte, error) {
 	f := gltf.New()
@@ -135,7 +132,7 @@ func glb(m model) ([]byte, error) {
 	for i, b := range assembled(m.parts) {
 		// A part that moves is written around its pivot, and its node puts it there.
 		pivot, poses := m.parts[i].Pivot, m.parts[i].Poses
-		node := f.Place(b.Name, pivot, f.Surface(b.Moved(pivot.Scale(-1)), f.Plain(b.Color, plastic), nil))
+		node := f.Place(b.Name, pivot, f.Surface(b.Moved(pivot.Scale(-1)), f.Plain(b.Color, b.Finish), nil))
 		if poses == nil {
 			continue
 		}

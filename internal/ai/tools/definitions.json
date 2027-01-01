@@ -1857,7 +1857,8 @@
     "layout",
     "pcb",
     "circuit",
-    "electronics"
+    "electronics",
+    "render"
    ],
    "policy": {
     "safe": true
@@ -2039,6 +2040,7 @@
   {
    "name": "canvas_export",
    "resultShape": "bounded",
+   "imageResult": "picture",
    "group": "canvas",
    "access": "write",
    "sideEffect": "artifact",
@@ -2056,15 +2058,20 @@
     "stl",
     "gerber",
     "pdf",
-    "png"
+    "png",
+    "render",
+    "picture",
+    "video",
+    "mp4"
    ],
    "policy": {
     "safe": true
    },
    "whenToUse": [
-    "the user wants a file of a canvas, or reads along in a chat that shows no canvas"
+    "the user wants a file of a canvas, or reads along in a chat that shows no canvas",
+    "the user wants a render, a good-looking picture or a video of a 3D object or a board"
    ],
-   "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png, csv (parts list). pcb: gerber.zip, bom.csv, placement.csv, glb, png. design: png, pdf, html.",
+   "description": "Save a canvas as a file and get its path, for send_message with media_path. cad: stl, 3mf, glb, png, mp4, csv (parts list). pcb: gerber.zip, bom.csv, placement.csv, glb, png, mp4. design: png, pdf, html.",
    "parameters": {
     "type": "object",
     "properties": {
@@ -2079,6 +2086,10 @@
      "part": {
       "type": "string",
       "description": "One part or artboard by its name; all of it without."
+     },
+     "render": {
+      "type": "object",
+      "description": "How a png or mp4 of cad and pcb is taken: camera, light, background, size, as the guide describes it. A good plain one without."
      }
     },
     "required": [

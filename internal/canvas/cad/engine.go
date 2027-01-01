@@ -49,12 +49,14 @@ type motion struct {
 
 type part struct {
 	measures
-	Color   string     `json:"color"`
-	Line    int        `json:"line"`
-	Print   [3]float64 `json:"print"`
-	Origins []origin   `json:"origins"`
-	Pivot   render.Vec `json:"pivot,omitzero"`
-	Poses   []pose     `json:"poses,omitempty"`
+	Color string `json:"color"`
+	// Material is one of render.Materials.
+	Material string     `json:"material"`
+	Line     int        `json:"line"`
+	Print    [3]float64 `json:"print"`
+	Origins  []origin   `json:"origins"`
+	Pivot    render.Vec `json:"pivot,omitzero"`
+	Poses    []pose     `json:"poses,omitempty"`
 	// Mesh and Single say which meshes are all pieces and one piece of it.
 	Mesh   int `json:"mesh"`
 	Single int `json:"single"`

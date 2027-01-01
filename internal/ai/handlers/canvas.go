@@ -16,12 +16,9 @@ var canvasHandlers = map[string]handler{
 		return c.b.d.Canvases.Open(ctx, by, canvas.OpenRequest{ID: dyn.Str(c.args["id"]), Kind: dyn.Str(c.args["kind"]), Title: dyn.Str(c.args["title"])})
 	}),
 	"canvas_read": onCanvas(func(ctx context.Context, c *call, by canvas.Caller) (*canvas.Answer, error) {
-		req := canvas.ReadRequest{ID: dyn.Str(c.args["id"]), Version: jsInt(c.args["version"], 0)}
+		req := canvas.ReadRequest{ID: dyn.Str(c.args["id"]), Version: jsInt(c.args["version"], 0), View: canvasWords(c.args["view"])}
 		for _, name := range dyn.List(c.args["files"]) {
 			req.Files = append(req.Files, dyn.Str(name))
-		}
-		if view := dyn.Obj(c.args["view"]); len(view) > 0 {
-			req.View, _ = json.Marshal(view) // it came from JSON
 		}
 		return c.b.d.Canvases.Read(ctx, by, req)
 	}),
@@ -33,8 +30,19 @@ var canvasHandlers = map[string]handler{
 		return c.b.d.Canvases.Edit(ctx, by, dyn.Str(c.args["id"]), change)
 	}),
 	"canvas_export": onCanvas(func(ctx context.Context, c *call, by canvas.Caller) (*canvas.Answer, error) {
-		return c.b.d.Canvases.Export(ctx, by, dyn.Str(c.args["id"]), canvas.ExportRequest{Format: dyn.Str(c.args["format"]), Part: dyn.Str(c.args["part"])})
+		req := canvas.ExportRequest{Format: dyn.Str(c.args["format"]), Part: dyn.Str(c.args["part"]), Render: canvasWords(c.args["render"])}
+		return c.b.d.Canvases.Export(ctx, by, dyn.Str(c.args["id"]), req)
 	}),
+}
+
+// canvasWords passes on what the guide of a canvas explains, and only its kind understands.
+func canvasWords(arg any) json.RawMessage {
+	words := dyn.Obj(arg)
+	if len(words) == 0 {
+		return nil
+	}
+	raw, _ := json.Marshal(words) // it came from JSON
+	return raw
 }
 
 func onCanvas(do func(ctx context.Context, c *call, by canvas.Caller) (*canvas.Answer, error)) handler {

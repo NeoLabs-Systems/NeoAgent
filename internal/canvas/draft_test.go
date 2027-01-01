@@ -1,7 +1,6 @@
 package canvas
 
 import (
-	"context"
 	"encoding/json"
 	"net/http"
 	"sync/atomic"
@@ -27,7 +26,7 @@ type drafting struct {
 func openedByAPage(t *testing.T) *drafting {
 	t.Helper()
 	d := &drafting{fixture: setup(t)}
-	d.agent = &AgentTools{Service: d.service, Keep: func(context.Context, int64, File) (string, error) { return "/kept", nil }}
+	d.agent = d.tools()
 	d.id = d.create(t)
 	api, browser := serve(t, d.fixture)
 	d.page = browser()

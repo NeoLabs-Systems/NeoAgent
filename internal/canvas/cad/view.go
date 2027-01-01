@@ -24,6 +24,8 @@ type viewRequest struct {
 	Only    []string `json:"only"`
 	Printed bool     `json:"printed"`
 	At      moments  `json:"at"`
+	// Render asks for a draft of a picture or film, in the words of photo.
+	Render json.RawMessage `json:"render"`
 }
 
 // direction is where the camera stands: on a usual side, or so many degrees
@@ -144,6 +146,9 @@ func place(p render.Vec) string {
 
 // single draws what was asked for: one view, or one for each moment.
 func (m model) single(shown []part, req viewRequest) (*image.NRGBA, error) {
+	if req.From == (direction{}) {
+		req.From = usual("iso")
+	}
 	s := render.Shot{Bodies: assembled(shown), Camera: req.From.camera, Label: req.From.words}
 	if req.Printed {
 		shown = without(shown, notPrinted)
@@ -208,7 +213,7 @@ func (m model) film(parts []part, s render.Shot, req viewRequest) (*image.NRGBA,
 		shots[i] = render.Shot{Bodies: slices.Clone(s.Bodies), Camera: s.Camera, Cut: s.Cut, Label: "t = " + render.Number(t)}
 		for k, p := range parts {
 			if p.Poses != nil {
-				shots[i].Bodies[k] = posed(s.Bodies[k], p.Pivot, poseAt(p.Poses, t/m.motion.Until))
+				shots[i].Bodies[k] = s.Bodies[k].Placed(placeOf(p.Pivot, poseAt(p.Poses, t/m.motion.Until)))
 			}
 		}
 		near, words, err := req.closeUp(parts, shots[i].Bodies)

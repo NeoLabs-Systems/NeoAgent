@@ -12,16 +12,22 @@ import (
 	"strconv"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/photo"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/render"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
 )
 
 // Module implements canvas.Module.
-type Module struct{ script *script.Runner }
+type Module struct {
+	script *script.Runner
+	photos photo.Photographer
+}
 
-// New creates the module.
-func New(k *kernel.Kernel) *Module { return &Module{script: script.New(k, language)} }
+// New creates the module. files are what backgrounds of pictures can be.
+func New(k *kernel.Kernel, files photo.Files) *Module {
+	return &Module{script: script.New(k, language), photos: photo.Photographer{Files: files}}
+}
 
 // check is what an agent forgets most easily once a model builds: to look at it.
 const check = "You have seen this version only in small pictures, and a build without mistakes does not show that it looks right. " +
@@ -31,15 +37,14 @@ const check = "You have seen this version only in small pictures, and a build wi
 // Info describes the module.
 func (m *Module) Info() canvas.Info {
 	return canvas.Info{
-		Kind: "cad", Title: "3D part", Main: mainFile, Guide: guide, Check: check,
+		Kind: "cad", Title: "3D part", Main: mainFile, Guide: guide + photo.Guide, Check: check,
 		Purpose: "real objects with exact measurements, such as brackets, cases, adapters and other parts to print",
-		Exports: []canvas.Export{
+		Exports: append([]canvas.Export{
 			{Format: "stl", Label: "STL", ContentType: "model/stl", ByPart: true},
 			{Format: "3mf", Label: "3MF", ContentType: "model/3mf", ByPart: true},
 			{Format: "glb", Label: "GLB", ContentType: "model/gltf-binary"},
-			{Format: "png", Label: "PNG", ContentType: "image/png"},
 			{Format: "csv", Label: "Parts list", ContentType: "text/csv"},
-		},
+		}, photo.Exports...),
 	}
 }
 
@@ -149,8 +154,17 @@ func (m *Module) findings(r *report) []canvas.Finding {
 }
 
 // Picture draws the model.
-func (m *Module) Picture(_ context.Context, _ canvas.Source, built *canvas.Result, view json.RawMessage) (*canvas.Picture, error) {
-	return picture(built.Kept.(model), view)
+func (m *Module) Picture(ctx context.Context, src canvas.Source, built *canvas.Result, view json.RawMessage) (*canvas.Picture, error) {
+	whole := built.Kept.(model)
+	req, err := asked(view)
+	if err != nil {
+		return nil, err
+	}
+	if req.Render != nil {
+		png, err := m.photos.Draft(ctx, src.UserID, whole.thing(), req.Render)
+		return &canvas.Picture{PNG: png}, err
+	}
+	return picture(whole, req)
 }
 
 // without leaves out some of the parts.
@@ -163,11 +177,22 @@ func isProp(p part) bool { return p.Prop }
 func notPrinted(p part) bool { return p.Bought || p.Prop }
 
 // Export writes the model as a file. For printers the parts lie on the bed and
-// bought ones are left out, for everything else they stay together. Only a picture
-// has the props.
-func (m *Module) Export(_ context.Context, _ canvas.Source, built *canvas.Result, req canvas.ExportRequest) ([]byte, error) {
+// bought ones are left out, for everything else they stay together. Only pictures and
+// films have the props.
+func (m *Module) Export(ctx context.Context, src canvas.Source, built *canvas.Result, req canvas.ExportRequest) (*canvas.Output, error) {
 	whole := built.Kept.(model)
-	parts := without(whole.parts, isProp)
+	if photo.Takes(req.Format) {
+		return m.photos.Export(ctx, src.UserID, whole.thing(), req)
+	}
+	content, err := whole.file(req)
+	if err != nil {
+		return nil, err
+	}
+	return &canvas.Output{Content: content}, nil
+}
+
+func (m model) file(req canvas.ExportRequest) ([]byte, error) {
+	parts := without(m.parts, isProp)
 	if req.Part != "" {
 		at := slices.IndexFunc(parts, func(p part) bool { return p.Name == req.Part })
 		if at < 0 {
@@ -188,9 +213,7 @@ func (m *Module) Export(_ context.Context, _ canvas.Source, built *canvas.Result
 		}
 		return threeMF(plate(parts))
 	case "glb":
-		return glb(model{parts: parts, motion: whole.motion})
-	case "png":
-		return render.PNG(portrait(whole.parts))
+		return glb(model{parts: parts, motion: m.motion})
 	case "csv":
 		return partsList(parts)
 	}

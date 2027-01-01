@@ -1,6 +1,7 @@
 package canvas
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -13,11 +14,7 @@ import (
 )
 
 // AgentTools is what an agent does with canvases.
-type AgentTools struct {
-	Service *Service
-	// Keep stores a file for the user and returns the path other tools take.
-	Keep func(ctx context.Context, userID int64, f File) (string, error)
-}
+type AgentTools struct{ Service *Service }
 
 // Caller is the run a tool call belongs to.
 type Caller struct {
@@ -241,9 +238,24 @@ func (t *AgentTools) Export(ctx context.Context, caller Caller, id string, req E
 	if err != nil {
 		return nil, err
 	}
-	path, err := t.Keep(ctx, caller.UserID, *file)
-	return &Answer{Success: true, ID: id, Version: state.Version.Number, Path: path,
-		Note: file.Name + " is saved. Send it with send_message and media_path; in the app the user can also save it from the canvas."}, err
+	answer := &Answer{Success: true, ID: id, Version: state.Version.Number,
+		Note: file.Name + " is saved. Send it with send_message and media_path; in the app the user can also save it from the canvas."}
+	if answer.Path, err = t.Service.cfg.Keep(ctx, caller.UserID, *file); err != nil {
+		return nil, err
+	}
+	switch {
+	case file.Picture == nil:
+	case bytes.Equal(file.Picture, file.Content):
+		answer.Picture = answer.Path
+	default:
+		answer.Picture, err = t.look(ctx, state.Canvas, file.Picture)
+	}
+	return answer, err
+}
+
+// look keeps a picture for the agent to look at.
+func (t *AgentTools) look(ctx context.Context, c Canvas, png []byte) (string, error) {
+	return t.Service.cfg.Keep(ctx, c.UserID, File{Name: slug(c.Title) + ".png", ContentType: "image/png", Content: png, Internal: true})
 }
 
 // describe tells the agent how a version came out, with a picture of it.
@@ -277,7 +289,7 @@ func (t *AgentTools) describe(ctx context.Context, state *State, view json.RawMe
 	if picture.Facts != nil {
 		answer.Facts = picture.Facts
 	}
-	answer.Picture, err = t.Keep(ctx, c.UserID, File{Name: slug(c.Title) + ".png", ContentType: "image/png", Content: picture.PNG, Internal: true})
+	answer.Picture, err = t.look(ctx, c, picture.PNG)
 	if err == nil && len(view) == 0 {
 		err = t.Service.cfg.Store.setPicture(ctx, c.ID, answer.Picture)
 	}

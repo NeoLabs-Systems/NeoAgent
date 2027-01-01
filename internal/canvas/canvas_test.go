@@ -19,11 +19,14 @@ import (
 
 // notes is a small kind of canvas: its result is the text of its files, and a
 // text with "broken" in it does not build.
-type notes struct{ builds atomic.Int32 }
+type notes struct {
+	builds atomic.Int32
+	scenes chan float64
+}
 
 func (n *notes) Info() Info {
 	return Info{Kind: "notes", Purpose: "tests", Guide: "Write main.txt.", Check: "Read it once more.", Main: "main.txt",
-		Exports: []Export{{Format: "txt", Label: "Text", ContentType: "text/plain"}}}
+		Exports: []Export{{Format: "txt", Label: "Text", ContentType: "text/plain"}, {Format: "film", Label: "Film", ContentType: "text/film", Rendered: true}}}
 }
 
 func (n *notes) Build(_ context.Context, src Source) (*Result, error) {
@@ -54,8 +57,25 @@ func (n *notes) Picture(_ context.Context, _ Source, built *Result, view json.Ra
 	return &Picture{PNG: []byte("picture of " + built.Kept.(string)), Findings: []Finding{{Kind: "look", Text: "seen"}}}, nil
 }
 
-func (n *notes) Export(_ context.Context, _ Source, built *Result, _ ExportRequest) ([]byte, error) {
-	return []byte(built.Kept.(string)), nil
+// Export makes a film that the test turns on: it reads how far it is from scenes.
+func (n *notes) Export(ctx context.Context, _ Source, built *Result, req ExportRequest) (*Output, error) {
+	if req.Format == "film" {
+		if string(req.Render) == `"backwards"` {
+			return nil, &SourceError{Message: "a film does not run backwards"}
+		}
+		for {
+			select {
+			case done, more := <-n.scenes:
+				if !more {
+					return &Output{Content: []byte("film of " + built.Kept.(string) + string(req.Render)), Picture: []byte("scenes")}, nil
+				}
+				req.Progress(done)
+			case <-ctx.Done():
+				return nil, ctx.Err()
+			}
+		}
+	}
+	return &Output{Content: []byte(built.Kept.(string))}, nil
 }
 
 func (n *notes) Viewer() fs.FS { return fstest.MapFS{"viewer.js": {Data: []byte("export default 1")}} }
@@ -90,8 +110,10 @@ func setup(t *testing.T) *fixture {
 	if _, err := db.W.Exec(`INSERT INTO users (id, username, password) VALUES (1, 'owner', 'x'), (2, 'other', 'x')`); err != nil {
 		t.Fatal(err)
 	}
-	f := &fixture{module: &notes{}}
-	f.service = New(Config{Store: &Store{DB: db}, Modules: []Module{f.module}, Emit: func(_ int64, _ string, payload any) {
+	f := &fixture{module: &notes{scenes: make(chan float64)}}
+	f.service = New(Config{Store: &Store{DB: db}, Modules: []Module{f.module}, Keep: func(_ context.Context, _ int64, file File) (string, error) {
+		return "/kept/" + file.Name + "?" + string(file.Content), nil
+	}, Emit: func(_ int64, _ string, payload any) {
 		// As the app gets it.
 		raw, err := json.Marshal(payload)
 		if err != nil {

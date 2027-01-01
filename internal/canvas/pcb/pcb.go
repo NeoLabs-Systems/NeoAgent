@@ -19,6 +19,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/fab"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/look"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/pcb/source"
+	"github.com/NeoLabs-Systems/neoagent/internal/canvas/photo"
 	"github.com/NeoLabs-Systems/neoagent/internal/canvas/script/kernel"
 )
 
@@ -35,25 +36,25 @@ type Module struct {
 	source     *source.Reader
 	datasheets *datasheet.Reader
 	layouts    layouts
+	photos     photo.Photographer
 }
 
 // New creates the module.
 func New(k *kernel.Kernel, files Files) *Module {
-	return &Module{files: files, source: source.New(k, guide), datasheets: datasheet.New()}
+	return &Module{files: files, source: source.New(k, guide), datasheets: datasheet.New(), photos: photo.Photographer{Files: files}}
 }
 
 // Info describes the module.
 func (m *Module) Info() canvas.Info {
 	return canvas.Info{
-		Kind: "pcb", Title: "Circuit board", Main: source.Main, Guide: guide,
+		Kind: "pcb", Title: "Circuit board", Main: source.Main, Guide: guide + photo.Guide,
 		Purpose: "circuit boards, from the idea to checked files for a manufacturer: parts proven with their datasheets, circuit, layout and tests",
-		Exports: []canvas.Export{
+		Exports: append([]canvas.Export{
 			{Format: "gerber.zip", Label: "Manufacturing files", ContentType: "application/zip"},
 			{Format: "bom.csv", Label: "Parts list", ContentType: "text/csv"},
 			{Format: "placement.csv", Label: "Placement", ContentType: "text/csv"},
 			{Format: "glb", Label: "GLB", ContentType: "model/gltf-binary"},
-			{Format: "png", Label: "PNG", ContentType: "image/png"},
-		},
+		}, photo.Exports...),
 	}
 }
 
@@ -111,43 +112,56 @@ func (m *Module) Picture(ctx context.Context, src canvas.Source, built *canvas.R
 }
 
 func (m *Module) picture(ctx context.Context, src canvas.Source, made *work, view json.RawMessage) (*canvas.Picture, error) {
-	var page recordView
+	var page struct {
+		recordView
+		Render json.RawMessage `json:"render"` // a draft of a picture or film, in the words of photo
+	}
 	if len(view) > 0 {
 		if err := json.Unmarshal(view, &page); err != nil {
 			return nil, fmt.Errorf("the view cannot be read: %w", err)
 		}
 	}
 	if page.Record != "" {
-		return m.page(ctx, src, page)
+		return m.page(ctx, src, page.recordView)
 	}
 	if made.layout == nil {
 		return nil, errors.New(`there is no board to show yet; {"record": "...", "page": 1} shows a page of a datasheet`)
 	}
-	png, err := look.Picture(made.shown(), view)
+	var png []byte
+	var err error
+	if page.Render != nil {
+		png, err = m.photos.Draft(ctx, src.UserID, look.Thing(made.shown(), look.FineScale), page.Render)
+	} else {
+		png, err = look.Picture(ctx, made.shown(), view)
+	}
 	return &canvas.Picture{PNG: png}, err
 }
 
 // Export writes the board as a file. Files for a manufacturer exist only of a board
 // with nothing open.
-func (m *Module) Export(ctx context.Context, src canvas.Source, built *canvas.Result, req canvas.ExportRequest) ([]byte, error) {
+func (m *Module) Export(ctx context.Context, src canvas.Source, built *canvas.Result, req canvas.ExportRequest) (*canvas.Output, error) {
 	made := built.Kept.(*work)
 	if made.layout == nil {
 		return nil, &canvas.SourceError{Message: "there is no board yet"}
 	}
-	switch req.Format {
-	case "png":
-		picture, err := m.Picture(ctx, src, built, json.RawMessage(`{"show": "photo"}`))
-		if err != nil {
-			return nil, err
-		}
-		return picture.PNG, nil
-	case "glb":
+	if photo.Takes(req.Format) {
+		return m.photos.Export(ctx, src.UserID, look.Thing(made.shown(), look.FineScale), req)
+	}
+	content, err := made.file(req.Format)
+	if err != nil {
+		return nil, err
+	}
+	return &canvas.Output{Content: content}, nil
+}
+
+func (made *work) file(format string) ([]byte, error) {
+	if format == "glb" {
 		return look.GLB(made.shown())
 	}
 	if open := made.open(); len(open) > 0 {
 		return nil, &canvas.SourceError{Message: fmt.Sprintf("this board is not finished, so there are no files to make it from. Still open: %s", strings.Join(open, "; "))}
 	}
-	switch req.Format {
+	switch format {
 	case "gerber.zip":
 		return fab.Zip(made.files)
 	case "bom.csv":
@@ -155,7 +169,7 @@ func (m *Module) Export(ctx context.Context, src canvas.Source, built *canvas.Re
 	case "placement.csv":
 		return fab.Placement(made.board.Design, made.layout), nil
 	}
-	return nil, &canvas.SourceError{Message: "a circuit board cannot be saved as " + req.Format}
+	return nil, &canvas.SourceError{Message: "a circuit board cannot be saved as " + format}
 }
 
 //go:embed viewer

@@ -12,7 +12,7 @@ import (
 
 func drawing(t *testing.T, b Board, view string) []byte {
 	t.Helper()
-	data, err := Picture(b, json.RawMessage(view))
+	data, err := Picture(t.Context(), b, json.RawMessage(view))
 	if err != nil {
 		t.Fatalf("%s: %v", view, err)
 	}
@@ -72,7 +72,7 @@ func TestWrongViewsSayWhatThereIs(t *testing.T) {
 		`{"show":"photo","net":"SDA"}`: "copper",
 		`{"zoom":3}`:                   "zoom",
 	} {
-		if _, err := Picture(b, json.RawMessage(view)); err == nil || !strings.Contains(err.Error(), want) {
+		if _, err := Picture(t.Context(), b, json.RawMessage(view)); err == nil || !strings.Contains(err.Error(), want) {
 			t.Errorf("%s: %v, without %q", view, err, want)
 		}
 	}

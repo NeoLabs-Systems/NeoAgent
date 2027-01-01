@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"image"
+	"reflect"
 	"slices"
 	"strings"
 
@@ -50,11 +51,6 @@ func chosen(parts []part, only []string) ([]part, error) {
 	return shown, nil
 }
 
-// portrait is the picture for people.
-func portrait(parts []part) *image.NRGBA {
-	return render.Shot{Bodies: assembled(parts), Camera: render.Cameras["iso"], Ground: true}.Draw(1600, 1200)
-}
-
 func partNames(parts []part) string {
 	names := make([]string, len(parts))
 	for i, p := range parts {
@@ -78,18 +74,26 @@ func legend(on *image.NRGBA, parts []part, x, y int) {
 	}
 }
 
-// picture draws what a view asks for; without one, the overview. Of a large model
-// it also tells the measures of the parts that were asked for.
-func picture(m model, raw json.RawMessage) (*canvas.Picture, error) {
-	if len(raw) == 0 || string(raw) == "null" || string(raw) == "{}" {
-		img, err := render.PNG(overview(m.parts))
-		return &canvas.Picture{PNG: img}, err
+// asked reads the words of a view.
+func asked(raw json.RawMessage) (viewRequest, error) {
+	var req viewRequest
+	if len(raw) == 0 {
+		return req, nil
 	}
-	req := viewRequest{From: usual("iso")}
 	words := json.NewDecoder(bytes.NewReader(raw))
 	words.DisallowUnknownFields()
 	if err := words.Decode(&req); err != nil {
-		return nil, &canvas.SourceError{Message: "the view is not understood: " + err.Error()}
+		return req, &canvas.SourceError{Message: "the view is not understood: " + err.Error()}
+	}
+	return req, nil
+}
+
+// picture draws what a view asks for; without one, the overview. Of a large model
+// it also tells the measures of the parts that were asked for.
+func picture(m model, req viewRequest) (*canvas.Picture, error) {
+	if reflect.DeepEqual(req, viewRequest{}) {
+		img, err := render.PNG(overview(m.parts))
+		return &canvas.Picture{PNG: img}, err
 	}
 	shown, err := chosen(m.parts, req.Only)
 	if err != nil {

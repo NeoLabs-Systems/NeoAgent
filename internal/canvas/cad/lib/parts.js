@@ -1,7 +1,9 @@
 // The model: its parts, and what is measured.
 (({ kernel, internal }) => {
   const { Shape, Solid, solids, number, describe, union, controls, checks } = internal;
-  const PALETTE = ["#c8a15a", "#5b8f8a", "#8c7ab8", "#c4705a", "#6f8fbf", "#9aa35c"], METAL = "#a7abb0", PAPER = "#efe9dc";
+  const PALETTE = ["#c8a15a", "#5b8f8a", "#8c7ab8", "#c4705a", "#6f8fbf", "#9aa35c"];
+  // What things are made of, with the color each has on its own. Plastic takes turns.
+  const MATERIALS = { plastic: "", rubber: "#3a3a3d", ceramic: "#f0ebe0", paper: "#efe9dc", wood: "#c0905c", metal: "#a7abb0", glass: "#e6f0ee", glow: "#ffe0b0" };
   const FEW = 12; // parts up to which the gaps between all of them are told
   const MANY = 8; // findings of one kind that are told one by one
   internal.CONTACT = 0.02; // parts less deep in each other than this only touch
@@ -10,12 +12,14 @@
 
   // part names a finished body; a list of bodies is several pieces of the same
   // thing. print turns it, in degrees around x, y and z, the way it should lie on
-  // the printer, or is false for what is bought. motion moves it, see motion.js. A
-  // prop is no part of the thing, it only shows how the thing is used.
-  internal.part = function part(name, body, { color, print = [0, 0, 0], group = "", motion, prop = false } = {}) {
+  // the printer, or is false for what is bought. material is how it looks. motion moves
+  // it, see motion.js. A prop is no part of the thing, it only shows how it is used.
+  internal.part = function part(name, body, { color, material, print = [0, 0, 0], group = "", motion, prop = false } = {}) {
     if (typeof name !== "string" || !name) throw new TypeError(`part needs a name first, got ${describe(name)}`);
     if (parts.some((p) => p.name === name)) throw new RangeError(`there are two parts named "${name}"`);
     if (body instanceof Shape) throw new TypeError(`part "${name}" is a flat shape: extrude it first`);
+    material ??= prop ? "paper" : print === false ? "metal" : "plastic";
+    if (!Object.hasOwn(MATERIALS, material)) throw new RangeError(`there is no material ${describe(material)}: use ${Object.keys(MATERIALS).join(", ")}`);
     const start = motion ? internal.pose(motion, 0) : null, pieces = solids([body], "part").map((s) => (start ? s.transform(start) : s));
     if (!pieces.length || pieces.some((s) => s.empty)) throw new RangeError(`part "${name}" is empty: nothing is left of it`);
     const [first] = pieces, volume = first.volume, bought = !prop && print === false, line = internal.line();
@@ -24,10 +28,10 @@
     }
     const solid = pieces.length > 1 ? union(pieces) : first;
     if (solid.volume < (pieces.length - 1e-3) * volume) internal.note("overlap", `pieces of "${name}" overlap each other`);
-    const own = prop ? PAPER : bought ? METAL : PALETTE[parts.filter((p) => !p.bought && !p.prop).length % PALETTE.length];
+    const own = MATERIALS[material] || PALETTE[parts.filter((p) => !p.bought && !p.prop).length % PALETTE.length];
     const single = ({ handle, bounds }) => ({ handle, box: bounds, triangles: kernel.info(handle)[3] });
     parts.push({
-      name, group: String(group), solid, first, pieces: pieces.map(single), count: pieces.length, bought, prop: Boolean(prop), print: print || [0, 0, 0], line, color: color ?? own,
+      name, group: String(group), solid, first, pieces: pieces.map(single), count: pieces.length, bought, prop: Boolean(prop), print: print || [0, 0, 0], line, color: color ?? own, material,
       motion, start: start && internal.matrix.back(start), box: solid.bounds,
     });
     return solid;
@@ -105,14 +109,14 @@
   internal.report = function report(facts, more) {
     if (parts.every((p) => p.prop)) throw new Error('the model has no part: name each finished body with part("name", body)');
     let meshes = 0;
-    const out = parts.map(({ name, group, solid, first, count, bought, color, print, line, pivot, poses }, i) => {
+    const out = parts.map(({ name, group, solid, first, count, color, material, print, line, pivot, poses }, i) => {
       const runs = kernel.emit(solid.handle), origins = [], mesh = meshes++;
       for (let k = 0; k < runs.length; k += 2) {
         const made = internal.origins.get(runs[k]);
         origins.push({ from: runs[k + 1], what: made?.what ?? "", line: made?.line ?? 0 });
       }
       if (count > 1) { kernel.emit(first.handle); meshes++; }
-      return { name, group, color, line, print, origins, pivot, poses, mesh, single: meshes - 1, ...facts[i] };
+      return { name, group, color, material, line, print, origins, pivot, poses, mesh, single: meshes - 1, ...facts[i] };
     });
     return JSON.stringify({ controls, parts: out, ...more });
   };

@@ -22,11 +22,11 @@ import (
 // canvasModules are the kinds of canvas there are.
 func canvasModules(owned canvasFiles, computers *runtime.Manager) []canvas.Module {
 	scripts := kernel.New() // one for all, it takes a while to start
-	return []canvas.Module{cad.New(scripts), pcb.New(scripts, owned), design.New(owned, drawPage(computers))}
+	return []canvas.Module{cad.New(scripts, owned), pcb.New(scripts, owned), design.New(owned, drawPage(computers))}
 }
 
-func newCanvases(db *dbx.DB, emit func(userID int64, event string, payload any), link *engineLink, modules []canvas.Module) *canvas.Service {
-	return canvas.New(canvas.Config{Store: &canvas.Store{DB: db}, Emit: emit, Working: link.going, Modules: modules})
+func newCanvases(db *dbx.DB, store *artifacts.Store, emit func(userID int64, event string, payload any), link *engineLink, modules []canvas.Module) *canvas.Service {
+	return canvas.New(canvas.Config{Store: &canvas.Store{DB: db}, Keep: keepCanvasFile(store), Emit: emit, Working: link.going, Modules: modules})
 }
 
 // drawPage draws designs in the browser of the user's computer.
