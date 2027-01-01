@@ -19,6 +19,7 @@
 #include "manifold/manifold.h"
 #include "manifold/polygon.h"
 #include "quickjs.h"
+#include "seam.h"
 
 using manifold::CircularQuality;
 using manifold::CrossSection;
@@ -485,6 +486,17 @@ NATIVE(field) {
   return solid(ctx, out);
 }
 
+// seamFill is what rounds the edge where two bodies meet. For each of them a
+// number says whether the edge is seen from outside of it.
+NATIVE(seamFill) {
+  SOLID(s, a[0]);
+  SOLID(other, a[2]);
+  bool fits = true;
+  const Manifold out = seam::fill({*s, integer(ctx, a[1]) != 0}, {*other, integer(ctx, a[3]) != 0}, num(ctx, a[4]), fits);
+  if (!fits) return JS_ThrowRangeError(ctx, "this radius is too small for so long a seam: blend smaller pieces, or take a larger one");
+  return solid(ctx, out);
+}
+
 NATIVE(split) {
   SOLID(s, a[0]);
   JSValue out = JS_NewArray(ctx);
@@ -615,6 +627,7 @@ const JSCFunctionListEntry functions[] = {
     JS_CFUNC_DEF("tag", 1, tag),
     JS_CFUNC_DEF("warp", 2, warp),
     JS_CFUNC_DEF("field", 3, field),
+    JS_CFUNC_DEF("seamFill", 5, seamFill),
     JS_CFUNC_DEF("split", 1, split),
     JS_CFUNC_DEF("info", 1, info),
     JS_CFUNC_DEF("gap", 3, gap),

@@ -72,6 +72,12 @@ func (c Camera) sizes(b Body, t int) (out [3]float64) {
 // Sees is how much of a face across an axis the camera sees, 0 for none.
 func (c Camera) Sees(axis int) float64 { return c.toward[axis] }
 
+// Window is what has to fit into the picture to show this much around a point.
+func (c Camera) Window(middle Vec, size float64) Body {
+	right, up := c.right.Scale(size/2), c.up.Scale(size/2)
+	return Body{Points: []Vec{middle.Sub(right), middle.Add(right), middle.Sub(up), middle.Add(up)}}
+}
+
 // Cameras are the usual views by name.
 var Cameras = map[string]Camera{
 	"front": LookFrom(0, 0), "right": LookFrom(90, 0), "back": LookFrom(180, 0), "left": LookFrom(270, 0),
@@ -113,18 +119,29 @@ func (v *view) find(x, y int, depth float64, cam Camera) Vec {
 	return cam.solid((float64(x)+0.5-float64(v.width)/2)/v.scale+v.midX, (float64(v.height)/2-float64(y)-0.5)/v.scale+v.midY, depth/v.scale)
 }
 
-// aim points the camera so that all of the bodies fit into the picture.
-func aim(bodies []Body, cam Camera, width, height int) *view {
-	v := &view{width: width * supersample, height: height * supersample}
-	lo, hi := [2]float64{math.Inf(1), math.Inf(1)}, [2]float64{math.Inf(-1), math.Inf(-1)}
+// span is how far the bodies reach in the picture, in millimetres.
+func (c Camera) span(bodies []Body) (lo, hi [2]float64) {
+	lo, hi = [2]float64{math.Inf(1), math.Inf(1)}, [2]float64{math.Inf(-1), math.Inf(-1)}
 	for _, b := range bodies {
 		for _, p := range b.Points {
-			x, y, _, _ := cam.flat(p)
+			x, y, _, _ := c.flat(p)
 			lo[0], lo[1], hi[0], hi[1] = min(lo[0], x), min(lo[1], y), max(hi[0], x), max(hi[1], y)
 		}
 	}
+	return lo, hi
+}
+
+// fit is how many pixels a millimetre gets so that a span fits into a picture.
+func fit(lo, hi [2]float64, width, height int) float64 {
 	const margin = 0.8
-	v.scale = margin * min(float64(v.width)/max(hi[0]-lo[0], 1e-6), float64(v.height)/max(hi[1]-lo[1], 1e-6))
+	return margin * min(float64(width)/max(hi[0]-lo[0], 1e-6), float64(height)/max(hi[1]-lo[1], 1e-6))
+}
+
+// aim points the camera so that all of the bodies fit into the picture.
+func aim(bodies []Body, cam Camera, width, height int) *view {
+	lo, hi := cam.span(bodies)
+	v := &view{width: width * supersample, height: height * supersample}
+	v.scale = fit(lo, hi, v.width, v.height)
 	v.midX, v.midY = (lo[0]+hi[0])/2, (lo[1]+hi[1])/2
 	return v
 }
@@ -139,6 +156,10 @@ func (v *view) see(bodies []Body, cam Camera, cut *Section) {
 		v.fill(b, int16(i+1), cam, cut)
 	}
 }
+
+// hair is how many pixels nearer a surface has to be to hide another one. Of two that
+// lie in the same place the first is seen, and not whichever was rounded up.
+const hair = 1e-2
 
 func (v *view) fill(b Body, id int16, cam Camera, cut *Section) {
 	normals, flat := b.Normals(), make([]Vec, len(b.Points))
@@ -159,7 +180,7 @@ func (v *view) fill(b Body, id int16, cam Camera, cut *Section) {
 			}
 			depth := wp*p[2] + wq*q[2] + wr*r[2]
 			at := &v.pixels[y*v.width+x]
-			if depth <= at.depth {
+			if depth <= at.depth+hair {
 				return
 			}
 			if b.Paint != nil && b.Paint(v.find(x, y, depth, cam)).Gone {
@@ -312,13 +333,26 @@ func (v *view) edge(x, y int) float64 {
 		case other.cut != at.cut:
 			ink = max(ink, 0.7)
 		case at.cut:
-		case at.depth-other.depth > 4*supersample:
+		case v.behind(x, y, d) > 4*supersample:
 			ink = max(ink, 0.6)
 		case at.normal.Dot(other.normal) < 0.82:
 			ink = max(ink, 0.45)
 		}
 	}
 	return ink
+}
+
+// behind is how much farther back the next pixel in a direction is than it would be
+// if the surface just went on: one seen from the side falls away steeply, too.
+func (v *view) behind(x, y int, d [2]int) float64 {
+	at, next := v.pixels[y*v.width+x], v.pixels[(y+d[1])*v.width+x+d[0]]
+	step := at.depth - next.depth
+	if bx, by := x-d[0], y-d[1]; bx >= 0 && by >= 0 && bx < v.width && by < v.height {
+		if last := v.pixels[by*v.width+bx]; last.body == at.body {
+			step -= 3 * math.Abs(last.depth-at.depth)
+		}
+	}
+	return step
 }
 
 // surroundings are the pixels that closeness looks at, in three rings, and how far

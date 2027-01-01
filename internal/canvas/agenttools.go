@@ -106,6 +106,15 @@ func (t *AgentTools) offers() []kindOffer {
 	return out
 }
 
+// check is what there is to look at before a result of this kind is done.
+func (t *AgentTools) check(kind string) string {
+	module, err := t.Service.module(kind)
+	if err != nil {
+		return ""
+	}
+	return module.Info().Check
+}
+
 // seeing says what the user has in front of them.
 func seeing(caller Caller) string {
 	if caller.Chat {
@@ -212,6 +221,8 @@ func (t *AgentTools) Edit(ctx context.Context, caller Caller, id string, change 
 	answer.ByUser = byUser
 	if state.Version.Problem != "" {
 		answer.Note = "This version is saved but does not build, so the user still sees the last one that did."
+	} else if answer.Note == "" {
+		answer.Note = t.check(c.Kind)
 	}
 	return answer, nil
 }

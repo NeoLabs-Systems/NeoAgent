@@ -23,10 +23,15 @@ type Module struct{ script *script.Runner }
 // New creates the module.
 func New(k *kernel.Kernel) *Module { return &Module{script: script.New(k, language)} }
 
+// check is what an agent forgets most easily once a model builds: to look at it.
+const check = "You have seen this version only in small pictures, and a build without mistakes does not show that it looks right. " +
+	"Before you call it done, compare it: canvas_read with view, from the side you know the real thing from, and close to each part that matters. " +
+	"Count what can be counted, name the biggest difference to the real thing or to what was asked, fix that, and look again."
+
 // Info describes the module.
 func (m *Module) Info() canvas.Info {
 	return canvas.Info{
-		Kind: "cad", Title: "3D part", Main: mainFile, Guide: guide,
+		Kind: "cad", Title: "3D part", Main: mainFile, Guide: guide, Check: check,
 		Purpose: "real objects with exact measurements, such as brackets, cases, adapters and other parts to print",
 		Exports: []canvas.Export{
 			{Format: "stl", Label: "STL", ContentType: "model/stl", ByPart: true},

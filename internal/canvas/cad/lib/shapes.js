@@ -69,13 +69,13 @@
       return { min: [x0, y0], max: [x1, y1], size: [x1 - x0, y1 - y0], center: [(x0 + x1) / 2, (y0 + y1) / 2] };
     }
     // rings are the contours as lists of points: outer ones run
-    // counter-clockwise, holes clockwise.
+    // counter-clockwise, holes clockwise. Points that lie on one another are one.
     get rings() {
       return kernel.shapeRings(this.handle).map((flat) => {
         const ring = [];
         for (let i = 0; i < flat.length; i += 2) ring.push([flat[i], flat[i + 1]]);
-        return ring;
-      });
+        return ring.filter((p, i) => Math.hypot(p[0] - ring.at(i - 1)[0], p[1] - ring.at(i - 1)[1]) > 1e-5);
+      }).filter((ring) => ring.length > 2);
     }
   }
 

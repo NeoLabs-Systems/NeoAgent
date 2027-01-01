@@ -22,7 +22,7 @@ import (
 type notes struct{ builds atomic.Int32 }
 
 func (n *notes) Info() Info {
-	return Info{Kind: "notes", Purpose: "tests", Guide: "Write main.txt.", Main: "main.txt",
+	return Info{Kind: "notes", Purpose: "tests", Guide: "Write main.txt.", Check: "Read it once more.", Main: "main.txt",
 		Exports: []Export{{Format: "txt", Label: "Text", ContentType: "text/plain"}}}
 }
 

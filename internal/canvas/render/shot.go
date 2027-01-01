@@ -29,13 +29,16 @@ type Shot struct {
 	Ground bool
 }
 
+func (s Shot) frame() []Body {
+	if s.Frame != nil {
+		return s.Frame
+	}
+	return s.Bodies
+}
+
 // Draw makes a picture of this size.
 func (s Shot) Draw(width, height int) *image.NRGBA {
-	frame := s.Frame
-	if frame == nil {
-		frame = s.Bodies
-	}
-	v := aim(frame, s.Camera, width, height)
+	v := aim(s.frame(), s.Camera, width, height)
 	v.see(s.Bodies, s.Camera, s.Cut)
 	if s.Ground {
 		v.ground(s.Bodies, s.Camera, [2]float64{0.35, 0.2})
@@ -43,28 +46,52 @@ func (s Shot) Draw(width, height int) *image.NRGBA {
 	return v.shade(s.Bodies, s.Camera)
 }
 
-// The size of the small views of Tiles, and how many stand side by side.
-const TileWidth, TileHeight, Columns = 470, 410, 3
+// A sheet of small views has the room of tiles of this size, Columns side by side.
+const tileWidth, tileHeight, Columns = 470, 410, 3
+
+// columns is how many views side by side show the most on a sheet of this size:
+// upright ones for what is tall, wide ones for what is long.
+func columns(shots []Shot, width, height int) int {
+	const narrowest, lowest = 230, 200 // smaller views have no room for their label
+	best, most := min(Columns, len(shots)), 0.0
+	for n := 1; n <= len(shots); n++ {
+		lines, size := (len(shots)+n-1)/n, 0.0
+		if width/n < narrowest || height/lines < lowest {
+			continue
+		}
+		for _, s := range shots {
+			lo, hi := s.Camera.span(s.frame())
+			size += fit(lo, hi, width/n, height/lines)
+		}
+		if size > most {
+			best, most = n, size
+		}
+	}
+	return best
+}
 
 // Tiles puts small views side by side on one picture.
 func Tiles(shots []Shot) *image.NRGBA {
-	lines := (len(shots) + Columns - 1) / Columns
-	out := image.NewNRGBA(image.Rect(0, 0, min(Columns, len(shots))*TileWidth, lines*TileHeight))
-	draw.Draw(out, out.Bounds(), image.NewUniform(paper), image.Point{}, draw.Src)
+	width, height := min(Columns, len(shots))*tileWidth, (len(shots)+Columns-1)/Columns*tileHeight
+	across := columns(shots, width, height)
+	wide, high := width/across, height/((len(shots)+across-1)/across)
+	out := image.NewNRGBA(image.Rect(0, 0, width, height))
+	Clear(out, out.Bounds())
+	corner := func(i int) image.Point { return image.Pt(i%across*wide, i/across*high) }
 	var wait parallel.Group
 	for i, s := range shots {
 		wait.Go(func() {
-			tile := s.Draw(TileWidth, TileHeight)
-			draw.Draw(out, tile.Bounds().Add(image.Pt(i%Columns*TileWidth, i/Columns*TileHeight)), tile, image.Point{}, draw.Src)
+			tile := s.Draw(wide, high)
+			draw.Draw(out, tile.Bounds().Add(corner(i)), tile, image.Point{}, draw.Src)
 		})
 	}
 	wait.Wait()
 	rule := image.NewUniform(color.NRGBA{222, 218, 210, 255})
 	for i, s := range shots {
-		x, y := i%Columns*TileWidth, i/Columns*TileHeight
-		draw.Draw(out, image.Rect(x, y, x+1, y+TileHeight), rule, image.Point{}, draw.Src)
-		draw.Draw(out, image.Rect(x, y, x+TileWidth, y+1), rule, image.Point{}, draw.Src)
-		Write(out, x+14, y+24, s.Label)
+		at := corner(i)
+		draw.Draw(out, image.Rect(at.X, at.Y, at.X+1, at.Y+high), rule, image.Point{}, draw.Src)
+		draw.Draw(out, image.Rect(at.X, at.Y, at.X+wide, at.Y+1), rule, image.Point{}, draw.Src)
+		Write(out, at.X+14, at.Y+24, s.Label)
 	}
 	return out
 }
@@ -107,6 +134,11 @@ func Write(on *image.NRGBA, x, y int, text string) int {
 	d := font.Drawer{Dst: on, Src: image.NewUniform(color.NRGBA{58, 54, 48, 255}), Face: f, Dot: fixed.P(x, y)}
 	d.DrawString(text)
 	return d.Dot.X.Ceil()
+}
+
+// Clear makes room for text on a picture.
+func Clear(on *image.NRGBA, where image.Rectangle) {
+	draw.Draw(on, where, image.NewUniform(paper), image.Point{}, draw.Src)
 }
 
 // Patch is a small square of a color, for a legend. It stands on the line y.

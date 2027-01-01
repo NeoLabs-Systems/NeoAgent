@@ -65,6 +65,9 @@ type Info struct {
 	Purpose string
 	// Guide teaches the agent to write this kind of source.
 	Guide string
+	// Check is what the agent reads after every build that worked: what to look at
+	// before it calls a result of this kind done.
+	Check string
 	// Main is the file name a guide example is stored under.
 	Main    string
 	Exports []Export

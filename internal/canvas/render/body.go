@@ -82,10 +82,11 @@ func (b Body) Rotated(degrees [3]float64) Body {
 const crease = 35 * math.Pi / 180
 
 // Normals gives every corner of every triangle a normal that makes curved
-// surfaces look curved and keeps edges sharp.
+// surfaces look curved and keeps edges sharp. Large faces count for more: a flat one
+// stays flat up to the small ones that round its edge.
 func (b Body) Normals() []Vec {
 	count := len(b.Triangles) / 3
-	faces, angles := make([]Vec, count), make([][3]float64, count)
+	faces, weights := make([]Vec, count), make([][3]float64, count)
 	ids, at := make([]int, len(b.Points)), make(map[[3]float32]int, len(b.Points))
 	for i, p := range b.Points {
 		key := [3]float32{float32(p[0]), float32(p[1]), float32(p[2])}
@@ -99,8 +100,9 @@ func (b Body) Normals() []Vec {
 	around := make([][]int, len(at))
 	for t := range count {
 		p, q, r := b.Corner(3*t), b.Corner(3*t+1), b.Corner(3*t+2)
-		faces[t] = q.Sub(p).Cross(r.Sub(p)).Unit()
-		angles[t] = [3]float64{q.Sub(p).AngleTo(r.Sub(p)), r.Sub(q).AngleTo(p.Sub(q)), p.Sub(r).AngleTo(q.Sub(r))}
+		across := q.Sub(p).Cross(r.Sub(p))
+		faces[t] = across.Unit()
+		weights[t] = Vec{q.Sub(p).AngleTo(r.Sub(p)), r.Sub(q).AngleTo(p.Sub(q)), p.Sub(r).AngleTo(q.Sub(r))}.Scale(across.Length())
 		for k := range 3 {
 			id := ids[b.Triangles[3*t+k]]
 			around[id] = append(around[id], 3*t+k)
@@ -112,7 +114,7 @@ func (b Body) Normals() []Vec {
 		var sum Vec
 		for _, other := range around[ids[b.Triangles[i]]] {
 			if faces[other/3].Dot(face) >= limit {
-				sum = sum.Add(faces[other/3].Scale(angles[other/3][other%3]))
+				sum = sum.Add(faces[other/3].Scale(weights[other/3][other%3]))
 			}
 		}
 		if out[i] = sum.Unit(); out[i] == (Vec{}) {

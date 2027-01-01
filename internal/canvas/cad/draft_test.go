@@ -37,6 +37,7 @@ func TestDraftsShowWhatIsThereAlready(t *testing.T) {
 		"tools that cut are gone": {
 			"const a = box(10, 20, 30);\nconst hole = box(4, 4, 50);\nconst b = a.cut(hole);\n//", [][3]float64{{10, 20, 30}}},
 		"a hollow is one body":   {"const a = box(30, 20, 10).hollow(2);\n//", [][3]float64{{30, 20, 10}}},
+		"seams are not rounded":  {"const a = box(900, 900, 900).add(box(800, 800, 950), { blend: 0.2 });\n//", [][3]float64{{900, 900, 950}}},
 		"parts are shown once":   {"const a = box(10, 20, 30);\npart(\"a\", a);\npart(\"b\", [a.move(20), a.move(40)]);\n//", [][3]float64{{10, 20, 30}, {10, 20, 30}}},
 		"a mistake ends it":      {"part(\"a\", box(1, 2, 3));\npart(\"b\", later);\nconst c = box(4, 4, 4);\n//", [][3]float64{{1, 2, 3}}},
 		"overlaps are no matter": {"part(\"a\", box(1, 2, 3));\npart(\"b\", box(1, 2, 3));\n//", [][3]float64{{1, 2, 3}, {1, 2, 3}}},

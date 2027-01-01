@@ -1,6 +1,6 @@
 // Bodies: centred on x and y, standing on z = 0, unless they are moved.
 (({ kernel, internal }) => {
-  const { Shape, facets, number, size, describe, circle, rect } = internal;
+  const { Shape, facets, number, size, describe, circle, rect, smooth } = internal;
 
   // made wraps a surface that is new, and remembers the line that made it, so
   // that a face the user clicks leads back to the source.
@@ -20,17 +20,40 @@
 
   const handles = (list) => list.map((s) => s.handle);
 
+  // joined takes the settings off the end of a list of bodies.
+  function joined(list, what) {
+    const last = list.at(-1), set = last && Object.getPrototypeOf(last) === Object.prototype;
+    const { blend = 0, ...other } = set ? last : {};
+    for (const name in other) throw new TypeError(`${what} has no setting "${name}", only blend`);
+    if (number(blend, "blend") < 0) throw new RangeError(`blend is a radius, got ${blend}`);
+    return { bodies: solids(set ? list.slice(0, -1) : list, what), blend };
+  }
+
+  // seam is what rounds the edge where two bodies meet. For each of them a number
+  // says from where the edge is seen: 1 from outside of it, 0 from within.
+  function seam([a, fromA], [b, fromB], radius) {
+    const fill = made(kernel.seamFill(a.handle, fromA, b.handle, fromB, radius), "blend");
+    if (fill.empty) internal.note("blend-misses", "this blend rounds nothing: the bodies do not meet");
+    return fill.handle;
+  }
+
   class Solid {
     static what = "a body";
 
     constructor(handle) { this.handle = handle; }
 
-    add(...others) { return new Solid(kernel.boolean([this.handle, ...handles(solids(others, "add"))], 0)); }
+    add(...others) {
+      const { bodies, blend } = joined(others, "add");
+      if (!blend) return new Solid(kernel.boolean([this.handle, ...handles(bodies)], 0));
+      return bodies.reduce((all, body) =>
+        new Solid(kernel.boolean([all.handle, body.handle, seam([all, 1], [body, 1], blend)], 0)), this);
+    }
 
     cut(...others) {
-      const tools = solids(others, "cut");
+      const { bodies: tools, blend } = joined(others, "cut");
       if (!tools.length) return this;
-      const out = new Solid(kernel.boolean([this.handle, ...handles(tools)], 1));
+      const rims = blend ? tools.map((tool) => seam([this, 0], [tool, 1], blend)) : [];
+      const out = new Solid(kernel.boolean([this.handle, ...handles(tools), ...rims], 1));
       const before = this.volume, removed = before - out.volume;
       if (removed <= before * 1e-7) internal.note("cut-misses", "this cut removes nothing: the tool does not reach the body");
       else if (out.empty) internal.note("cut-empties", "this cut removes the whole body");
@@ -88,7 +111,7 @@
       if (inner.empty) throw new RangeError(`a wall of ${t} leaves no room inside`);
       if (!open) return this.cut(inner);
       const axis = { left: 0, right: 0, front: 1, back: 1, bottom: 2, top: 2 }[open];
-      if (axis === undefined) throw new RangeError(`open takes a side such as "top", got ${describe(open)}`);
+      if (typeof open !== "string" || axis === undefined) throw new RangeError(`open takes a side such as "top", got ${describe(open)}`);
       // The opening is as wide as the inside where it meets that side.
       const far = open === "right" || open === "back" || open === "top";
       const edge = far ? inner.bounds.max[axis] : inner.bounds.min[axis];
@@ -215,25 +238,50 @@
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const unit = (a) => times(a, 1 / (Math.hypot(...a) || 1));
 
+  // sizes reads how large an outline is along its path: a function of the way from
+  // 0 to 1, or a list of sizes at equal distances with a curve through them. Each
+  // is a factor, or one for the width and one for the height.
+  function sizes(scale) {
+    const pair = (v) => (Array.isArray(v) ? v : [v, v]).map((k) => number(k, "scale"));
+    const solid = (v) => v.map((k) => Math.max(k, 1e-3));
+    if (typeof scale === "function") return (t) => solid(pair(scale(t)));
+    const list = [scale].flat().map(pair), last = list.length - 1;
+    if (last < 1) return () => solid(list[0]);
+    const beyond = (end, next) => end.map((v, k) => 2 * v - next[k]), steps = 12;
+    const curve = smooth([beyond(list[0], list[1]), ...list, beyond(list[last], list[last - 1])], { steps }).slice(steps, -steps);
+    return (t) => {
+      const at = t * (curve.length - 1), i = Math.min(Math.floor(at), curve.length - 2);
+      return solid(curve[i].map((v, k) => v + (curve[i + 1][k] - v) * (at - i)));
+    };
+  }
+
   // sweep pushes an outline along a path of [x, y, z] points; its y axis starts
   // out pointing up. Corners are mitred; smooth() makes a path without corners.
-  Shape.prototype.sweep = function sweep(path) {
+  Shape.prototype.sweep = function sweep(path, { scale } = {}) {
     const points = path.map((p) => [number(p[0], "path x"), number(p[1], "path y"), number(p[2] ?? 0, "path z")])
       .filter((p, i, all) => i === 0 || Math.hypot(...sub(p, all[i - 1])) > 1e-6);
     if (points.length < 2) throw new RangeError("a path needs at least 2 different points");
-    const legs = points.slice(1).map((p, i) => unit(sub(p, points[i])));
-    let up = Math.abs(legs[0][2]) > 0.99 ? [0, 1, 0] : [0, 0, 1];
-    const frames = points.map((p, i) => {
-      const along = legs[Math.max(0, i - 1)], next = legs[Math.min(i, legs.length - 1)];
-      if (dot(along, next) < -0.9) throw new RangeError(`the path turns back on itself at point ${i + 1}`);
-      up = unit(sub(up, times(along, dot(up, along))));
-      const frame = { p, along, right: cross(up, along), up, plane: unit(add(along, next)) };
-      up = sub(up, times(next, dot(up, next)));
-      return frame;
+    const legs = points.slice(1).map((p, i) => ({ from: points[i], long: Math.hypot(...sub(p, points[i])), along: unit(sub(p, points[i])) }));
+    let up = Math.abs(legs[0].along[2]) > 0.99 ? [0, 1, 0] : [0, 0, 1];
+    legs.forEach((leg, i) => {
+      const before = legs[i - 1]?.along ?? leg.along, after = legs[i + 1]?.along ?? leg.along;
+      if (dot(leg.along, after) < -0.9) throw new RangeError(`the path turns back on itself at point ${i + 2}`);
+      up = unit(sub(up, times(leg.along, dot(up, leg.along))));
+      Object.assign(leg, { up, right: cross(up, leg.along), start: unit(add(before, leg.along)), end: unit(add(leg.along, after)) });
     });
-    return rebuild("sweep", this.rings, points.length, (x, y, i) => {
-      const f = frames[i], off = add(times(f.right, x), times(f.up, y));
-      return add(f.p, sub(off, times(f.along, dot(off, f.plane) / dot(f.along, f.plane))));
+    // The outline stands where two legs meet, and in between where its size changes.
+    const whole = legs.reduce((sum, leg) => sum + leg.long, 0), fine = scale === undefined ? Infinity : whole / 96;
+    const size = sizes(scale ?? 1), stations = [{ leg: legs[0], part: 0, size: size(0) }];
+    let gone = 0;
+    for (const leg of legs) {
+      const steps = Math.ceil(leg.long / fine) || 1;
+      for (let s = 1; s <= steps; s++) stations.push({ leg, part: s / steps, size: size(Math.min(1, (gone + leg.long * s / steps) / whole)) });
+      gone += leg.long;
+    }
+    return rebuild("sweep", this.rings, stations.length, (x, y, i) => {
+      const { leg, part, size: [wide, high] } = stations[i], off = add(times(leg.right, x * wide), times(leg.up, y * high));
+      const lean = (plane) => dot(off, plane) / dot(leg.along, plane);
+      return add(add(leg.from, off), times(leg.along, leg.long * part - lean(leg.start) * (1 - part) - lean(leg.end) * part));
     }, (x, y) => [x, y]);
   };
 
@@ -288,7 +336,11 @@
   }
 
   function hull(...bodies) { return made(kernel.hull(handles(solids(bodies, "hull"))), "hull"); }
-  function union(...bodies) { return new Solid(kernel.boolean(handles(solids(bodies, "union")), 0)); }
+  function union(...bodies) {
+    const { bodies: [first, ...rest], blend } = joined(bodies, "union");
+    if (!first) throw new TypeError("union takes at least one body");
+    return first.add(rest, { blend });
+  }
 
   // field makes a body of every point where fn(x, y, z) is above 0, for
   // organic forms and lattices. It is slow: cells beyond 100 a side take long.

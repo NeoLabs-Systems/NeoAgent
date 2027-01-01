@@ -3,28 +3,36 @@
 You write one file, `model.js`: plain JavaScript that builds solid bodies. Millimetres and degrees; x is right, y is back, z is up. Every new body is centred on x and y and stands on z = 0.
 
 ```js
-const width = param("width", 60, { label: "Width", min: 30, max: 120 });
-const wall = param("wall", 2.4, { label: "Wall", min: 1.2, max: 5, step: 0.2 });
-const floor = 3.6;
+const reach = param("reach", 45, { label: "Reach", min: 35, max: 80 });
+const thick = 9;
 
-const outer = box(width, 40, 25, { r: 5, bottom: { chamfer: 0.6 } });
-const inner = box(width - 2 * wall, 40 - 2 * wall, 25, { r: 5 - wall }).move(0, 0, floor);
-const tray = outer.cut(inner, screwHole("M4", 10, { head: "countersunk" }).move(0, 0, floor));
+const plate = rect(26, 70, { r: 13 }).extrude(5, { top: { round: 2 } });
+const curve = smooth([[0, -14, 3], [0, -16, reach * 0.5], [0, -8, reach * 0.85], [0, 5, reach + 8]]);
+const arm = circle(thick).sweep(curve, { scale: [1.5, 1, 0.9, 1.1] });
+const hook = plate.add(arm, { blend: 6 }).cut(screwHole("M4", 10, { head: "countersunk" }).move(0, 22, 5));
 
-part("tray", tray);
-expect("inner width", tray.along("x", { z: 15 }).free[0], width - 2 * wall);
+part("hook", hook, { color: "#3f6b5c" });
+expect("room under the tip", hook.along("z", { x: 0, y: 4 }).free[0] > reach * 0.8);
 ```
+
+## Going about it
+
+1. **Know it.** If it exists, or everybody knows it, look it up before you build. Find its real sizes, and open photos from more than one side so that you see them. Write down what makes it that thing: proportions as numbers, how many there are of what and where they sit, how the outline runs.
+2. **Rough first.** Put a complete model on the canvas, the big bodies in the right proportions.
+3. **Refine** in small edits, one part at a time.
+4. **Compare.** Take a picture from the same side as your photo, and one close to each part that matters. Count what can be counted. Name the biggest difference to the real thing or to what was asked, fix it, and look again until what is left is small. Measurements settle sizes, pictures settle looks.
+5. **Tell the user** what the pictures and measurements show, and what you could not find out, left out or simplified.
 
 ## Working well
 
-- Get a rough complete model on the canvas first, then refine it in small edits.
 - Work out positions from the parameters, so that every slider setting still gives a sound part.
 - Let bodies that belong together overlap by a little; bodies that only touch stay separate pieces. Let tools for `cut` stick out of the surface.
-- State what matters with `expect`: fits, clearances, hole distances. Say it is done once the current version is built, its expectations hold and you have read its measurements.
+- Build a detail lying flat and repeat it there, then turn and move the whole to where it sits.
+- Take the shape from what the part does, and from what it touches. What is cast, grown or shaped by hand has no hard seams: make it from balls and sweeps that change their size, joined with `blend`. What holds something is hollow.
+- State what matters with `expect`: fits, clearances, hole distances.
 - Findings are observations, not orders. Leave one alone when it is meant to be so.
 - Machines: build around bought parts with `print: false`, give repeated pieces as a list, and put parts that belong together in a `group`. Get one module right, then repeat it. Let what turns or slides move, and look at a few moments of it.
 - Show it in use: when the thing holds, moves, cuts or covers something, set that in as a prop, true to size, and let it go through its motion. A letter opener needs a letter, a stand its phone.
-- Not everything here is a round-edged box. Take the shape from what the part does, and from what it touches.
 
 ## Controls
 
@@ -46,7 +54,7 @@ expect("inner width", tray.along("x", { z: 15 }).free[0], width - 2 * wall);
 
 - `.extrude(height, { top, bottom, round, chamfer, twist, taper })` — pulls an outline up. top and bottom each take `{ round: r }` or `{ chamfer: c }`; round and chamfer do both edges.
 - `.revolve(degrees)` — turns an outline around the z axis; its x is the distance from the axis, its y the height.
-- `.sweep([[x, y, z], ...])` — pushes an outline along a path; its y starts out pointing up.
+- `.sweep([[x, y, z], ...], { scale })` — pushes an outline along a path; its y starts out pointing up. scale changes its size on the way: a list such as [1, 0.6, 0] with a curve through it, or a function of t from 0 to 1. Each size is a factor, or [x, y].
 - `loft([[outline, z], ...])` — joins outlines at different heights.
 
 ## Bodies
@@ -55,14 +63,14 @@ expect("inner width", tray.along("x", { z: 15 }).free[0], width - 2 * wall);
 - `cylinder(diameter, height, { d2, top, bottom })` — d2 is the diameter at the top, for a cone.
 - `sphere(diameter)` — a ball, standing on z = 0 like all bodies.
 - `hull(...bodies)` — the tightest skin around bodies.
-- `union(...bodies)` — one body from several.
+- `union(...bodies, { blend })` — one body from several.
 - `field(fn, { min, max, detail })` — every point where fn(x, y, z) is above 0, for organic forms and lattices; slow.
 - `mesh(points, triangles)` — a body from raw triangles.
 
 ## Changing bodies
 
-- `.add(...bodies)` — joins bodies to this one.
-- `.cut(...tools)` — removes tools from this one.
+- `.add(...bodies, { blend })` — joins bodies to this one. blend is a radius that rounds the edge where they meet, as if they were cast in one piece.
+- `.cut(...tools, { blend })` — removes tools from this one. blend rounds the rims.
 - `.and(...bodies)` — keeps what they share.
 - `.move(x, y, z)`, `.rotate(x, y, z)`, `.scale(x, y, z)`, `.mirror("x")` — around the origin.
 - `.turn(axis, degrees, [x, y, z])` — turns around a line through that point; axis is "x", "y", "z" or a direction [x, y, z].
@@ -120,4 +128,12 @@ Most parts come out of a printer that lays plastic in lines, layer on layer. Dec
 
 ## Looking closer
 
-Every build comes with a picture: three slanted views, front, top, and one cut open. `view` on canvas_read asks for one large picture instead: `{ "from": "front" }` (front, back, left, right, top, bottom, iso, iso-back, iso-below), with `"section": { "axis": "x", "at": 0 }` to cut it open, `"only": ["lid"]` for some of the parts or groups, `"printed": true` for how they lie on the bed, or `"at": [0, 0.25, 0.5]` for up to six moments of the motion. Of a large model you get the groups; `only` also tells the measurements of what it shows.
+Every build comes with a picture: three slanted views, front, top, and one cut open. `view` on canvas_read asks for one large picture instead, such as `{ "from": [30, 15], "around": "handle" }`:
+
+- `"from"` — front, back, left, right, top, bottom, iso, iso-back, iso-below, or the degrees around to the right of the front and up.
+- `"around"` — goes close to a part or a group, or to a point [x, y, z], and leaves what is around it in the picture.
+- `"size": 40` — how many millimetres to show.
+- `"section": { "axis": "x", "at": 0 }` — cuts it open.
+- `"only": ["lid"]` — some of the parts or groups. Of a large model you get the groups; this also tells the measurements of what it shows.
+- `"printed": true` — how the parts lie on the bed.
+- `"at": [0, 0.25, 0.5]` — up to six moments of the motion.

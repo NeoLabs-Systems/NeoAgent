@@ -32,12 +32,18 @@ description: How agents build designs, 3D parts and circuit boards beside the ch
 
 1. **`canvas_open`** makes a canvas or goes on with one, and returns the guide of its kind.
 2. **`canvas_edit`** writes files, replaces exact text or sets controls. The server builds the result and returns measured facts, findings with their line, and a picture. A mistake in the source comes back with its line; the last good version stays on screen.
-3. **`canvas_read`** looks again: files, measurements, or another view.
+3. **`canvas_read`** looks again: files, measurements, or another view. A 3D part can be seen from any angle, close to one of its parts, cut open, or at a moment of its motion.
 4. **`canvas_export`** saves a file as an artifact, to send with `send_message`.
 
 **Drafts.** The model writes a `canvas_edit` bit by bit. About once a second the agent engine hands over what is there (`ai.CallWatcher`), and the module builds it with `Source.Draft` set: quickly, without checks, leaving out what is only half written. This happens only while somebody has the canvas open, and nothing of it is stored. A canvas is unfinished from the first change of a run until every run that works on it has ended.
 
 Facts are measured, never claimed by the model. Findings inform: the agent decides whether a thin wall or an overlapping text is meant to be so. Only a circuit board with something open gets no files for the manufacturer.
+
+The guide for 3D parts asks the agent to look at photos of what it copies before it builds, and to compare the result from the same side before it calls it done.
+
+## Round shapes
+
+Bodies can be joined and cut with `blend`, a radius that rounds the edge where they meet, as on a cast part. `internal/canvas/script/kernel/build/seam.h` works out where a ball of that radius cannot get; everything else of the bodies stays exact. An outline can change its size while it is swept along a path, for handles, horns and limbs.
 
 ## Printing
 

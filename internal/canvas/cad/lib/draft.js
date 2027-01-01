@@ -6,6 +6,7 @@
 
   internal.sketch = function sketch() {
     const loose = new Set(), used = (handles) => handles.forEach((h) => loose.delete(h));
+    kernel.seamFill = () => kernel.boolean([], 0); // rounding seams takes longer than a sketch is looked at
     for (const name of CHANGE) {
       const make = kernel[name];
       kernel[name] = (from, ...rest) => {

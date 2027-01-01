@@ -1,6 +1,6 @@
 #!/bin/sh
-# Builds ../kernel.wasm from Manifold, QuickJS-ng and kernel.cpp.
-# Only needed after a change to kernel.cpp or for a new version of the libraries.
+# Builds ../kernel.wasm from Manifold, QuickJS-ng, kernel.cpp and seam.h.
+# Only needed after a change to one of the two or for a new version of the libraries.
 #
 #   WASI_SDK=/path/to/wasi-sdk-35 WORK=/an/empty/folder ./build.sh
 #

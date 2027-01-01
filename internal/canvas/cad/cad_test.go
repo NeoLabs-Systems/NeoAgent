@@ -52,6 +52,7 @@ func TestVolumes(t *testing.T) {
 		{`box(20, 30, 10)`, 6000, [3]float64{20, 30, 10}},
 		{`box(20, 30, 10, { r: 4 })`, 10 * (600 - (4-math.Pi)*16), [3]float64{20, 30, 10}},
 		{`box(20, 20, 10, { top: { chamfer: 2 } })`, 8*400 + 2*(400+256+320)/3.0, [3]float64{20, 20, 10}},
+		{`slot(30, 10).extrude(5, { top: { chamfer: 1 } })`, 4*(200+math.Pi*25) + (200+math.Pi*25+160+math.Pi*16+math.Sqrt((200+math.Pi*25)*(160+math.Pi*16)))/3, [3]float64{30, 10, 5}},
 		{`cylinder(10, 20)`, math.Pi * 25 * 20, [3]float64{10, 10, 20}},
 		{`cylinder(10, 12, { d2: 4 })`, math.Pi * 12 * (25 + 4 + 10) / 3, [3]float64{10, 10, 12}},
 		{`sphere(20)`, math.Pi * 4000 / 3, [3]float64{20, 20, 20}},
@@ -78,6 +79,84 @@ func TestVolumes(t *testing.T) {
 				t.Errorf("%s: size %v, want %v", c.code, m.Size, c.size)
 				break
 			}
+		}
+	}
+}
+
+// TestSweepsChangeTheirSize checks sizes along a path against what they come to.
+func TestSweepsChangeTheirSize(t *testing.T) {
+	t.Parallel()
+	for _, c := range []struct {
+		code   string
+		volume float64
+		size   [3]float64
+	}{
+		{`rect(10, 10).sweep([[0, 0, 0], [0, 0, 30]], { scale: [1, 0] })`, 1000, [3]float64{10, 10, 30}},
+		{`rect(10, 10).sweep([[0, 0, 0], [0, 0, 30]], { scale: (t) => 1 - t / 2 })`, 30 * (100 + 25 + 50) / 3.0, [3]float64{10, 10, 30}},
+		{`rect(10, 10).sweep([[0, 0, 0], [0, 0, 30]], { scale: [[1, 1], [1, 0.5]] })`, 30 * 75, [3]float64{10, 10, 30}},
+		{`rect(10, 10).sweep([[0, 0, 0], [0, 0, 30]], { scale: 2 })`, 30 * 400, [3]float64{20, 20, 30}},
+		{`rect(6, 6).sweep([[0, 0, 0], [0, 0, 30], [30, 0, 30]], { scale: (t) => 1 })`, 36 * 60, [3]float64{33, 6, 33}},
+	} {
+		m := measured(t, c.code)
+		if !near(m.Volume, c.volume, 0.002*c.volume) || m.Pieces != 1 {
+			t.Errorf("%s: volume %.1f in %d pieces, want %.1f in one", c.code, m.Volume, m.Pieces, c.volume)
+		}
+		for i := range 3 {
+			if !near(m.Size[i], c.size[i], 0.06) {
+				t.Errorf("%s: size %v, want %v", c.code, m.Size, c.size)
+				break
+			}
+		}
+	}
+}
+
+// TestBlends compares roundings with what a ball leaves in such a corner, and
+// checks that nothing else changes.
+func TestBlends(t *testing.T) {
+	canvastest.SkipUnderRace(t)
+	t.Parallel()
+	// around is the corner between a plane and an upright round wall, turned around
+	// the axis; along is a corner of this many degrees, as long as it says.
+	around := func(wall, r float64) float64 {
+		return 2 * math.Pi * ((wall+r/2)*r*r - (wall+r-4*r/(3*math.Pi))*math.Pi*r*r/4)
+	}
+	along := func(degrees, r, long float64) float64 {
+		half := degrees * math.Pi / 360
+		return long * r * r * (1/math.Tan(half) - (math.Pi/2 - half))
+	}
+	for _, c := range []struct {
+		name, plain, soft string
+		more              float64
+	}{
+		{"a post on a plate", `box(40, 40, 8).add(cylinder(14, 30).move(0, 0, 7.9))`, `box(40, 40, 8).add(cylinder(14, 30).move(0, 0, 7.9), { blend: 6 })`, around(7, 6)},
+		{"the rims of a hole", `box(40, 40, 16).cut(cylinder(16, 40).move(0, 0, -5))`, `box(40, 40, 16).cut(cylinder(16, 40).move(0, 0, -5), { blend: 4 })`, -2 * around(8, 4)},
+		{"a wall from end to end", `union(box(60, 40, 5), box(4, 40, 30))`, `union(box(60, 40, 5), box(4, 40, 30), { blend: 5 })`, 2 * along(90, 5, 40)},
+		{"a slanted wall", `box(80, 40, 5).add(box(4, 40, 60).rotate(0, 30, 0).move(-10, 0, 0).keep("above", 2))`,
+			`box(80, 40, 5).add(box(4, 40, 60).rotate(0, 30, 0).move(-10, 0, 0).keep("above", 2), { blend: 6 })`, along(60, 6, 40) + along(120, 6, 40)},
+		{"a wall thinner than its rounding", `box(50, 30, 1.2).add(box(1.2, 30, 20))`, `box(50, 30, 1.2).add(box(1.2, 30, 20), { blend: 4 })`, 2 * along(90, 4, 30)},
+		{"strips that end together above and below", `box(40, 12, 0.6).add(box(12, 40, 0.6))`, `box(40, 12, 0.6).add(box(12, 40, 0.6), { blend: 6 })`, 4 * along(90, 6, 0.6)},
+	} {
+		plain, soft := measured(t, c.plain), measured(t, c.soft)
+		if got := soft.Volume - plain.Volume; !near(got, c.more, 0.04*math.Abs(c.more)) {
+			t.Errorf("%s: the rounding has %.1f mm³, want %.1f", c.name, got, c.more)
+		}
+		for i := range 3 {
+			if !near(soft.Size[i], plain.Size[i], 0.001) {
+				t.Errorf("%s: size %v, was %v", c.name, soft.Size, plain.Size)
+				break
+			}
+		}
+		if soft.Pieces != 1 {
+			t.Errorf("%s: %d pieces", c.name, soft.Pieces)
+		}
+	}
+	if r := build(t, `part("a", box(9, 9, 9).add(box(9, 9, 9).move(40), { blend: 2 }))`); len(r.Findings) == 0 || !strings.Contains(r.Findings[0].Text, "rounds nothing") {
+		t.Errorf("bodies that do not meet: %+v", r.Findings)
+	}
+	for _, code := range []string{`box(9, 9, 9).add(box(5, 5, 20), { blend: -1 })`, `box(9, 9, 9).add(box(5, 5, 20), { fillet: 1 })`, `box(9, 9, 9).cut({ blend: 1 }, box(5, 5, 20))`, `box(900, 900, 900).add(box(800, 800, 950), { blend: 0.2 })`, `box(9, 9, 9).hollow(1, { open: ["top"] })`} {
+		var mistake *canvas.SourceError
+		if _, err := module.Build(t.Context(), source(`part("a", `+code+`)`)); !errors.As(err, &mistake) {
+			t.Errorf("%s gave %v, want a mistake", code, err)
 		}
 	}
 }
@@ -256,7 +335,9 @@ func TestPictures(t *testing.T) {
 	src := source(`part("base", box(20, 10, 5)); part("lid", box(20, 10, 2).move(0, 0, 30));`)
 	r := build(t, src.Files[mainFile])
 	seen := map[string]bool{}
-	for _, view := range []string{"", `{"from":"front"}`, `{"from":"iso","section":{"axis":"x","at":0}}`, `{"from":"top","only":["lid"]}`, `{"printed":true}`} {
+	for _, view := range []string{"", `{"from":"front"}`, `{"from":"iso","section":{"axis":"x","at":0}}`, `{"from":"top","only":["lid"]}`, `{"printed":true}`,
+		`{"from":[20,-15]}`, `{"from":"front","around":"lid"}`, `{"from":"front","around":["base"],"size":8}`, `{"from":"front","around":[10,0,31]}`, `{"from":"front","around":[10,0,31],"size":4}`, `{"from":"front","size":12}`,
+		`{"from":null,"around":null,"size":null,"section":null,"only":null,"printed":null,"at":null}`} {
 		p, err := module.Picture(t.Context(), src, r, json.RawMessage(view))
 		if err != nil {
 			t.Fatalf("%s: %v", view, err)
@@ -266,10 +347,44 @@ func TestPictures(t *testing.T) {
 		}
 		seen[string(p.PNG)] = true
 	}
-	for _, view := range []string{`{"from":"moon"}`, `{"only":["nose"]}`, `{"section":{"axis":"w"}}`, `{"form":"top"}`} {
+	for _, view := range []string{`{"from":"moon"}`, `{"only":["nose"]}`, `{"section":{"axis":"w"}}`, `{"form":"top"}`,
+		`{"from":[20]}`, `{"from":[0,120]}`, `{"around":"nose"}`, `{"around":[1,2]}`, `{"around":[0,0,300]}`, `{"around":"lid","size":-2}`, `{"size":-5}`} {
 		var mistake *canvas.SourceError
 		if _, err := module.Picture(t.Context(), src, r, json.RawMessage(view)); !errors.As(err, &mistake) {
 			t.Errorf("%s gave %v, want a mistake", view, err)
+		}
+	}
+}
+
+// TestCloseUpsShowWhatTheyAreAbout measures how large a small thing on a long model is.
+func TestCloseUpsShowWhatTheyAreAbout(t *testing.T) {
+	canvastest.SkipUnderRace(t)
+	t.Parallel()
+	src := source(`part("mast", cylinder(20, 600), { color: "#2040ff" }); part("lamp", sphere(12).move(0, 0, 600), { color: "#ff2020" });`)
+	r := build(t, src.Files[mainFile])
+	red := func(view string) int {
+		p, err := module.Picture(t.Context(), src, r, json.RawMessage(view))
+		if err != nil {
+			t.Fatalf("%s: %v", view, err)
+		}
+		img, err := png.Decode(bytes.NewReader(p.PNG))
+		if err != nil {
+			t.Fatal(err)
+		}
+		count := 0
+		for y := 60; y < img.Bounds().Dy()-60; y++ { // between the label and the legend
+			for x := range img.Bounds().Dx() {
+				if r, _, b, _ := img.At(x, y).RGBA(); r > 2*b {
+					count++
+				}
+			}
+		}
+		return count
+	}
+	whole := red(`{"from":"front"}`)
+	for _, view := range []string{`{"from":"front","around":"lamp"}`, `{"from":"front","around":["lamp"],"size":20}`, `{"from":"front","around":[0,0,606],"size":20}`} {
+		if near := red(view); near < 500*max(whole, 1) {
+			t.Errorf("%s shows the lamp on %d pixels, the whole on %d", view, near, whole)
 		}
 	}
 }

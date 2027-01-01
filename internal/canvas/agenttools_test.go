@@ -32,7 +32,7 @@ func TestAgentMakesACanvas(t *testing.T) {
 	}
 
 	made, err := tools.Edit(ctx, me, opened.ID, write("hello"))
-	if err != nil || !made.Success || made.Version != 1 || made.Picture != "/kept/list.png?picture of hello" || made.Controls["size"] != 10.0 || len(made.Findings) != 1 {
+	if err != nil || !made.Success || made.Version != 1 || made.Picture != "/kept/list.png?picture of hello" || made.Controls["size"] != 10.0 || len(made.Findings) != 1 || made.Note != "Read it once more." {
 		t.Fatalf("edit: %+v, %v", made, err)
 	}
 	pictured := func() (picture string) {
