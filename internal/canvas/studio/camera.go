@@ -35,16 +35,7 @@ const filled = 0.74
 // film.
 func Framed(points []render.Vec, angles []Angle, lens Lens, size image.Point) []Camera {
 	points = Outermost(points)
-	cameras := make([]Camera, len(angles))
-	longer := float64(max(size.X, size.Y))
-	for i, a := range angles {
-		sa, ca := math.Sincos(a.Around * math.Pi / 180)
-		se, ce := math.Sincos(a.Above * math.Pi / 180)
-		c := Camera{around: a.Around, place: lens.Place, right: render.Vec{ca, sa, 0}, to: render.Vec{-sa * ce, ca * ce, -se}}
-		c.up = c.right.Cross(c.to)
-		c.wide, c.high = 18/lens.Length*float64(size.X)/longer, 18/lens.Length*float64(size.Y)/longer
-		cameras[i] = c
-	}
+	cameras := turned(angles, lens, size)
 	lo, hi := render.Body{Points: points}.Bounds()
 	middle, away := lo.Add(hi).Scale(0.5), 0.0
 	for range 6 {
@@ -69,10 +60,40 @@ func Framed(points []render.Vec, angles []Angle, lens Lens, size image.Point) []
 		}
 		middle = middle.Add(off.Scale(away / float64(len(cameras))))
 	}
+	return placed(cameras, middle, away, lens.Zoom)
+}
+
+// Aimed puts a camera at every angle so that it looks right at a point, and a ball of
+// this radius around it fits into a picture of this size.
+func Aimed(at render.Vec, radius float64, angles []Angle, lens Lens, size image.Point) []Camera {
+	cameras, away := turned(angles, lens, size), 1e-6
+	for _, c := range cameras {
+		away = max(away, radius*math.Hypot(1, 1/(min(c.wide, c.high)*filled)))
+	}
+	return placed(cameras, at, away, lens.Zoom)
+}
+
+// turned are cameras that look in the right direction, but do not stand anywhere yet.
+func turned(angles []Angle, lens Lens, size image.Point) []Camera {
+	cameras := make([]Camera, len(angles))
+	longer := float64(max(size.X, size.Y))
+	for i, a := range angles {
+		sa, ca := math.Sincos(a.Around * math.Pi / 180)
+		se, ce := math.Sincos(a.Above * math.Pi / 180)
+		c := Camera{around: a.Around, place: lens.Place, right: render.Vec{ca, sa, 0}, to: render.Vec{-sa * ce, ca * ce, -se}}
+		c.up = c.right.Cross(c.to)
+		c.wide, c.high = 18/lens.Length*float64(size.X)/longer, 18/lens.Length*float64(size.Y)/longer
+		cameras[i] = c
+	}
+	return cameras
+}
+
+// placed puts cameras so far away from what they look at, and zooms in.
+func placed(cameras []Camera, middle render.Vec, away, zoom float64) []Camera {
 	for i := range cameras {
 		c := &cameras[i]
 		c.eye = middle.Sub(c.to.Scale(away))
-		c.wide, c.high = c.wide/lens.Zoom, c.high/lens.Zoom
+		c.wide, c.high = c.wide/zoom, c.high/zoom
 	}
 	return cameras
 }

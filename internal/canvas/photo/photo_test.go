@@ -159,6 +159,14 @@ func TestWordsOfAPicture(t *testing.T) {
 	if img := shown(t, thing, `{"size": [120, 90], "focus": ["light"]}`); share(img, green) < 2*share(plain, green) {
 		t.Errorf("close to the green plate there is %.2f green", share(img, green))
 	}
+	// The point is on the left edge of the green plate.
+	if img := shown(t, thing, `{"size": [120, 90], "focus": [3, 0, 0], "zoom": 8, "from": [0, 50]}`); share(img, red) > 0 ||
+		share(img.SubImage(image.Rect(0, 0, 58, 90)).(*image.NRGBA), green) > 0 || share(img.SubImage(image.Rect(62, 0, 120, 90)).(*image.NRGBA), green) < 0.99 {
+		t.Errorf("close to a point there is %.2f green", share(img, green))
+	}
+	if img := shown(t, thing, `{"size": [120, 90], "only": null, "focus": null, "background": null}`); !bytes.Equal(img.Pix, plain.Pix) {
+		t.Error("nothing is not the same as leaving it out")
+	}
 	if img := shown(t, thing, `{"size": [120, 90], "zoom": 0.5, "from": "top", "place": [0.5, 0.8]}`); share(img, red) > share(plain, red)/2 || !(share(img.SubImage(image.Rect(0, 0, 120, 45)).(*image.NRGBA), red) == 0) {
 		t.Errorf("small and low: %.2f red", share(img, red))
 	}
@@ -193,6 +201,7 @@ func TestMistakesAreExplained(t *testing.T) {
 		{"png", `{"light": "neon"}`, "soft"},
 		{"png", `{"only": ["lid"]}`, "stop, go"},
 		{"png", `{"focus": "lid"}`, "stop, go"},
+		{"png", `{"focus": [1, 2]}`, "[x, y, z]"},
 		{"png", `{"at": 0.5}`, "nothing moves"},
 		{"png", `{"seconds": 3}`, "mp4"},
 		{"png", `{"background": "gone.jpg"}`, "gone.jpg"},

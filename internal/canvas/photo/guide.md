@@ -8,7 +8,7 @@ When the user wants to see it at its best, or asks for a render, take a picture 
 - `to` — only for films: where the camera ends. From [30, 20] to [390, 20] is once around.
 - `zoom` — 2 shows it twice as large. `lens` — in millimetres: 70 as usual, 28 for a wide and close look, 200 for a flat one.
 - `place` — where in the picture its middle lies, [0.5, 0.5] as usual: [0.5, 0.65] is lower, [0.7, 0.5] leaves room for words at the left.
-- `focus` — parts to go close to, by their names. `only` — parts to show, without the others.
+- `focus` — what to go close to: parts or groups by their names, or a point as [x, y, z] in millimetres. Around a point it shows as much as the whole thing is large, so zoom in, too: with 5 it is a fifth of that. `only` — parts or groups to show, without the others.
 - `size` — [width, height] in pixels: 1600 × 1200 as usual and up to 3840 for a picture, 1280 × 720 and up to 1920 for a film. Choose what it is for, such as [1080, 1920] for a phone.
 - `seconds` — the length of a film, 6 as usual. Something that moves goes through its motion once in that time, other things turn around once. `at` — the moment of the motion in a picture, as a value of t.
 - `light` — soft as usual, sun with clear shadows, warm like a lamp in the evening, or dark.

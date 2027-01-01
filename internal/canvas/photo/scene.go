@@ -16,12 +16,13 @@ type scene struct {
 	light    studio.Light
 	backdrop studio.Backdrop
 	size     image.Point
-	// The camera goes from one side to another, and looks at focus or, without it, at
-	// all there is.
+	// The camera goes from one side to another, and looks at a point, at focus, at the
+	// near bodies or, without any of them, at all there is.
 	from, to studio.Angle
 	lens     studio.Lens
+	point    *render.Vec
 	focus    []render.Vec
-	near     []int // the bodies to look at
+	near     []int
 	at       float64
 	seconds  float64
 }
@@ -56,9 +57,9 @@ func (p Photographer) scene(ctx context.Context, userID int64, thing Thing, w Wo
 		return nil, err
 	}
 	s := &scene{thing: thing, light: m.light, backdrop: backdrop, size: size, from: thing.From, at: w.At, seconds: w.Seconds,
-		lens: lens(w)}
-	if len(w.Focus) > 0 {
-		if s.near, err = thing.find(w.Focus); err != nil {
+		lens: lens(w), point: w.Focus.point}
+	if len(w.Focus.parts) > 0 {
+		if s.near, err = thing.find(w.Focus.parts); err != nil {
 			return nil, err
 		}
 	}
@@ -124,8 +125,17 @@ func (s *scene) series(count int) []take {
 // framedMoments is at how many moments of a film it is checked that everything fits in.
 const framedMoments = 24
 
-// cameras stand so that all there is to see fits into every picture of a series.
+// cameras stand so that all there is to see fits into every picture of a series. Around
+// a point they show as much as the whole thing is large.
 func (s *scene) cameras(takes []take) []studio.Camera {
+	angles := make([]studio.Angle, len(takes))
+	for i, t := range takes {
+		angles[i] = t.angle
+	}
+	if s.point != nil {
+		lo, hi := render.Extent(s.thing.Bodies)
+		return studio.Aimed(*s.point, hi.Sub(lo).Length()/2, angles, s.lens, s.size)
+	}
 	points := s.focus
 	if points == nil {
 		near := s.near
@@ -148,10 +158,6 @@ func (s *scene) cameras(takes []take) []studio.Camera {
 				}
 			}
 		}
-	}
-	angles := make([]studio.Angle, len(takes))
-	for i, t := range takes {
-		angles[i] = t.angle
 	}
 	return studio.Framed(points, angles, s.lens, s.size)
 }

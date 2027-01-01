@@ -32,9 +32,9 @@ type Words struct {
 	Seconds float64 `json:"seconds"`
 	// At is the moment of the motion in a picture.
 	At float64 `json:"at"`
-	// Only shows nothing but these parts, and Focus goes close to these.
+	// Only shows nothing but these parts, and Focus goes close to something.
 	Only  names `json:"only"`
-	Focus names `json:"focus"`
+	Focus spot  `json:"focus"`
 
 	Background names  `json:"background"`
 	Light      string `json:"light"`
@@ -69,11 +69,29 @@ type names []string
 
 func (n *names) UnmarshalJSON(raw []byte) error {
 	var one string
-	if json.Unmarshal(raw, &one) == nil {
+	if string(raw) != "null" && json.Unmarshal(raw, &one) == nil {
 		*n = names{one}
 		return nil
 	}
 	return json.Unmarshal(raw, (*[]string)(n))
+}
+
+// spot is what to look at: parts and groups by their names, or a point of the model.
+type spot struct {
+	parts names
+	point *render.Vec
+}
+
+func (s *spot) UnmarshalJSON(raw []byte) error {
+	var at []float64
+	if json.Unmarshal(raw, &at) != nil || len(at) == 0 {
+		return json.Unmarshal(raw, &s.parts)
+	}
+	if len(at) != 3 {
+		return fmt.Errorf("a point is [x, y, z] in millimetres, not %s", raw)
+	}
+	s.point = &render.Vec{at[0], at[1], at[2]}
+	return nil
 }
 
 func wrong(format string, args ...any) error {
