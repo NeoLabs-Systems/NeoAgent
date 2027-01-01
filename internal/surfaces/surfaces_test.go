@@ -180,7 +180,7 @@ func TestTypedOptionCountsAsThePick(t *testing.T) {
 
 func TestSeveralAnswersSettleBeforeAnswering(t *testing.T) {
 	s, m, _ := newService(t)
-	s.SettleDelay = 30 * time.Millisecond
+	s.SettleDelay = time.Hour // the test says when it is over
 	ctx := context.Background()
 	multi := strings.Replace(tableQuestion, `"component":"ChoicePicker",`, `"component":"ChoicePicker","variant":"multipleSelection",`, 1)
 	opened, err := s.Open(ctx, chatAsk(t, multi))
@@ -194,7 +194,17 @@ func TestSeveralAnswersSettleBeforeAnswering(t *testing.T) {
 	}
 	vote("0")
 	vote("0", "1")
-	time.Sleep(80 * time.Millisecond)
+	if _, answers := m.counts(); answers != 0 {
+		t.Fatal("answered while the choice could still change")
+	}
+	s.mu.Lock()
+	s.settling[opened.Surface.ID].Reset(0)
+	s.mu.Unlock()
+	for deadline := time.Now().Add(30 * time.Second); time.Now().Before(deadline); time.Sleep(time.Millisecond) {
+		if _, answers := m.counts(); answers > 0 {
+			break
+		}
+	}
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	if len(m.ingest) != 1 || m.ingest[0].Content != "Window, Bar" {
