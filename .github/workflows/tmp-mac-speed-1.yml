@@ -64,7 +64,7 @@ jobs:
         fi
         echo "APPLE_SIGN_ENABLED=$HAS_CERT" >> "$GITHUB_ENV"
     - name: Build macOS app
-      uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@9e4dc4499fad5b66f846a038115af2b463f0841a
+      uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@dd5af0086072ba6a8a3135c8d6bf3d96b4afbe48
       with:
         args: |
           --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY=${{ env.RUNTIME_SIGNING_PUBLIC_KEY }}
