@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:neolabs_flutter/neolabs_flutter.dart' show NeoLogo, NeoLogos;
 
 import '../../src/mascot/mascot_mood.dart';
 import '../../src/mascot/neo_mascot.dart';
@@ -297,34 +298,10 @@ class _Brand extends StatelessWidget {
     } else {
       counter = null;
     }
-    final dark = Theme.of(context).brightness == Brightness.dark;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        Container(
-          width: 36,
-          height: 36,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            boxShadow: <BoxShadow>[
-              BoxShadow(
-                color: p.accent.withValues(alpha: 0.16),
-                blurRadius: 14,
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Image.asset(
-              dark
-                  ? 'assets/branding/app_icon_1024.png'
-                  : 'assets/branding/app_icon_light_1024.png',
-              width: 36,
-              height: 36,
-              filterQuality: FilterQuality.high,
-            ),
-          ),
-        ),
+        const NeoLogo(NeoLogos.neoAgent, size: 36, decorative: true),
         const SizedBox(width: 12),
         Column(
           mainAxisSize: MainAxisSize.min,

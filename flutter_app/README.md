@@ -12,7 +12,7 @@ the surface for chat, live runs, device control, integrations, and setup.
 | `lib/src/theme/` | Design tokens and palette (mirrored by the `web/index.html` splash) |
 | `web/` | Web shell: `index.html`, `manifest.json`, icons |
 | `android/`, `windows/`, `macos/`, `linux/` | Per-platform runners and packaging |
-| `tool/` | Branding and desktop asset generation |
+| `tool/` | Renders the widget faces. App icons come from `dart run neolabs_flutter:logo neoagent --app .` |
 
 Platform-specific code follows the `*_io.dart` / `*_web.dart` / `*_stub.dart`
 conditional-import pattern; keep the stub in sync when adding a new bridge.

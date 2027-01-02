@@ -48,6 +48,8 @@ import 'package:neolabs_flutter/neolabs_flutter.dart'
         neoAuthInputDecoration,
         neoAuthLinkStyle,
         NeoLabsTheme,
+        NeoLogo,
+        NeoLogos,
         NeoSettingsLayout,
         NeoCredentialFields,
         NeoCredentialField,

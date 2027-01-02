@@ -1,10 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-label="NeoAgent">
-  <rect width="100" height="100" rx="22.5" fill="#000"/>
-  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-width="5">
-      <circle cx="50" cy="50" r="17" stroke-dasharray="78 29" transform="rotate(-35 50 50)"/>
-      <circle cx="50" cy="50" r="30" stroke-dasharray="150 39" transform="rotate(70 50 50)"/>
-    </g>
-    <circle cx="50" cy="50" r="7" fill="#fff"/>
-    <circle cx="50" cy="20" r="5.6" fill="#fff"/>
-    <circle cx="48" cy="18.4" r="1.7" fill="#000" fill-opacity="0.35"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100" role="img" aria-label="NeoAgent"><defs><clipPath id="c"><path d="M19 23H46A17 17 0 0 1 63 40V43A17 17 0 0 1 46 60H19Z"/></clipPath></defs><rect width="100" height="100" rx="22.5" fill="#000"/><g transform="translate(50 50) scale(1) translate(-50 -50)"><path d="M81 77H54A17 17 0 0 1 37 60V57A17 17 0 0 1 54 40H81Z" fill="#fff" opacity=".4"/><path d="M19 23H46A17 17 0 0 1 63 40V43A17 17 0 0 1 46 60H19Z" fill="#fff" opacity=".62"/><path d="M81 77H54A17 17 0 0 1 37 60V57A17 17 0 0 1 54 40H81Z" fill="#fff" clip-path="url(#c)"/></g></svg>

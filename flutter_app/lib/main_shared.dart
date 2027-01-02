@@ -755,7 +755,6 @@ class _LogoBadgeState extends State<_LogoBadge> {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
     return ValueListenableBuilder<bool>(
       valueListenable: _partyModeEnabled,
       builder: (context, partyMode, _) {
@@ -767,27 +766,21 @@ class _LogoBadgeState extends State<_LogoBadge> {
             scale: partyMode ? 1.08 : 1,
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 260),
-              width: widget.size,
-              height: widget.size,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(widget.size * 0.24),
+                borderRadius: BorderRadius.circular(widget.size * 0.225),
                 boxShadow: <BoxShadow>[
+                  // Only in party mode: the logo itself is flat.
                   BoxShadow(
-                    color: (partyMode ? _accentAlt : _accent).withValues(
-                      alpha: partyMode ? 0.34 : 0.16,
-                    ),
-                    blurRadius: partyMode ? 28 : 14,
-                    spreadRadius: partyMode ? 1 : 0,
+                    color: _accentAlt.withValues(alpha: partyMode ? 0.34 : 0),
+                    blurRadius: 28,
+                    spreadRadius: 1,
                   ),
                 ],
               ),
-              child: Image.asset(
-                isDark
-                    ? 'assets/branding/app_icon_1024.png'
-                    : 'assets/branding/app_icon_light_1024.png',
-                width: widget.size,
-                height: widget.size,
-                filterQuality: FilterQuality.high,
+              child: NeoLogo(
+                NeoLogos.neoAgent,
+                size: widget.size,
+                decorative: true,
               ),
             ),
           ),
