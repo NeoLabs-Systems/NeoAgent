@@ -424,7 +424,7 @@ jobs:
           echo "NEOAGENT_APPLE_KEYCHAIN=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
 
       - name: Build macOS app
-        uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@1803dd79445d0ea408583c74e3a333da6057c4ef
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@e5e81732dd684568b7933679b03dea2da6d68982
         with:
           args: |
             --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY=${{ env.RUNTIME_SIGNING_PUBLIC_KEY }}
