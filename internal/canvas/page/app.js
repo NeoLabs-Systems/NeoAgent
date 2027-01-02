@@ -109,6 +109,9 @@ function veil(on) {
   stage.classList.toggle("making", on);
   stage.inert = on;
   sign.hidden = !on || !state.build;
+  // A render is finished for itself, so it stays within reach.
+  const place = on ? sign : tray;
+  if (renders.node.parentNode !== place) place.append(renders.node);
 }
 
 // display puts a build on the stage.
@@ -295,9 +298,9 @@ function reconnect() {
 
 const coming = (text = "") => [el("div", { className: "pulse" }), el("b", {}, t("emptyTitle")), el("p", {}, text)];
 const empty = el("div", { className: "empty", hidden: true }, coming()); // until it is known what there is
-const renders = new Renders({ call, save, label: (format) => t(state.exports.find((e) => e.format === format).label) });
+const renders = new Renders({ call, save, format: (name) => state.exports.find((e) => e.format === name) });
 const tray = el("div", { className: "tray" }, renders.node, hints);
-const sign = el("div", { className: "sign", hidden: true }, el("div", { className: "pulse" }), t("making"));
+const sign = el("div", { className: "signs", hidden: true }, el("div", { className: "sign" }, el("div", { className: "pulse" }), t("making")));
 stage.append(empty, banner, working, tray);
 stage.after(sign);
 

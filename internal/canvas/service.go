@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"hash/maphash"
+	"io"
 	"log/slog"
 	"net/http"
 	"regexp"
@@ -34,6 +35,8 @@ type Config struct {
 	Modules []Module
 	// Keep stores a file for the user and returns the path other tools take.
 	Keep func(ctx context.Context, userID int64, f File) (string, error)
+	// Open reads a file that Keep stored.
+	Open func(ctx context.Context, userID int64, path string) (io.ReadSeekCloser, error)
 	// Emit tells the user's apps about something; nil tells nobody.
 	Emit func(userID int64, event string, payload any)
 	// Working says whether a run is still going on; nil takes that for granted.
@@ -252,9 +255,20 @@ type File struct {
 	// Internal says that the user did not ask for it, such as a picture for the
 	// agent to look at.
 	Internal bool
+	// Path is where it is kept, as Keep returned it, and empty until then.
+	Path string
 }
 
-// Export saves an opened canvas in one of the formats of its module.
+// keep stores a file for the user, once.
+func (s *Service) keep(ctx context.Context, userID int64, f *File) (err error) {
+	if f.Path == "" {
+		f.Path, err = s.cfg.Keep(ctx, userID, *f)
+	}
+	return err
+}
+
+// Export makes a file of an opened canvas in one of the formats of its module. One that
+// is rendered is also kept for the user, and its page offers to open it.
 func (s *Service) Export(ctx context.Context, state *State, req ExportRequest) (*File, error) {
 	format, _, err := s.format(state, req.Format)
 	if err != nil {

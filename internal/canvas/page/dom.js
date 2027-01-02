@@ -9,6 +9,9 @@ const paths = {
   hint: "M12 4a6 6 0 0 0-3.5 10.9V17h7v-2.1A6 6 0 0 0 12 4M9.5 20h5",
   reset: "M5 12a7 7 0 1 1 2.2 5.1M5 19v-4.5h4.5",
   fit: "M4 9V5.5A1.5 1.5 0 0 1 5.5 4H9M15 4h3.5A1.5 1.5 0 0 1 20 5.5V9M20 15v3.5a1.5 1.5 0 0 1-1.5 1.5H15M9 20H5.5A1.5 1.5 0 0 1 4 18.5V15M9.5 9.5h5v5h-5z",
+  picture: "M5.5 4.5h13A1.5 1.5 0 0 1 20 6v12a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18V6a1.5 1.5 0 0 1 1.5-1.5M4.5 17l4.5-4.500 3.500 3.500 2.500-2.500 4.500 4M15 9h.01",
+  before: "M14.5 6l-6 6 6 6",
+  after: "M9.5 6l6 6-6 6",
   open: "M14 5h5v5M19 5l-8 8M17 14v4.5H5.5V7H10",
 };
 
@@ -86,11 +89,13 @@ export function menu(button, ...content) {
 
 export function closeMenu() { open?.close(); }
 
+const status = document.getElementById("status");
 let hiding;
 
-// say shows a short message for a moment.
+// say shows a short message for a moment, also over an open dialog.
 export function say(text) {
-  const status = document.getElementById("status");
+  const top = document.querySelector("dialog[open]") ?? document.body;
+  if (status.parentNode !== top) top.append(status);
   status.textContent = text;
   status.classList.add("shown");
   clearTimeout(hiding);

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"io/fs"
 	"path/filepath"
 	"strings"
@@ -98,6 +99,11 @@ func (n *notes) Adopt(_ context.Context, userID int64, files Files) Files {
 	return out
 }
 
+// reading is a kept file.
+type reading struct{ *strings.Reader }
+
+func (reading) Close() error { return nil }
+
 type fixture struct {
 	service *Service
 	module  *notes
@@ -113,6 +119,9 @@ func setup(t *testing.T) *fixture {
 	f := &fixture{module: &notes{scenes: make(chan float64)}}
 	f.service = New(Config{Store: &Store{DB: db}, Modules: []Module{f.module}, Keep: func(_ context.Context, _ int64, file File) (string, error) {
 		return "/kept/" + file.Name + "?" + string(file.Content), nil
+	}, Open: func(_ context.Context, _ int64, path string) (io.ReadSeekCloser, error) {
+		_, content, _ := strings.Cut(path, "?")
+		return reading{strings.NewReader(content)}, nil
 	}, Emit: func(_ int64, _ string, payload any) {
 		// As the app gets it.
 		raw, err := json.Marshal(payload)

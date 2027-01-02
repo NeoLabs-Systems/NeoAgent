@@ -59,6 +59,7 @@ main { flex: 1; min-height: 0; display: flex; }
 .chip.prop { border-style: dashed; }
 .chip.render { padding-block: 0; padding-right: 2px; cursor: default; font-variant-numeric: tabular-nums; background: linear-gradient(90deg, var(--well) var(--done), var(--raised) var(--done)); }
 .chip.render .icon { height: 30px; min-width: 30px; padding: 0; }
+.chip.opener { border-color: var(--accent); color: var(--accent); }
 .card { background: var(--raised); border: 1px solid var(--line); border-radius: var(--round-2); box-shadow: 0 8px 28px var(--shadow); padding: var(--space-2) var(--space-3); max-width: min(360px, 100%); }
 .card h2 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
 .card p { margin: 0; color: var(--ink-2); font-size: 13px; }
@@ -73,7 +74,9 @@ main { flex: 1; min-height: 0; display: flex; }
 #stage > * { transition: filter .7s ease-out, opacity .3s; }
 #stage.making > :not(.empty, .working) { filter: blur(clamp(9px, 2vmin, 18px)) saturate(.8); }
 #stage.making :is(.tools, .tray, .segments, .card) { opacity: 0; }
-.sign { position: absolute; bottom: var(--space-3); left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--raised); color: var(--ink-2); box-shadow: 0 4px 16px var(--shadow); font-size: 13px; white-space: nowrap; pointer-events: none; }
+.signs { position: absolute; inset: auto var(--space-2) var(--space-3); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-1); pointer-events: none; z-index: 2; }
+.signs .chip { pointer-events: auto; }
+.sign { display: flex; align-items: center; gap: 10px; padding: 7px 16px 7px 12px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--raised); color: var(--ink-2); box-shadow: 0 4px 16px var(--shadow); font-size: 13px; white-space: nowrap; }
 .sign .pulse { width: 12px; height: 12px; margin: 0; border-radius: 4px; }
 @keyframes slide { from { left: -35%; } to { left: 100%; } }
 
@@ -115,6 +118,15 @@ input[type="color"] { width: 40px; height: 28px; padding: 2px; border: 1px solid
 .menu .says { padding: 8px 10px; font-size: 13px; color: var(--ink-2); overflow-wrap: anywhere; }
 .menu .says + .says { border-top: 1px solid var(--line); }
 .menu .says small { display: block; }
+
+/* Renders in full. */
+.gallery { width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--page); color: var(--ink); }
+.gallery[open] { display: flex; flex-direction: column; }
+.gallery header { display: flex; align-items: center; gap: 4px; min-height: 52px; padding: 6px var(--space-1); }
+.gallery header span { flex: 1; min-width: 0; padding-left: var(--space-1); color: var(--ink-2); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gallery .icon[aria-disabled="true"] { opacity: .35; cursor: default; background: none; }
+.gallery .frame { flex: 1; min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 0 var(--space-2) max(var(--space-2), env(safe-area-inset-bottom)); }
+.gallery :is(img, video) { max-width: 100%; max-height: 100%; min-height: 0; border-radius: var(--round); }
 
 #status { position: fixed; bottom: var(--space-4); left: 50%; translate: -50% 12px; max-width: calc(100% - 32px); padding: 9px 16px; border-radius: 999px; background: var(--ink); color: var(--page); font-size: 13px; opacity: 0; pointer-events: none; transition: opacity .2s, translate .2s; z-index: 20; }
 #status.shown { opacity: 1; translate: -50% 0; }

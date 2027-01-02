@@ -2,6 +2,7 @@ package wiring
 
 import (
 	"context"
+	"io"
 	"net/http"
 	"os"
 	"path"
@@ -25,8 +26,8 @@ func canvasModules(owned canvasFiles, computers *runtime.Manager) []canvas.Modul
 	return []canvas.Module{cad.New(scripts, owned), pcb.New(scripts, owned), design.New(owned, drawPage(computers))}
 }
 
-func newCanvases(db *dbx.DB, store *artifacts.Store, emit func(userID int64, event string, payload any), link *engineLink, modules []canvas.Module) *canvas.Service {
-	return canvas.New(canvas.Config{Store: &canvas.Store{DB: db}, Keep: keepCanvasFile(store), Emit: emit, Working: link.going, Modules: modules})
+func newCanvases(db *dbx.DB, owned canvasFiles, emit func(userID int64, event string, payload any), link *engineLink, modules []canvas.Module) *canvas.Service {
+	return canvas.New(canvas.Config{Store: &canvas.Store{DB: db}, Keep: keepCanvasFile(owned.artifacts), Open: owned.Open, Emit: emit, Working: link.going, Modules: modules})
 }
 
 // drawPage draws designs in the browser of the user's computer.
@@ -49,6 +50,15 @@ func (c canvasFiles) Read(ctx context.Context, userID int64, reference string) (
 		return nil, err
 	}
 	return os.ReadFile(file)
+}
+
+// Open is Read for a file that may be large.
+func (c canvasFiles) Open(ctx context.Context, userID int64, reference string) (io.ReadSeekCloser, error) {
+	file, err := c.Resolve(ctx, userID, reference)
+	if err != nil {
+		return nil, err
+	}
+	return os.Open(file)
 }
 
 func (c canvasFiles) Keep(ctx context.Context, userID int64, reference string) (string, error) {

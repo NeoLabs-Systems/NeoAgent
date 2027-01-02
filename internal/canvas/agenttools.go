@@ -238,11 +238,11 @@ func (t *AgentTools) Export(ctx context.Context, caller Caller, id string, req E
 	if err != nil {
 		return nil, err
 	}
-	answer := &Answer{Success: true, ID: id, Version: state.Version.Number,
-		Note: file.Name + " is saved. Send it with send_message and media_path; in the app the user can also save it from the canvas."}
-	if answer.Path, err = t.Service.cfg.Keep(ctx, caller.UserID, *file); err != nil {
+	if err := t.Service.keep(ctx, caller.UserID, file); err != nil {
 		return nil, err
 	}
+	answer := &Answer{Success: true, ID: id, Version: state.Version.Number, Path: file.Path,
+		Note: file.Name + " is saved. Send it with send_message and media_path; in the app the user finds it at the canvas, too."}
 	switch {
 	case file.Picture == nil:
 	case bytes.Equal(file.Picture, file.Content):

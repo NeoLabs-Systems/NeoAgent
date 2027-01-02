@@ -17,6 +17,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/NeoLabs-Systems/neoagent/internal/fileview"
 	"github.com/NeoLabs-Systems/neoagent/internal/jsonapi"
 	"github.com/NeoLabs-Systems/neolabs-go/apperr"
 	"github.com/NeoLabs-Systems/neolabs-go/httpx"
@@ -29,9 +30,13 @@ var pageFiles embed.FS
 // pagePolicy keeps the page to this server. What a canvas brings along runs in
 // frames of its own, under the policy of its Asset.
 const pagePolicy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; " +
-	"font-src 'self' data:; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
+	"media-src 'self'; font-src 'self' data:; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'"
 
-const heartbeat = 25 * time.Second
+const (
+	heartbeat = 25 * time.Second
+	// unchanging lets a browser keep what never changes under its address.
+	unchanging = "private, max-age=3600, immutable"
+)
 
 // API serves the canvases to the apps, under /api/canvases, and the page that
 // shows one, under /canvas.
@@ -255,7 +260,7 @@ func (a *API) asset(w http.ResponseWriter, r *http.Request, userID int64) error 
 		return err
 	}
 	w.Header().Set("Content-Type", asset.ContentType)
-	w.Header().Set("Cache-Control", "private, max-age=3600, immutable")
+	w.Header().Set("Cache-Control", unchanging)
 	policy := asset.Policy
 	if policy == "" {
 		policy = "default-src 'none'; sandbox"
@@ -267,7 +272,16 @@ func (a *API) asset(w http.ResponseWriter, r *http.Request, userID int64) error 
 
 // export sends a file of a canvas: one that is made now, or a finished render.
 func (a *API) export(w http.ResponseWriter, r *http.Request, userID int64) error {
-	file, err := a.file(r, userID)
+	q := r.URL.Query()
+	if render := q.Get("render"); render != "" {
+		return a.showRender(w, r, userID, render)
+	}
+	number, _ := strconv.Atoi(q.Get("version"))
+	state, err := a.Service.Open(r.Context(), userID, r.PathValue("id"), number)
+	if err != nil {
+		return err
+	}
+	file, err := a.Service.Export(r.Context(), state, ExportRequest{Format: r.PathValue("format"), Part: q.Get("part")})
 	if err != nil {
 		return err
 	}
@@ -278,17 +292,16 @@ func (a *API) export(w http.ResponseWriter, r *http.Request, userID int64) error
 	return err
 }
 
-func (a *API) file(r *http.Request, userID int64) (*File, error) {
-	q := r.URL.Query()
-	if render := q.Get("render"); render != "" {
-		return a.Service.Rendered(r.Context(), userID, r.PathValue("id"), render)
-	}
-	number, _ := strconv.Atoi(q.Get("version"))
-	state, err := a.Service.Open(r.Context(), userID, r.PathValue("id"), number)
+// showRender sends a finished render, to look at or to save.
+func (a *API) showRender(w http.ResponseWriter, r *http.Request, userID int64, render string) error {
+	name, file, err := a.Service.Rendered(r.Context(), userID, r.PathValue("id"), render)
 	if err != nil {
-		return nil, err
+		return err
 	}
-	return a.Service.Export(r.Context(), state, ExportRequest{Format: r.PathValue("format"), Part: q.Get("part")})
+	defer file.Close()
+	w.Header().Set("Cache-Control", unchanging)
+	fileview.Serve(w, r, fileview.File{Name: name, Content: file})
+	return nil
 }
 
 func (a *API) startRender(w http.ResponseWriter, r *http.Request, userID int64) error {
@@ -316,7 +329,7 @@ func (a *API) stopRender(w http.ResponseWriter, r *http.Request, userID int64) e
 	return nil
 }
 
-// events tells the page when to load the state again, and how far renders are.
+// events tells the page when to load the state again, and which renders there are.
 func (a *API) events(w http.ResponseWriter, r *http.Request, userID int64) error {
 	id := r.PathValue("id")
 	if _, err := a.Service.cfg.Store.get(r.Context(), userID, id); err != nil {
@@ -326,16 +339,21 @@ func (a *API) events(w http.ResponseWriter, r *http.Request, userID int64) error
 	defer stop()
 	progress, done := a.Service.renders.watch.add(id)
 	defer done()
+	renders := func() (string, error) {
+		all, err := a.Service.Renders(r.Context(), id)
+		raw, _ := json.Marshal(all) // only numbers and texts
+		return "event: renders\ndata: " + string(raw) + "\n\n", err
+	}
+	line, err := renders()
+	if err != nil {
+		return err
+	}
 	w.Header().Set("Content-Type", "text/event-stream")
 	w.WriteHeader(http.StatusOK)
 	out := http.NewResponseController(w)
 	beat := time.NewTicker(heartbeat)
 	defer beat.Stop()
-	renders := func() string {
-		raw, _ := json.Marshal(a.Service.renders.list(id)) // only numbers and texts
-		return "event: renders\ndata: " + string(raw) + "\n\n"
-	}
-	for line := renders(); ; {
+	for {
 		if _, err := io.WriteString(w, line); err != nil {
 			return nil // the page is gone
 		}
@@ -346,7 +364,9 @@ func (a *API) events(w http.ResponseWriter, r *http.Request, userID int64) error
 		case <-changes:
 			line = "data: changed\n\n"
 		case <-progress:
-			line = renders()
+			if line, err = renders(); err != nil {
+				return err // the page comes back and asks again
+			}
 		case <-beat.C:
 			line = ": still here\n\n"
 		case <-r.Context().Done():

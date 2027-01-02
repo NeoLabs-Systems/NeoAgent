@@ -14,8 +14,12 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/dbx"
 )
 
-// keptVersions is how many versions of a canvas stay.
-const keptVersions = 100
+const (
+	// keptVersions is how many versions of a canvas stay.
+	keptVersions = 100
+	// shownRenders is how many renders of a canvas its page offers.
+	shownRenders = 20
+)
 
 // Who made a version.
 const (
@@ -62,7 +66,10 @@ type Version struct {
 // Store keeps canvases and their versions.
 type Store struct{ DB *dbx.DB }
 
-var errNotFound = apperr.New(http.StatusNotFound, "Canvas not found.", "CANVAS_NOT_FOUND")
+var (
+	errNotFound = apperr.New(http.StatusNotFound, "Canvas not found.", "CANVAS_NOT_FOUND")
+	errNoRender = apperr.New(http.StatusNotFound, "There is no such render.", "CANVAS_RENDER_NOT_FOUND")
+)
 
 func now() string { return time.Now().UTC().Format("2006-01-02T15:04:05.000Z") }
 
@@ -226,4 +233,39 @@ func (s *Store) versions(ctx context.Context, id string) ([]Version, error) {
 		out = append(out, v)
 	}
 	return out, rows.Err()
+}
+
+// addRender remembers a finished render, and where its file is.
+func (s *Store) addRender(ctx context.Context, canvas string, r Render, file string) error {
+	_, err := s.DB.W.ExecContext(ctx, `INSERT INTO canvas_renders (id, canvas_id, version, format, file, created_at) VALUES (?, ?, ?, ?, ?, ?)`,
+		r.ID, canvas, r.Version, r.Format, file, r.CreatedAt)
+	return err
+}
+
+// renders lists the last finished renders of a canvas, the newest first.
+func (s *Store) renders(ctx context.Context, canvas string) ([]Render, error) {
+	rows, err := s.DB.R.QueryContext(ctx, `SELECT id, format, version, created_at FROM canvas_renders
+		WHERE canvas_id = ? ORDER BY rowid DESC LIMIT ?`, canvas, shownRenders)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []Render{}
+	for rows.Next() {
+		r := Render{Done: 1, Ready: true}
+		if err := rows.Scan(&r.ID, &r.Format, &r.Version, &r.CreatedAt); err != nil {
+			return nil, err
+		}
+		out = append(out, r)
+	}
+	return out, rows.Err()
+}
+
+// render finds the format of a finished render and where its file is.
+func (s *Store) render(ctx context.Context, canvas, id string) (format, file string, err error) {
+	err = s.DB.R.QueryRowContext(ctx, `SELECT format, file FROM canvas_renders WHERE canvas_id = ? AND id = ?`, canvas, id).Scan(&format, &file)
+	if errors.Is(err, sql.ErrNoRows) {
+		err = errNoRender
+	}
+	return format, file, err
 }

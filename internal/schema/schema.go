@@ -539,6 +539,20 @@ func Steps() []dbx.Step {
 			_, err := tx.ExecContext(ctx, `ALTER TABLE conversations ADD COLUMN tags_json TEXT`)
 			return err
 		},
+		// 32: the pictures and films rendered of a canvas, and of which version. file
+		// is the address of the artifact.
+		func(ctx context.Context, tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, `CREATE TABLE canvas_renders (
+				id TEXT PRIMARY KEY,
+				canvas_id TEXT NOT NULL REFERENCES canvases(id) ON DELETE CASCADE,
+				version INTEGER NOT NULL,
+				format TEXT NOT NULL,
+				file TEXT NOT NULL,
+				created_at TEXT NOT NULL
+			);
+			CREATE INDEX idx_canvas_renders_canvas ON canvas_renders(canvas_id)`)
+			return err
+		},
 	)
 }
 

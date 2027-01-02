@@ -1,6 +1,7 @@
 package wiring
 
 import (
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -39,7 +40,7 @@ func TestAgentLearnsEveryKindOfCanvas(t *testing.T) {
 		described[def.Name] = def.Description + dyn.Stringify(def.Parameters)
 	}
 	modules := canvasModules(canvasFiles{}, nil)
-	service := newCanvases(db, nil, nil, &engineLink{}, modules)
+	service := newCanvases(db, canvasFiles{}, nil, &engineLink{}, modules)
 	agent := &canvas.AgentTools{Service: service}
 	shaper, policy := &ai.Shaper{Tools: registry}, ai.BuildLoopPolicy(dyn.Map{}, dyn.Map{})
 	for _, module := range modules {
@@ -77,7 +78,7 @@ func TestEveryFileOfTheCanvasPageIsServed(t *testing.T) {
 		todo = append(todo, "/canvas-app/"+module.Info().Kind+"/viewer.js")
 	}
 	mux := http.NewServeMux()
-	(&canvas.API{Service: newCanvases(nil, nil, nil, nil, modules)}).Routes(mux)
+	(&canvas.API{Service: newCanvases(nil, canvasFiles{}, nil, nil, modules)}).Routes(mux)
 	for seen := map[string]bool{}; len(todo) > 0; {
 		file := todo[0]
 		if todo = todo[1:]; seen[file] {
@@ -109,12 +110,23 @@ func TestDesignsShowOnlyPicturesOfTheirOwner(t *testing.T) {
 	if content, err := images.Read(t.Context(), 1, kept); err != nil || string(content) != "report" {
 		t.Errorf("the copy holds %q: %v", content, err)
 	}
+	file, err := images.Open(t.Context(), 1, kept)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer file.Close()
+	if content, err := io.ReadAll(file); err != nil || string(content) != "report" {
+		t.Errorf("opened, the copy holds %q: %v", content, err)
+	}
 	if again, err := images.Keep(t.Context(), 1, kept); err != nil || again != kept {
 		t.Errorf("a copy was copied: %q, %v", again, err)
 	}
 	for name, reference := range f.refused() {
 		if _, err := images.Read(t.Context(), 1, reference); err == nil {
 			t.Errorf("%s was read", name)
+		}
+		if _, err := images.Open(t.Context(), 1, reference); err == nil {
+			t.Errorf("%s was opened", name)
 		}
 	}
 }

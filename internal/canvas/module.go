@@ -80,7 +80,7 @@ type Info struct {
 type Export struct {
 	Format      string `json:"format"`
 	Label       string `json:"label"`
-	ContentType string `json:"-"`
+	ContentType string `json:"contentType"`
 	// ByPart says that one part alone can be saved too.
 	ByPart bool `json:"byPart,omitempty"`
 	// Rendered says that it takes a while to make, and much of the processor.

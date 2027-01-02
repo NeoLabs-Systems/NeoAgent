@@ -71,34 +71,49 @@ func (m *filming) start(t *testing.T, body string) string {
 	return started["id"].(string)
 }
 
+// ready waits until the page is told of so many finished renders and nothing else.
+func (m *filming) ready(t *testing.T, count int) []map[string]any {
+	t.Helper()
+	return m.hears(t, func(all []map[string]any) bool {
+		return len(all) == count && !slices.ContainsFunc(all, func(r map[string]any) bool { return r["ready"] != true || r["done"] != 1.0 })
+	})
+}
+
 func TestPageRendersAFilm(t *testing.T) {
 	t.Parallel()
 	m := film(t)
+	keep := m.service.cfg.Keep
 	kept := make(chan File, 1)
-	m.service.cfg.Keep = func(_ context.Context, _ int64, file File) (string, error) { kept <- file; return "/kept", nil }
+	m.service.cfg.Keep = func(ctx context.Context, user int64, file File) (string, error) {
+		kept <- file
+		return keep(ctx, user, file)
+	}
 
 	id := m.start(t, `{"version": 1, "format": "film", "render": {"zoom": 2}}`)
 	m.module.scenes <- 0.42
 	now := m.hears(t, func(all []map[string]any) bool { return len(all) == 1 && all[0]["done"] == 0.42 })[0]
-	if len(now) != 4 || now["id"] != id || now["format"] != "film" || now["ready"] != false {
+	if len(now) != 6 || now["id"] != id || now["format"] != "film" || now["version"] != 1.0 || now["ready"] != false || now["createdAt"] == "" {
 		t.Errorf("the page is told %v", now)
 	}
-	if code, _, body := m.page.do(t, "GET", m.path+"/export/film?render="+id, ""); code != http.StatusConflict {
+	if code, _, body := m.page.do(t, "GET", m.path+"/export/film?render="+id, ""); code != http.StatusNotFound {
 		t.Errorf("half a film: %d %s", code, body)
 	}
 
 	close(m.module.scenes)
-	m.hears(t, func(all []map[string]any) bool {
-		return len(all) == 1 && all[0]["ready"] == true && all[0]["done"] == 1.0
-	})
-	code, header, body := m.page.do(t, "GET", m.path+"/export/film?render="+id, "")
-	if want := `film of hello{"zoom": 2}`; code != http.StatusOK || body != want || header.Get("Content-Type") != "text/film" || !strings.Contains(header.Get("Content-Disposition"), "my-notes.film") {
-		t.Errorf("the film: %d %q %v", code, body, header)
+	if all := m.ready(t, 1); all[0]["id"] != id || all[0]["createdAt"] != now["createdAt"] {
+		t.Errorf("the finished film: %v", all)
 	}
-	if file := <-kept; file.Internal || file.Name != "my-notes.film" {
+	code, header, body := m.page.do(t, "GET", m.path+"/export/film?render="+id, "")
+	if want := `film of hello{"zoom": 2}`; code != http.StatusOK || body != want || header.Get("Content-Disposition") != "" || header.Get("Accept-Ranges") != "bytes" {
+		t.Errorf("the film to look at: %d %q %v", code, body, header)
+	}
+	if _, header, _ := m.page.do(t, "GET", m.path+"/export/film?download=1&render="+id, ""); !strings.Contains(header.Get("Content-Disposition"), "my-notes.film") {
+		t.Errorf("the film to save: %v", header)
+	}
+	if file := <-kept; file.Internal || file.Name != "my-notes.film" || file.ContentType != "text/film" {
 		t.Errorf("the library got %+v", file)
 	}
-	if code, _, _ := m.page.do(t, "GET", m.path+"/export/film?render=other", ""); code != http.StatusGone {
+	if code, _, _ := m.page.do(t, "GET", m.path+"/export/film?render=other", ""); code != http.StatusNotFound {
 		t.Errorf("a render that never was: %d", code)
 	}
 	if code, _, body := m.page.do(t, "POST", m.path+"/renders", `{"version": 1, "format": "doc"}`); code != http.StatusBadRequest {
@@ -129,17 +144,51 @@ func TestRendersCanBeStopped(t *testing.T) {
 	m.hears(t, func(all []map[string]any) bool { return len(all) == 0 })
 }
 
-func TestAgentGetsAFilmAndSeesIt(t *testing.T) {
+func TestFilmOfTheAgentCanBeOpened(t *testing.T) {
 	t.Parallel()
 	m := film(t)
+	canvas := strings.TrimPrefix(m.path, "/canvas/")
 	m.module.scenes = make(chan float64, 1)
 	m.module.scenes <- 0.5
 	close(m.module.scenes)
-	answer, err := m.tools().Export(t.Context(), me, strings.TrimPrefix(m.path, "/canvas/"), ExportRequest{Format: "film"})
+	answer, err := m.tools().Export(t.Context(), me, canvas, ExportRequest{Format: "film"})
 	if err != nil || !answer.Success || answer.Path != "/kept/my-notes.film?film of hello" || answer.Picture != "/kept/my-notes.png?scenes" {
 		t.Errorf("the agent gets %+v, %v", answer, err)
 	}
-	m.hears(t, func(all []map[string]any) bool { return len(all) == 0 }) // over, so nothing is left on the page
+	first := m.ready(t, 1)[0]["id"].(string)
+	if _, _, body := m.page.do(t, "GET", m.path+"/export/film?render="+first, ""); body != "film of hello" {
+		t.Errorf("the page opens %q", body)
+	}
+
+	// The next one comes first. Both are still there for a server that starts anew.
+	m.change(t, canvas, ByUser, write("bye"))
+	if _, err := m.tools().Export(t.Context(), me, canvas, ExportRequest{Format: "film"}); err != nil {
+		t.Fatal(err)
+	}
+	all, err := New(m.service.cfg).Renders(t.Context(), canvas)
+	if err != nil || len(all) != 2 || all[0].Version != 2 || all[1].ID != first || all[1].Version != 1 {
+		t.Errorf("there are %+v, %v", all, err)
+	}
+	if err := m.service.Remove(t.Context(), 1, canvas); err != nil {
+		t.Fatal(err)
+	}
+	if all, err := m.service.Renders(t.Context(), canvas); err != nil || len(all) != 0 {
+		t.Errorf("a deleted canvas has %+v, %v", all, err)
+	}
+}
+
+// TestFileIsNoRender: what is saved without rendering has no button to open it.
+func TestFileIsNoRender(t *testing.T) {
+	t.Parallel()
+	f := setup(t)
+	id := f.create(t)
+	f.change(t, id, ByAgent, write("hello"))
+	if answer, err := f.tools().Export(t.Context(), me, id, ExportRequest{Format: "txt"}); err != nil || answer.Path == "" {
+		t.Fatalf("the agent gets %+v, %v", answer, err)
+	}
+	if all, err := f.service.Renders(t.Context(), id); err != nil || len(all) != 0 {
+		t.Errorf("there are %+v, %v", all, err)
+	}
 }
 
 func TestUserStopsARenderOfTheAgent(t *testing.T) {
@@ -167,7 +216,7 @@ func TestRendersBelongToTheirAccount(t *testing.T) {
 	canvas := strings.TrimPrefix(m.path, "/canvas/")
 	id := m.start(t, `{"version": 1, "format": "film"}`)
 	_, started := m.service.StartRender(t.Context(), 2, canvas, 0, ExportRequest{Format: "film"})
-	_, fetched := m.service.Rendered(t.Context(), 2, canvas, id)
+	_, _, fetched := m.service.Rendered(t.Context(), 2, canvas, id)
 	for _, err := range []error{started, fetched, m.service.StopRender(t.Context(), 2, canvas, id)} {
 		if err == nil {
 			t.Error("somebody else gets at a render")
