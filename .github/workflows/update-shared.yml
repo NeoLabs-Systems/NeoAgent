@@ -67,7 +67,22 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(deps): update shared NeoLabs modules"
-          git push origin HEAD:beta
-          # Pushes made with the workflow token start no workflows, so the
-          # release is started explicitly.
-          gh workflow run release-beta.yml --ref beta
+          # Beta can move while this job runs, for example when a release pushes
+          # its version number, so rebase onto it and try again.
+          for attempt in 1 2 3 4 5; do
+            if git push origin HEAD:beta; then
+              # Pushes made with the workflow token start no workflows, so the
+              # release is started explicitly.
+              gh workflow run release-beta.yml --ref beta
+              exit 0
+            fi
+            echo "Beta has moved (attempt ${attempt}); retrying..."
+            sleep $((attempt * 5))
+            git fetch origin beta
+            git rebase --autostash origin/beta
+            if git diff --quiet origin/beta HEAD; then
+              echo "Shared modules are current."
+              exit 0
+            fi
+          done
+          exit 1
