@@ -154,19 +154,6 @@ func (r *Run) taskStateLines() []string {
 	return lines
 }
 
-// NoteChangedPath records a file a run's tool changed.
-func (e *Engine) NoteChangedPath(runID, path string) {
-	r, ok := e.RunInfo(runID)
-	if !ok || path == "" {
-		return
-	}
-	r.mu.Lock()
-	defer r.mu.Unlock()
-	if !contains(r.changedPaths, path) {
-		r.changedPaths = append(r.changedPaths, path)
-	}
-}
-
 // CreatedAgentInRun says whether the run already created an agent.
 func (e *Engine) CreatedAgentInRun(runID string) bool {
 	r, ok := e.RunInfo(runID)

@@ -49,6 +49,8 @@ type Checkpointer interface {
 	// since Checked last named them.
 	Unchecked(ctx context.Context) []string
 	Checked(root string)
+	// NoteUncovered hears of a call that worked while Begin had nothing to return.
+	NoteUncovered(call Call, meta tools.Meta)
 }
 
 // ResumeReview says a call of a resumed run must not run again.
@@ -366,7 +368,8 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 	review := s.reviewCall(ctx, planned, stepIndex)
 	if review.allowed {
 		var started any
-		if s.Env.Checkpoints != nil && !planned.isReadOnly && (meta.Group == "files" || meta.Group == "shell") {
+		tracked := s.Env.Checkpoints != nil && !planned.isReadOnly && (meta.Group == "files" || meta.Group == "shell")
+		if tracked {
 			started = s.Env.Checkpoints.Begin(ctx, s, call, meta)
 		}
 		var err error
@@ -377,6 +380,8 @@ func (s *Session) runToolCall(ctx context.Context, planned *plannedCall, shaped 
 		}
 		if started != nil {
 			s.Env.Checkpoints.Record(ctx, s, started)
+		} else if tracked && err == nil && s.Shaper.inferToolFailureMessage(call.Name, result) == "" {
+			s.Env.Checkpoints.NoteUncovered(call, meta)
 		}
 	} else {
 		result, errorMessage, suppressed, blocked = review.result, review.message, review.suppressed, true

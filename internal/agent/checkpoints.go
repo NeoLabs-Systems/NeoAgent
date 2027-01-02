@@ -267,6 +267,20 @@ func (c checkpoints) Begin(ctx context.Context, s *ai.Session, call ai.Call, met
 	return &checkpointStart{root: start.root, tree: start.tree, file: targetFile(call, meta), call: call}
 }
 
+// NoteUncovered notes the file a call wrote where no snapshot shows it, such as
+// outside a repository.
+func (c checkpoints) NoteUncovered(call ai.Call, meta tools.Meta) {
+	path := targetFile(call, meta)
+	if path == "" {
+		return
+	}
+	c.r.mu.Lock()
+	defer c.r.mu.Unlock()
+	if !contains(c.r.changedPaths, path) {
+		c.r.changedPaths = append(c.r.changedPaths, path)
+	}
+}
+
 // Record notes the paths a call changed. The first snapshot is the baseline,
 // not an ownership claim or leave to restore the path.
 func (c checkpoints) Record(ctx context.Context, s *ai.Session, started any) {

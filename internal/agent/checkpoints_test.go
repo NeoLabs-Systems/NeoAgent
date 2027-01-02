@@ -45,6 +45,7 @@ type writingBackend struct {
 	dir   string
 	mu    sync.Mutex
 	repos []dyn.Map
+	state []string // the run's task state lines
 	e     *Engine
 }
 
@@ -59,6 +60,7 @@ func (b *writingBackend) Execute(ctx context.Context, s *ai.Session, call ai.Cal
 	}
 	b.mu.Lock()
 	b.repos = b.e.RunRepositories(s.RunID)
+	b.state = s.TaskStateLines()
 	b.mu.Unlock()
 	return map[string]any{"ok": true}, nil
 }
@@ -199,6 +201,31 @@ func TestTheRepositoryCheckDecidesWhenARunIsDone(t *testing.T) {
 				t.Errorf("%s recorded steps, want %d", steps, tc.runs)
 			}
 		})
+	}
+}
+
+// Where there is no repository, the run still knows which files it wrote; a
+// write that failed is not one of them.
+func TestFilesOutsideARepositoryAreNoted(t *testing.T) {
+	if _, err := exec.LookPath("git"); err != nil {
+		t.Skip("git is not installed")
+	}
+	st := newStack(t,
+		llm.Event{ToolCalls: []llm.ToolCall{toolCall("c1", "write_file", map[string]any{"path": "notes.md", "content": "one"})}},
+		llm.Event{ToolCalls: []llm.ToolCall{toolCall("c2", "write_file", map[string]any{"path": "missing/other.md", "content": "two"})}},
+		llm.Event{ToolCalls: []llm.ToolCall{toolCall("c3", "task_ledger", map[string]any{"goal": "check"})}},
+		llm.Event{Content: "Wrote notes.md."},
+		llm.Event{Content: "Wrote notes.md, but not other.md: its folder is missing."},
+	)
+	dir := t.TempDir()
+	backend := &writingBackend{dir: dir, e: st.engine}
+	st.engine.deps.Backend = backend
+	st.engine.deps.Commands = localWorkspace{dir: dir}
+	if _, err := st.engine.Run(context.Background(), 1, "Write notes", Options{RunID: "run-plain"}); err != nil {
+		t.Fatal(err)
+	}
+	if state := strings.Join(backend.state, "\n"); !strings.Contains(state, "files changed in this run: notes.md") || strings.Contains(state, "other.md") {
+		t.Fatalf("task state %q", state)
 	}
 }
 

@@ -20,6 +20,7 @@ func (c *changedRepo) Begin(_ context.Context, _ *Session, call Call, _ tools.Me
 func (c *changedRepo) Record(_ context.Context, _ *Session, started any) {
 	c.unchecked = c.unchecked || started == "write_file"
 }
+func (*changedRepo) NoteUncovered(Call, tools.Meta) {}
 func (c *changedRepo) Unchecked(context.Context) []string {
 	if c.unchecked {
 		return []string{"/home/neo/workspace/app"}
