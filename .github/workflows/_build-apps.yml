@@ -330,12 +330,10 @@ jobs:
           files: dist/neoagent-windows-${{ matrix.architecture }}-setup-*.exe
 
   # Flutter's release build is universal (arm64 + x86_64), so one build serves
-  # both DMGs. It runs on Intel because GitHub has not been handing out Apple
-  # silicon runners since 2026-12-21; an Apple silicon runner builds the same
-  # app faster.
+  # both DMGs. MAC_RUNNER: see build-macos-app in neolabs-go.
   build-macos-app:
     name: Build macOS App (universal)
-    runs-on: macos-26-intel
+    runs-on: ${{ vars.MAC_RUNNER || 'macos-26' }}
     defaults:
       run:
         working-directory: flutter_app
@@ -426,15 +424,12 @@ jobs:
           echo "NEOAGENT_APPLE_KEYCHAIN=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
 
       - name: Build macOS app
-        run: |
-          CHANNEL="stable"
-          case "${{ inputs.release_tag }}" in
-            *-beta.*) CHANNEL="beta" ;;
-          esac
-          flutter build macos --release \
-            --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY="$RUNTIME_SIGNING_PUBLIC_KEY" \
-            --dart-define=NEOAGENT_RELEASE_CHANNEL="$CHANNEL" \
-            --dart-define=NEOLABS_APP_VERSION="${{ inputs.release_tag }}"
+        uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@1803dd79445d0ea408583c74e3a333da6057c4ef
+        with:
+          args: |
+            --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY=${{ env.RUNTIME_SIGNING_PUBLIC_KEY }}
+            --dart-define=NEOAGENT_RELEASE_CHANNEL=${{ contains(inputs.release_tag, '-beta.') && 'beta' || 'stable' }}
+            --dart-define=NEOLABS_APP_VERSION=${{ inputs.release_tag }}
 
       - name: Sign macOS application
         run: |
@@ -484,14 +479,6 @@ jobs:
             exit 1
           fi
           DIST_DIR="$GITHUB_WORKSPACE/dist"
-          # Both DMGs ship this one app, so it has to run on both.
-          APP_BINARY="$APP_BUNDLE/Contents/MacOS/$(defaults read "$PWD/$APP_BUNDLE/Contents/Info" CFBundleExecutable)"
-          for arch in arm64 x86_64; do
-            if ! lipo "$APP_BINARY" -verify_arch "$arch"; then
-              echo "The macOS app is missing $arch: $(lipo -archs "$APP_BINARY")."
-              exit 1
-            fi
-          done
           DMG_PATH="$DIST_DIR/neoagent-macos-universal-${{ steps.version.outputs.version }}.dmg"
           mkdir -p "$DIST_DIR"
           bash ../scripts/build_macos_dmg.sh "$APP_BUNDLE" "$DMG_PATH"

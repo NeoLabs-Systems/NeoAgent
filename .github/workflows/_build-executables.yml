@@ -281,10 +281,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # Intel too: GitHub has not been handing out Apple silicon runners
-          # since 2026-12-21. Go cross-compiles the binaries, and QEMU comes
-          # from an earlier release (see below).
-          - runner: macos-26-intel
+          # Go cross-compiles, so MAC_RUNNER may be Intel too; QEMU comes from
+          # an earlier release (see below).
+          - runner: ${{ vars.MAC_RUNNER || 'macos-26' }}
             architecture: arm64
           - runner: macos-26-intel
             architecture: x64
