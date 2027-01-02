@@ -2560,12 +2560,6 @@ abstract class AppL10n {
   /// **'Average, all time'**
   String get averageAllTime;
 
-  /// No description provided for @avgImp.
-  ///
-  /// In en, this message translates to:
-  /// **'Avg imp.'**
-  String get avgImp;
-
   /// No description provided for @avgRunArg1Tokens.
   ///
   /// In en, this message translates to:
@@ -6184,12 +6178,6 @@ abstract class AppL10n {
   /// **'Ignored malformed desktop companion message: {arg1}'**
   String ignoredMalformedDesktopCompanionMessageArg1(Object? arg1);
 
-  /// No description provided for @impArg1.
-  ///
-  /// In en, this message translates to:
-  /// **'Imp {arg1}'**
-  String impArg1(Object? arg1);
-
   /// No description provided for @implementThePlanAbove.
   ///
   /// In en, this message translates to:
@@ -6231,12 +6219,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Import memory transfer?'**
   String get importMemoryTransfer;
-
-  /// No description provided for @importance.
-  ///
-  /// In en, this message translates to:
-  /// **'Importance'**
-  String get importance;
 
   /// No description provided for @importedArg1Memories.
   ///
@@ -7149,12 +7131,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'Long-Lived Access Token'**
   String get longLivedAccessToken;
-
-  /// No description provided for @longTermRecallStructuredFactsAnd.
-  ///
-  /// In en, this message translates to:
-  /// **'Long-term recall, structured facts, and knowledge graph.'**
-  String get longTermRecallStructuredFactsAnd;
 
   /// No description provided for @lookedAtTheScreen.
   ///
@@ -8559,12 +8535,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'No steps were recorded for this run.'**
   String get noStepsWereRecordedForThis;
-
-  /// No description provided for @noSummaryAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'No summary available.'**
-  String get noSummaryAvailable;
 
   /// No description provided for @noToolMatchesArg1.
   ///
@@ -14860,12 +14830,6 @@ abstract class AppL10n {
   /// **'The agent can use this skill.'**
   String get theAgentCanUseThisSkill;
 
-  /// No description provided for @allSelected.
-  ///
-  /// In en, this message translates to:
-  /// **'All Selected'**
-  String get allSelected;
-
   /// No description provided for @addCoreMemoryEntry.
   ///
   /// In en, this message translates to:
@@ -16594,12 +16558,6 @@ abstract class AppL10n {
   /// **'Describing images and screenshots.'**
   String get settingsTaskModelVisionDescription;
 
-  /// No description provided for @knowledgeGraphHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Your most-mentioned entities, colored by cluster. Lines connect entities that appear in the same memories. Tap one to see its links and memories; drag to pan, pinch or Ctrl/⌘-scroll to zoom.'**
-  String get knowledgeGraphHint;
-
   /// No description provided for @linkedEntities.
   ///
   /// In en, this message translates to:
@@ -16684,11 +16642,65 @@ abstract class AppL10n {
   /// **'Zoom out'**
   String get zoomOut;
 
-  /// No description provided for @searchEntities.
+  /// No description provided for @tiltView.
   ///
   /// In en, this message translates to:
-  /// **'Find an entity'**
-  String get searchEntities;
+  /// **'Tilt the view'**
+  String get tiltView;
+
+  /// No description provided for @memoryCategoryIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'About you'**
+  String get memoryCategoryIdentity;
+
+  /// No description provided for @memoryCategoryPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get memoryCategoryPreferences;
+
+  /// No description provided for @memoryCategoryContacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacts'**
+  String get memoryCategoryContacts;
+
+  /// No description provided for @memoryCategoryProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects'**
+  String get memoryCategoryProjects;
+
+  /// No description provided for @memoryCategoryTasks.
+  ///
+  /// In en, this message translates to:
+  /// **'Tasks'**
+  String get memoryCategoryTasks;
+
+  /// No description provided for @memoryCategoryEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get memoryCategoryEvents;
+
+  /// No description provided for @memoryCategoryEpisodic.
+  ///
+  /// In en, this message translates to:
+  /// **'Moments'**
+  String get memoryCategoryEpisodic;
+
+  /// No description provided for @memoryCategoryProcedural.
+  ///
+  /// In en, this message translates to:
+  /// **'Know-how'**
+  String get memoryCategoryProcedural;
+
+  /// No description provided for @memoryCategoryAssistantSelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get memoryCategoryAssistantSelf;
 
   /// No description provided for @incomingCall.
   ///
@@ -19251,30 +19263,6 @@ abstract class AppL10n {
   /// In en, this message translates to:
   /// **'No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.'**
   String get uxMemoryEmptyHint;
-
-  /// No description provided for @uxMemoryFacts.
-  ///
-  /// In en, this message translates to:
-  /// **'Facts'**
-  String get uxMemoryFacts;
-
-  /// No description provided for @uxMemoryEntities.
-  ///
-  /// In en, this message translates to:
-  /// **'Entities'**
-  String get uxMemoryEntities;
-
-  /// No description provided for @uxMemoryReflections.
-  ///
-  /// In en, this message translates to:
-  /// **'Reflections'**
-  String get uxMemoryReflections;
-
-  /// No description provided for @uxMemoryDocuments.
-  ///
-  /// In en, this message translates to:
-  /// **'Documents'**
-  String get uxMemoryDocuments;
 
   /// No description provided for @uxOpenChat.
   ///

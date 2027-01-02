@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Galima naudoti darbalaukio programoje, skirtoje „MacOS“, „Windows“ ir „Linux“.",
   "availableToTheAgent": "Prieinama agentui",
   "averageAllTime": "Vidutiniškai, visą laiką",
-  "avgImp": "Vid. parod.",
   "avgRunArg1Tokens": "Vid. / paleidimas: {arg1} žetonai",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Įgyvendinkite aukščiau pateiktą planą.",
   "implementThisPlan": "Įgyvendink šį planą",
   "implicitTls": "Netiesioginis TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Importuoti iš kompiuterio",
   "importMemoryTransfer": "Importuoti atminties perdavimą?",
-  "importance": "Svarba",
   "importedArg1Memories": "Importuoti {arg1} atmintis, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Žurnalai nukopijuoti.",
   "logsOnThisComputer": "Prisijungimai šiame kompiuteryje",
   "longLivedAccessToken": "Ilgalaikis prieigos raktas",
-  "longTermRecallStructuredFactsAnd": "Ilgalaikis prisiminimas, struktūrizuoti faktai ir žinių grafikas.",
   "lookedAtTheScreen": "Pažiūrėjo į ekraną",
   "lookingOnThisComputerAndYour": "Ieškoma šiame kompiuteryje ir vietiniame tinkle...",
   "looksAheadAtTomorrowSMeetings": "Žiūri į rytojaus susitikimus, todėl niekas jūsų nestebina.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Dar nėra seansų",
   "noSkillsMatchTheseFilters": "Jokie įgūdžiai neatitinka šių filtrų.",
   "noStepsWereRecordedForThis": "Šiam bėgimui nebuvo įrašyti jokie žingsniai.",
-  "noSummaryAvailable": "Santrauka nepasiekiama.",
   "noToolMatchesArg1": "Nė vienas įrankis neatitinka „{arg1}“.",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Numatytasis modelis",
   "openingScanner": "Atidaromas skaitytuvas...",
   "theAgentCanUseThisSkill": "Agentas gali panaudoti šį įgūdį.",
-  "allSelected": "Visi atrinkti",
   "addCoreMemoryEntry": "Pridėti pagrindinės atminties įrašą",
   "aiCreatedAndUnspecifiedTasksUseThe": "Dirbtinio intelekto sukurtos ir nenurodytos rutinos naudoja dabartinę numatytąją reikšmę.",
   "commitTheActiveLiveCapture": "Atlikite aktyvų tiesioginį filmavimą",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Išrinkimas, ką įsiminti po kiekvieno pokalbio.",
   "settingsTaskModelVision": "Vaizdas",
   "settingsTaskModelVisionDescription": "Vaizdų ir ekrano kopijų aprašymas.",
-  "knowledgeGraphHint": "Jūsų dažniausiai minimi subjektai, nuspalvinti pagal grupes. Linijos jungia objektus, kurie atsiranda tuose pačiuose prisiminimuose. Bakstelėkite vieną, kad pamatytumėte jo nuorodas ir prisiminimus; vilkite, kad pastumtumėte, suimkite arba Ctrl / ⌘ - slinkite, kad padidintumėte.",
   "linkedEntities": "Susieti subjektai",
   "noLinkedEntities": "Dar nesusietas su kitais subjektais.",
   "mentionsArg1": "{arg1} mini",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Atidaryti per visą ekraną",
   "zoomIn": "Priartinti",
   "zoomOut": "Nutolinti",
-  "searchEntities": "Raskite subjektą",
+  "tiltView": "Pakreipti vaizdą",
+  "memoryCategoryIdentity": "Apie jus",
+  "memoryCategoryPreferences": "Nuostatos",
+  "memoryCategoryContacts": "Kontaktai",
+  "memoryCategoryProjects": "Projektai",
+  "memoryCategoryTasks": "Užduotys",
+  "memoryCategoryEvents": "Įvykiai",
+  "memoryCategoryEpisodic": "Akimirkos",
+  "memoryCategoryProcedural": "Įgūdžiai",
+  "memoryCategoryAssistantSelf": "Asistentas",
   "incomingCall": "Įeinantis skambutis",
   "answerCall": "Atsakymas",
   "callMeLater": "Paskambink man vėliau",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Konfigūracija",
   "uxAdminAnalytics": "Analitika",
   "uxMemoryEmptyHint": "Prisiminimų dar nėra. Paprašykite agento pokalbyje ką nors prisiminti arba pridėkite prisiminimą čia. Prisiminimai priklauso pasirinktam agentui.",
-  "uxMemoryFacts": "Faktai",
-  "uxMemoryEntities": "Objektai",
-  "uxMemoryReflections": "Apmąstymai",
-  "uxMemoryDocuments": "Dokumentai",
   "uxOpenChat": "Atidaryti pokalbį",
   "uxModelSkipHint": "Pirmiausia galite apsidairyti, bet pokalbiams ir rutinoms reikia modelio, kad jie galėtų veikti.",
   "taskDeliverySharedTitle": "Bendrinamos paskyros pasiekia tik jus",

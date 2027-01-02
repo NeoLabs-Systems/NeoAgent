@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Disponibil în aplicația desktop pentru macOS, Windows și Linux",
   "availableToTheAgent": "Disponibil pentru agent",
   "averageAllTime": "Mediu, tot timpul",
-  "avgImp": "Imp. medie",
   "avgRunArg1Tokens": "Media/run: jetoane {arg1}",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Implementați planul de mai sus.",
   "implementThisPlan": "Implementați acest plan",
   "implicitTls": "TLS implicit",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Import de pe computer",
   "importMemoryTransfer": "Import de transfer de memorie?",
-  "importance": "importanță",
   "importedArg1Memories": "Amintiri {arg1} importate, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Jurnalele copiate.",
   "logsOnThisComputer": "Logare pe acest computer",
   "longLivedAccessToken": "Token de acces cu viață lungă",
-  "longTermRecallStructuredFactsAnd": "Reamintire pe termen lung, fapte structurate și grafic de cunoștințe.",
   "lookedAtTheScreen": "M-am uitat la ecran",
   "lookingOnThisComputerAndYour": "Se caută pe acest computer și pe rețeaua dvs. locală...",
   "looksAheadAtTomorrowSMeetings": "Privește în viitor la întâlnirile de mâine, așa că nimic nu te surprinde.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Nicio sesiune încă",
   "noSkillsMatchTheseFilters": "Nicio abilitate nu se potrivește cu aceste filtre.",
   "noStepsWereRecordedForThis": "Nu au fost înregistrate pași pentru această cursă.",
-  "noSummaryAvailable": "Nu este disponibil un rezumat.",
   "noToolMatchesArg1": "Nicio unealtă nu se potrivește cu „{arg1}”.",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Model implicit",
   "openingScanner": "Se deschide scanerul...",
   "theAgentCanUseThisSkill": "Agentul poate folosi această abilitate.",
-  "allSelected": "Toate Selectate",
   "addCoreMemoryEntry": "Adăugați o intrare de memorie de bază",
   "aiCreatedAndUnspecifiedTasksUseThe": "Rutinele create de AI și cele nespecificate folosesc valoarea implicită curentă.",
   "commitTheActiveLiveCapture": "Efectuați captura live activă",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Extragerea a ceea ce trebuie reținut după fiecare chat.",
   "settingsTaskModelVision": "Viziune",
   "settingsTaskModelVisionDescription": "Descrierea imaginilor și a capturilor de ecran.",
-  "knowledgeGraphHint": "Cele mai menționate entități ale tale, colorate după cluster. Liniile conectează entități care apar în aceleași amintiri. Atingeți unul pentru a vedea legăturile și amintirile sale; trageți pentru a deplasa, ciupiți sau Ctrl/⌘-defilați pentru a mări.",
   "linkedEntities": "Entități legate",
   "noLinkedEntities": "Nu este încă legat de alte entități.",
   "mentionsArg1": "{arg1} mențiuni",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Deschide ecran complet",
   "zoomIn": "Măriți",
   "zoomOut": "Micșorați",
-  "searchEntities": "Găsiți o entitate",
+  "tiltView": "Înclinați vederea",
+  "memoryCategoryIdentity": "Despre dvs.",
+  "memoryCategoryPreferences": "Preferințe",
+  "memoryCategoryContacts": "Contacte",
+  "memoryCategoryProjects": "Proiecte",
+  "memoryCategoryTasks": "Sarcini",
+  "memoryCategoryEvents": "Evenimente",
+  "memoryCategoryEpisodic": "Momente",
+  "memoryCategoryProcedural": "Cunoștințe practice",
+  "memoryCategoryAssistantSelf": "Asistent",
   "incomingCall": "Apel primit",
   "answerCall": "Raspunde",
   "callMeLater": "Sună-mă mai târziu",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Configurare",
   "uxAdminAnalytics": "Analize",
   "uxMemoryEmptyHint": "Încă nicio amintire. Cere-i acestui agent în chat să rețină ceva sau adaugă aici o amintire. Amintirile aparțin agentului selectat.",
-  "uxMemoryFacts": "Fapte",
-  "uxMemoryEntities": "Entități",
-  "uxMemoryReflections": "Reflecții",
-  "uxMemoryDocuments": "Documente",
   "uxOpenChat": "Deschide chatul",
   "uxModelSkipHint": "Poți explora mai întâi, dar chatul și rutinele au nevoie de un model ca să ruleze.",
   "taskDeliverySharedTitle": "Conturile partajate ajung doar la tine",

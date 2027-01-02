@@ -2729,7 +2729,6 @@ class BackendClient {
     String baseUrl, {
     required String content,
     required String category,
-    required int importance,
     String? agentId,
   }) async {
     return postMap(
@@ -2738,7 +2737,6 @@ class BackendClient {
       _withAgentId(<String, dynamic>{
         'content': content,
         'category': category,
-        'importance': importance,
       }, agentId),
     );
   }
@@ -2801,16 +2799,6 @@ class BackendClient {
     String? agentId,
   }) async {
     await deleteMap(baseUrl, _withAgentQuery('/api/memory/core/$key', agentId));
-  }
-
-  Future<List<Map<String, dynamic>>> fetchConversations(
-    String baseUrl, {
-    String? agentId,
-  }) async {
-    return getList(
-      baseUrl,
-      _withAgentQuery('/api/memory/conversations?limit=12', agentId),
-    );
   }
 
   Future<List<Map<String, dynamic>>> fetchTasks(

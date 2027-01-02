@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Διατίθεται στην εφαρμογή για υπολογιστές για macOS, Windows και Linux",
   "availableToTheAgent": "Διαθέσιμο στον πράκτορα",
   "averageAllTime": "Μέσος όρος, όλων των εποχών",
-  "avgImp": "Μέσος απρ.",
   "avgRunArg1Tokens": "Μέσος όρος/τρέξιμο: {arg1} διακριτικά",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Εφαρμόστε το παραπάνω σχέδιο.",
   "implementThisPlan": "Εφαρμόστε αυτό το σχέδιο",
   "implicitTls": "Σιωπηρό TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Εισαγωγή από υπολογιστή",
   "importMemoryTransfer": "Εισαγωγή μεταφοράς μνήμης;",
-  "importance": "Σημασία",
   "importedArg1Memories": "Εισαγόμενες μνήμες {arg1}, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Τα αρχεία καταγραφής αντιγράφηκαν.",
   "logsOnThisComputer": "Αρχεία καταγραφής σε αυτόν τον υπολογιστή",
   "longLivedAccessToken": "Διακριτικό πρόσβασης μακράς διαρκείας",
-  "longTermRecallStructuredFactsAnd": "Μακροπρόθεσμη ανάκληση, δομημένα γεγονότα και γράφημα γνώσης.",
   "lookedAtTheScreen": "Κοίταξε την οθόνη",
   "lookingOnThisComputerAndYour": "Ψάχνετε σε αυτόν τον υπολογιστή και το τοπικό σας δίκτυο…",
   "looksAheadAtTomorrowSMeetings": "Κοιτάζει μπροστά στις αυριανές συναντήσεις, οπότε τίποτα δεν σας εκπλήσσει.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Δεν υπάρχουν ακόμη συνεδρίες",
   "noSkillsMatchTheseFilters": "Δεν υπάρχουν δεξιότητες που να ταιριάζουν με αυτά τα φίλτρα.",
   "noStepsWereRecordedForThis": "Δεν καταγράφηκαν βήματα για αυτήν την εκτέλεση.",
-  "noSummaryAvailable": "Δεν υπάρχει διαθέσιμη περίληψη.",
   "noToolMatchesArg1": "Κανένα εργαλείο δεν ταιριάζει με το \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Προεπιλεγμένο μοντέλο",
   "openingScanner": "Άνοιγμα σαρωτή...",
   "theAgentCanUseThisSkill": "Ο πράκτορας μπορεί να χρησιμοποιήσει αυτήν την ικανότητα.",
-  "allSelected": "Όλα Επιλεγμένα",
   "addCoreMemoryEntry": "Προσθήκη καταχώρησης βασικής μνήμης",
   "aiCreatedAndUnspecifiedTasksUseThe": "Οι ρουτίνες που δημιουργήθηκαν με AI και οι απροσδιόριστες ρουτίνες χρησιμοποιούν την τρέχουσα προεπιλογή.",
   "commitTheActiveLiveCapture": "Κάντε την ενεργή ζωντανή λήψη",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Απόσταξη του τι πρέπει να θυμάται μετά από κάθε συνομιλία.",
   "settingsTaskModelVision": "Όραση",
   "settingsTaskModelVisionDescription": "Περιγραφή εικόνων και στιγμιότυπων οθόνης.",
-  "knowledgeGraphHint": "Οι οντότητες που αναφέρατε περισσότερο, χρωματισμένες ανά σύμπλεγμα. Οι γραμμές συνδέουν οντότητες που εμφανίζονται στις ίδιες μνήμες. Πατήστε ένα για να δείτε τους συνδέσμους και τις αναμνήσεις του. σύρετε για μετατόπιση, τσιμπήστε ή Ctrl/⌘-κύλιση για μεγέθυνση.",
   "linkedEntities": "Συνδεδεμένες οντότητες",
   "noLinkedEntities": "Δεν έχει συνδεθεί ακόμα με άλλες οντότητες.",
   "mentionsArg1": "Το {arg1} αναφέρει",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Άνοιγμα πλήρους οθόνης",
   "zoomIn": "Μεγέθυνση",
   "zoomOut": "Σμίκρυνση",
-  "searchEntities": "Βρείτε μια οντότητα",
+  "tiltView": "Κλίση προβολής",
+  "memoryCategoryIdentity": "Για εσάς",
+  "memoryCategoryPreferences": "Προτιμήσεις",
+  "memoryCategoryContacts": "Επαφές",
+  "memoryCategoryProjects": "Έργα",
+  "memoryCategoryTasks": "Εργασίες",
+  "memoryCategoryEvents": "Συμβάντα",
+  "memoryCategoryEpisodic": "Στιγμές",
+  "memoryCategoryProcedural": "Τεχνογνωσία",
+  "memoryCategoryAssistantSelf": "Βοηθός",
   "incomingCall": "Εισερχόμενη κλήση",
   "answerCall": "Απάντηση",
   "callMeLater": "Τηλεφώνησέ με αργότερα",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Διαμόρφωση",
   "uxAdminAnalytics": "Αναλυτικά στοιχεία",
   "uxMemoryEmptyHint": "Δεν υπάρχουν ακόμη αναμνήσεις. Ζητήστε από αυτόν τον πράκτορα στη συνομιλία να θυμηθεί κάτι ή προσθέστε μια ανάμνηση εδώ. Οι αναμνήσεις ανήκουν στον επιλεγμένο πράκτορα.",
-  "uxMemoryFacts": "Γεγονότα",
-  "uxMemoryEntities": "Οντότητες",
-  "uxMemoryReflections": "Στοχασμοί",
-  "uxMemoryDocuments": "Έγγραφα",
   "uxOpenChat": "Άνοιγμα συνομιλίας",
   "uxModelSkipHint": "Μπορείτε πρώτα να εξερευνήσετε, αλλά η συνομιλία και οι ρουτίνες χρειάζονται μοντέλο για να λειτουργήσουν.",
   "taskDeliverySharedTitle": "Οι κοινόχρηστοι λογαριασμοί φτάνουν μόνο σε εσάς",

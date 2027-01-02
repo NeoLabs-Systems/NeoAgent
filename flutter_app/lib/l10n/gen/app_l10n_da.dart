@@ -1648,9 +1648,6 @@ class AppL10nDa extends AppL10n {
   String get averageAllTime => 'Gennemsnit, hele tiden';
 
   @override
-  String get avgImp => 'Gns. imp.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Gns/kør: $arg1 tokens';
   }
@@ -3743,11 +3740,6 @@ class AppL10nDa extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Implementer planen ovenfor.';
 
   @override
@@ -3769,9 +3761,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Importere hukommelsesoverførsel?';
-
-  @override
-  String get importance => 'Betydning';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4319,10 +4308,6 @@ class AppL10nDa extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Adgangstoken med lang levetid';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Langsigtet genkaldelse, struktureret fakta og vidensgraf.';
 
   @override
   String get lookedAtTheScreen => 'Kiggede på skærmen';
@@ -5141,9 +5126,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Der blev ikke registreret nogen trin for denne kørsel.';
-
-  @override
-  String get noSummaryAvailable => 'Ingen oversigt tilgængelig.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8879,9 +8861,6 @@ class AppL10nDa extends AppL10n {
   String get theAgentCanUseThisSkill => 'Agenten kan bruge denne færdighed.';
 
   @override
-  String get allSelected => 'Alle udvalgte';
-
-  @override
   String get addCoreMemoryEntry => 'Tilføj Core Memory Entry';
 
   @override
@@ -9949,10 +9928,6 @@ class AppL10nDa extends AppL10n {
       'Beskrive billeder og skærmbilleder.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Dine mest nævnte enheder, farvet efter klynge. Linjer forbinder enheder, der vises i de samme hukommelser. Tryk på en for at se dens links og minder; træk for at panorere, knibe eller Ctrl/⌘-scroll for at zoome.';
-
-  @override
   String get linkedEntities => 'Tilknyttede enheder';
 
   @override
@@ -9997,7 +9972,34 @@ class AppL10nDa extends AppL10n {
   String get zoomOut => 'Zoom ud';
 
   @override
-  String get searchEntities => 'Find en enhed';
+  String get tiltView => 'Vip visningen';
+
+  @override
+  String get memoryCategoryIdentity => 'Om dig';
+
+  @override
+  String get memoryCategoryPreferences => 'Præferencer';
+
+  @override
+  String get memoryCategoryContacts => 'Kontakter';
+
+  @override
+  String get memoryCategoryProjects => 'Projekter';
+
+  @override
+  String get memoryCategoryTasks => 'Opgaver';
+
+  @override
+  String get memoryCategoryEvents => 'Begivenheder';
+
+  @override
+  String get memoryCategoryEpisodic => 'Øjeblikke';
+
+  @override
+  String get memoryCategoryProcedural => 'Knowhow';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Assistent';
 
   @override
   String get incomingCall => 'Indgående opkald';
@@ -11582,18 +11584,6 @@ class AppL10nDa extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Ingen minder endnu. Bed denne agent om at huske noget i chatten, eller tilføj et minde her. Minder tilhører den valgte agent.';
-
-  @override
-  String get uxMemoryFacts => 'Fakta';
-
-  @override
-  String get uxMemoryEntities => 'Enheder';
-
-  @override
-  String get uxMemoryReflections => 'Refleksioner';
-
-  @override
-  String get uxMemoryDocuments => 'Dokumenter';
 
   @override
   String get uxOpenChat => 'Åbn chat';

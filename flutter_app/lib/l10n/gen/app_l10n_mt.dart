@@ -1647,9 +1647,6 @@ class AppL10nMt extends AppL10n {
   String get averageAllTime => 'Medja, il-ħin kollu';
 
   @override
-  String get avgImp => 'Imp medja.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Medja/run: tokens $arg1';
   }
@@ -3759,11 +3756,6 @@ class AppL10nMt extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Implimenta l-pjan t\'hawn fuq.';
 
   @override
@@ -3786,9 +3778,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get importMemoryTransfer =>
       'Trasferiment tal-memorja tal-importazzjoni?';
-
-  @override
-  String get importance => 'Importanza';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4338,10 +4327,6 @@ class AppL10nMt extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Token ta\' Aċċess għal ħajja twila';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Tifkir fit-tul, fatti strutturati, u graff tal-għarfien.';
 
   @override
   String get lookedAtTheScreen => 'Ħares lejn l-iskrin';
@@ -5166,9 +5151,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'L-ebda passi ma ġew irreġistrati għal din il-ġirja.';
-
-  @override
-  String get noSummaryAvailable => 'Ebda sommarju disponibbli.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8907,9 +8889,6 @@ class AppL10nMt extends AppL10n {
   String get theAgentCanUseThisSkill => 'L-aġent jista \'juża din il-ħila.';
 
   @override
-  String get allSelected => 'Kollha Magħżula';
-
-  @override
   String get addCoreMemoryEntry => 'Żid Dħul tal-Memorja Core';
 
   @override
@@ -9980,10 +9959,6 @@ class AppL10nMt extends AppL10n {
       'Deskrizzjoni ta\' immaġni u screenshots.';
 
   @override
-  String get knowledgeGraphHint =>
-      'L-entitajiet l-aktar imsemmija tiegħek, ikkuluriti skond il-cluster. Linji jgħaqqdu entitajiet li jidhru fl-istess memorji. Tektek wieħed biex tara r-rabtiet u l-memorji tiegħu; drag biex pan, oqros jew Ctrl/⌘-iscroll biex iżum.';
-
-  @override
   String get linkedEntities => 'Entitajiet konnessi';
 
   @override
@@ -10028,7 +10003,34 @@ class AppL10nMt extends AppL10n {
   String get zoomOut => 'Zoom out';
 
   @override
-  String get searchEntities => 'Sib entità';
+  String get tiltView => 'Mejjel il-veduta';
+
+  @override
+  String get memoryCategoryIdentity => 'Dwarek';
+
+  @override
+  String get memoryCategoryPreferences => 'Preferenzi';
+
+  @override
+  String get memoryCategoryContacts => 'Kuntatti';
+
+  @override
+  String get memoryCategoryProjects => 'Proġetti';
+
+  @override
+  String get memoryCategoryTasks => 'Kompiti';
+
+  @override
+  String get memoryCategoryEvents => 'Avvenimenti';
+
+  @override
+  String get memoryCategoryEpisodic => 'Mumenti';
+
+  @override
+  String get memoryCategoryProcedural => 'Għarfien prattiku';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Assistent';
 
   @override
   String get incomingCall => 'Sejħa deħlin';
@@ -11638,18 +11640,6 @@ class AppL10nMt extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Għad m\'hemm l-ebda memorji. Itlob lil dan l-aġent jiftakar xi ħaġa fiċ-chat, jew żid memorja hawn. Il-memorji jappartjenu lill-aġent magħżul.';
-
-  @override
-  String get uxMemoryFacts => 'Fatti';
-
-  @override
-  String get uxMemoryEntities => 'Entitajiet';
-
-  @override
-  String get uxMemoryReflections => 'Riflessjonijiet';
-
-  @override
-  String get uxMemoryDocuments => 'Dokumenti';
 
   @override
   String get uxOpenChat => 'Iftaħ iċ-chat';

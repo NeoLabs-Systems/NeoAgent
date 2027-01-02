@@ -1651,9 +1651,6 @@ class AppL10nBg extends AppL10n {
   String get averageAllTime => 'Средно за всички времена';
 
   @override
-  String get avgImp => 'Ср. имп.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Средно/изпълнение: $arg1 токени';
   }
@@ -3757,11 +3754,6 @@ class AppL10nBg extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Имп $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Приложете горния план.';
 
   @override
@@ -3783,9 +3775,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Импортиране на прехвърляне на памет?';
-
-  @override
-  String get importance => 'Важност';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4337,10 +4326,6 @@ class AppL10nBg extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Токен за дълготраен достъп';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Дългосрочно припомняне, структурирани факти и графика на знанието.';
 
   @override
   String get lookedAtTheScreen => 'Погледна към екрана';
@@ -5165,9 +5150,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Не са записани стъпки за това бягане.';
-
-  @override
-  String get noSummaryAvailable => 'Няма налично резюме.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8923,9 +8905,6 @@ class AppL10nBg extends AppL10n {
   String get theAgentCanUseThisSkill => 'Агентът може да използва това умение.';
 
   @override
-  String get allSelected => 'Всички избрани';
-
-  @override
   String get addCoreMemoryEntry => 'Добавяне на запис за основна памет';
 
   @override
@@ -9996,10 +9975,6 @@ class AppL10nBg extends AppL10n {
       'Описване на изображения и екранни снимки.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Вашите най-споменавани обекти, оцветени по клъстер. Линиите свързват обекти, които се появяват в едни и същи спомени. Докоснете един, за да видите неговите връзки и спомени; плъзнете за панорамиране, щипнете или Ctrl/⌘-превъртете за мащабиране.';
-
-  @override
   String get linkedEntities => 'Свързани субекти';
 
   @override
@@ -10044,7 +10019,34 @@ class AppL10nBg extends AppL10n {
   String get zoomOut => 'Намаляване';
 
   @override
-  String get searchEntities => 'Намерете обект';
+  String get tiltView => 'Наклоняване на изгледа';
+
+  @override
+  String get memoryCategoryIdentity => 'За вас';
+
+  @override
+  String get memoryCategoryPreferences => 'Предпочитания';
+
+  @override
+  String get memoryCategoryContacts => 'Контакти';
+
+  @override
+  String get memoryCategoryProjects => 'Проекти';
+
+  @override
+  String get memoryCategoryTasks => 'Задачи';
+
+  @override
+  String get memoryCategoryEvents => 'Събития';
+
+  @override
+  String get memoryCategoryEpisodic => 'Моменти';
+
+  @override
+  String get memoryCategoryProcedural => 'Умения';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Асистент';
 
   @override
   String get incomingCall => 'Входящо повикване';
@@ -11637,18 +11639,6 @@ class AppL10nBg extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Още няма спомени. Помолете този агент в чата да запомни нещо или добавете спомен тук. Спомените принадлежат на избрания агент.';
-
-  @override
-  String get uxMemoryFacts => 'Факти';
-
-  @override
-  String get uxMemoryEntities => 'Обекти';
-
-  @override
-  String get uxMemoryReflections => 'Размишления';
-
-  @override
-  String get uxMemoryDocuments => 'Документи';
 
   @override
   String get uxOpenChat => 'Отваряне на чата';

@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Beschikbaar in de desktop-app voor macOS, Windows en Linux",
   "availableToTheAgent": "Beschikbaar voor de makelaar",
   "averageAllTime": "Gemiddeld, altijd",
-  "avgImp": "Gem. imp.",
   "avgRunArg1Tokens": "Gem/run: {arg1}-tokens",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Voer het bovenstaande plan uit.",
   "implementThisPlan": "Voer dit plan uit",
   "implicitTls": "Impliciete TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Importeren vanaf computer",
   "importMemoryTransfer": "Geheugenoverdracht importeren?",
-  "importance": "Belang",
   "importedArg1Memories": "Geïmporteerde {arg1}-herinneringen, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Logboeken gekopieerd.",
   "logsOnThisComputer": "Logt in op deze computer",
   "longLivedAccessToken": "Toegangstoken met lange levensduur",
-  "longTermRecallStructuredFactsAnd": "Langetermijnherinnering, gestructureerde feiten en kennisgrafiek.",
   "lookedAtTheScreen": "Keek naar het scherm",
   "lookingOnThisComputerAndYour": "Kijkend op deze computer en uw lokale netwerk...",
   "looksAheadAtTomorrowSMeetings": "Kijkt vooruit naar de vergaderingen van morgen, zodat niets je verrast.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Nog geen sessies",
   "noSkillsMatchTheseFilters": "Er zijn geen vaardigheden die overeenkomen met deze filters.",
   "noStepsWereRecordedForThis": "Voor deze run zijn geen stappen geregistreerd.",
-  "noSummaryAvailable": "Geen samenvatting beschikbaar.",
   "noToolMatchesArg1": "Geen enkel gereedschap komt overeen met \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Standaardmodel",
   "openingScanner": "Scanner openen...",
   "theAgentCanUseThisSkill": "De agent kan deze vaardigheid gebruiken.",
-  "allSelected": "Allemaal geselecteerd",
   "addCoreMemoryEntry": "Kerngeheugeninvoer toevoegen",
   "aiCreatedAndUnspecifiedTasksUseThe": "Door AI gemaakte en niet-gespecificeerde routines gebruiken de huidige standaard.",
   "commitTheActiveLiveCapture": "Voer de actieve live-opname uit",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Na elke chat bepalen wat onthouden moet worden.",
   "settingsTaskModelVision": "Beeldherkenning",
   "settingsTaskModelVisionDescription": "Afbeeldingen en screenshots beschrijven.",
-  "knowledgeGraphHint": "Uw meest genoemde entiteiten, gekleurd per cluster. Lijnen verbinden entiteiten die in dezelfde herinneringen voorkomen. Tik op één om de links en herinneringen te bekijken; sleep om te pannen, knijp of Ctrl/⌘-scroll om te zoomen.",
   "linkedEntities": "Gekoppelde entiteiten",
   "noLinkedEntities": "Nog niet gekoppeld aan andere entiteiten.",
   "mentionsArg1": "{arg1} vermeldt",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Volledig scherm openen",
   "zoomIn": "Zoom in",
   "zoomOut": "Uitzoomen",
-  "searchEntities": "Zoek een entiteit",
+  "tiltView": "Weergave kantelen",
+  "memoryCategoryIdentity": "Over u",
+  "memoryCategoryPreferences": "Voorkeuren",
+  "memoryCategoryContacts": "Contacten",
+  "memoryCategoryProjects": "Projecten",
+  "memoryCategoryTasks": "Taken",
+  "memoryCategoryEvents": "Gebeurtenissen",
+  "memoryCategoryEpisodic": "Momenten",
+  "memoryCategoryProcedural": "Knowhow",
+  "memoryCategoryAssistantSelf": "Assistent",
   "incomingCall": "Inkomend gesprek",
   "answerCall": "Antwoord",
   "callMeLater": "Bel mij later",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Configuratie",
   "uxAdminAnalytics": "Analyses",
   "uxMemoryEmptyHint": "Nog geen herinneringen. Vraag deze agent in de chat iets te onthouden, of voeg hier een herinnering toe. Herinneringen horen bij de geselecteerde agent.",
-  "uxMemoryFacts": "Feiten",
-  "uxMemoryEntities": "Entiteiten",
-  "uxMemoryReflections": "Reflecties",
-  "uxMemoryDocuments": "Documenten",
   "uxOpenChat": "Chat openen",
   "uxModelSkipHint": "Je kunt eerst rondkijken, maar chat en routines hebben een model nodig voordat ze kunnen draaien.",
   "taskDeliverySharedTitle": "Gedeelde accounts bereiken alleen jou",

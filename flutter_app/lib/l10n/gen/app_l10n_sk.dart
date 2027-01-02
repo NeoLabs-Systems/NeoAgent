@@ -1651,9 +1651,6 @@ class AppL10nSk extends AppL10n {
   String get averageAllTime => 'Priemer, celý čas';
 
   @override
-  String get avgImp => 'Priem. zobr.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Priemer/beh: tokeny $arg1';
   }
@@ -3756,11 +3753,6 @@ class AppL10nSk extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Implementujte vyššie uvedený plán.';
 
   @override
@@ -3782,9 +3774,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Importovať prenos pamäte?';
-
-  @override
-  String get importance => 'Dôležitosť';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4333,10 +4322,6 @@ class AppL10nSk extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Dlhotrvajúci prístupový token';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Dlhodobé zapamätanie, štruktúrované fakty a znalostný graf.';
 
   @override
   String get lookedAtTheScreen => 'Pozrel na obrazovku';
@@ -5157,9 +5142,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Pre tento beh neboli zaznamenané žiadne kroky.';
-
-  @override
-  String get noSummaryAvailable => 'Nie je k dispozícii žiadny súhrn.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8903,9 +8885,6 @@ class AppL10nSk extends AppL10n {
   String get theAgentCanUseThisSkill => 'Agent môže využiť túto zručnosť.';
 
   @override
-  String get allSelected => 'Všetky vybrané';
-
-  @override
   String get addCoreMemoryEntry => 'Pridať položku základnej pamäte';
 
   @override
@@ -9974,10 +9953,6 @@ class AppL10nSk extends AppL10n {
       'Opisovanie obrázkov a snímok obrazovky.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Vaše najčastejšie spomínané entity, zafarbené podľa zhlukov. Čiary spájajú entity, ktoré sa objavujú v rovnakých spomienkach. Klepnutím na niektorú zobrazíte jej odkazy a spomienky; potiahnutím posúvajte, stláčaním prstov alebo Ctrl/⌘ posúvaním priblížite.';
-
-  @override
   String get linkedEntities => 'Prepojené entity';
 
   @override
@@ -10022,7 +9997,34 @@ class AppL10nSk extends AppL10n {
   String get zoomOut => 'Oddialiť';
 
   @override
-  String get searchEntities => 'Nájdite entitu';
+  String get tiltView => 'Nakloniť pohľad';
+
+  @override
+  String get memoryCategoryIdentity => 'O vás';
+
+  @override
+  String get memoryCategoryPreferences => 'Predvoľby';
+
+  @override
+  String get memoryCategoryContacts => 'Kontakty';
+
+  @override
+  String get memoryCategoryProjects => 'Projekty';
+
+  @override
+  String get memoryCategoryTasks => 'Úlohy';
+
+  @override
+  String get memoryCategoryEvents => 'Udalosti';
+
+  @override
+  String get memoryCategoryEpisodic => 'Okamihy';
+
+  @override
+  String get memoryCategoryProcedural => 'Postupy';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Asistent';
 
   @override
   String get incomingCall => 'Prichádzajúci hovor';
@@ -11619,18 +11621,6 @@ class AppL10nSk extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Zatiaľ žiadne spomienky. Požiadajte tohto agenta v chate, aby si niečo zapamätal, alebo tu pridajte spomienku. Spomienky patria vybranému agentovi.';
-
-  @override
-  String get uxMemoryFacts => 'Fakty';
-
-  @override
-  String get uxMemoryEntities => 'Entity';
-
-  @override
-  String get uxMemoryReflections => 'Úvahy';
-
-  @override
-  String get uxMemoryDocuments => 'Dokumenty';
 
   @override
   String get uxOpenChat => 'Otvoriť chat';

@@ -1657,9 +1657,6 @@ class AppL10nNl extends AppL10n {
   String get averageAllTime => 'Gemiddeld, altijd';
 
   @override
-  String get avgImp => 'Gem. imp.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Gem/run: $arg1-tokens';
   }
@@ -3763,11 +3760,6 @@ class AppL10nNl extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Voer het bovenstaande plan uit.';
 
   @override
@@ -3789,9 +3781,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Geheugenoverdracht importeren?';
-
-  @override
-  String get importance => 'Belang';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4340,10 +4329,6 @@ class AppL10nNl extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Toegangstoken met lange levensduur';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Langetermijnherinnering, gestructureerde feiten en kennisgrafiek.';
 
   @override
   String get lookedAtTheScreen => 'Keek naar het scherm';
@@ -5171,9 +5156,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Voor deze run zijn geen stappen geregistreerd.';
-
-  @override
-  String get noSummaryAvailable => 'Geen samenvatting beschikbaar.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8912,9 +8894,6 @@ class AppL10nNl extends AppL10n {
       'De agent kan deze vaardigheid gebruiken.';
 
   @override
-  String get allSelected => 'Allemaal geselecteerd';
-
-  @override
   String get addCoreMemoryEntry => 'Kerngeheugeninvoer toevoegen';
 
   @override
@@ -9986,10 +9965,6 @@ class AppL10nNl extends AppL10n {
       'Afbeeldingen en screenshots beschrijven.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Uw meest genoemde entiteiten, gekleurd per cluster. Lijnen verbinden entiteiten die in dezelfde herinneringen voorkomen. Tik op één om de links en herinneringen te bekijken; sleep om te pannen, knijp of Ctrl/⌘-scroll om te zoomen.';
-
-  @override
   String get linkedEntities => 'Gekoppelde entiteiten';
 
   @override
@@ -10034,7 +10009,34 @@ class AppL10nNl extends AppL10n {
   String get zoomOut => 'Uitzoomen';
 
   @override
-  String get searchEntities => 'Zoek een entiteit';
+  String get tiltView => 'Weergave kantelen';
+
+  @override
+  String get memoryCategoryIdentity => 'Over u';
+
+  @override
+  String get memoryCategoryPreferences => 'Voorkeuren';
+
+  @override
+  String get memoryCategoryContacts => 'Contacten';
+
+  @override
+  String get memoryCategoryProjects => 'Projecten';
+
+  @override
+  String get memoryCategoryTasks => 'Taken';
+
+  @override
+  String get memoryCategoryEvents => 'Gebeurtenissen';
+
+  @override
+  String get memoryCategoryEpisodic => 'Momenten';
+
+  @override
+  String get memoryCategoryProcedural => 'Knowhow';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Assistent';
 
   @override
   String get incomingCall => 'Inkomend gesprek';
@@ -11624,18 +11626,6 @@ class AppL10nNl extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Nog geen herinneringen. Vraag deze agent in de chat iets te onthouden, of voeg hier een herinnering toe. Herinneringen horen bij de geselecteerde agent.';
-
-  @override
-  String get uxMemoryFacts => 'Feiten';
-
-  @override
-  String get uxMemoryEntities => 'Entiteiten';
-
-  @override
-  String get uxMemoryReflections => 'Reflecties';
-
-  @override
-  String get uxMemoryDocuments => 'Documenten';
 
   @override
   String get uxOpenChat => 'Chat openen';

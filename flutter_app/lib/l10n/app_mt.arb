@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Disponibbli fl-app tad-desktop għal macOS, Windows u Linux",
   "availableToTheAgent": "Disponibbli għall-aġent",
   "averageAllTime": "Medja, il-ħin kollu",
-  "avgImp": "Imp medja.",
   "avgRunArg1Tokens": "Medja/run: tokens {arg1}",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Implimenta l-pjan t'hawn fuq.",
   "implementThisPlan": "Implimenta dan il-pjan",
   "implicitTls": "TLS impliċitu",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Importazzjoni mill-kompjuter",
   "importMemoryTransfer": "Trasferiment tal-memorja tal-importazzjoni?",
-  "importance": "Importanza",
   "importedArg1Memories": "Memorji {arg1} importati, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Zkuk kkupjati.",
   "logsOnThisComputer": "Zkuk fuq dan il-kompjuter",
   "longLivedAccessToken": "Token ta' Aċċess għal ħajja twila",
-  "longTermRecallStructuredFactsAnd": "Tifkir fit-tul, fatti strutturati, u graff tal-għarfien.",
   "lookedAtTheScreen": "Ħares lejn l-iskrin",
   "lookingOnThisComputerAndYour": "Qed tfittex fuq dan il-kompjuter u n-netwerk lokali tiegħek...",
   "looksAheadAtTomorrowSMeetings": "Tħares 'il quddiem lejn il-laqgħat ta' għada biex xejn ma jissorprendik.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Għadu l-ebda sessjoni",
   "noSkillsMatchTheseFilters": "L-ebda ħiliet ma jaqblu ma' dawn il-filtri.",
   "noStepsWereRecordedForThis": "L-ebda passi ma ġew irreġistrati għal din il-ġirja.",
-  "noSummaryAvailable": "Ebda sommarju disponibbli.",
   "noToolMatchesArg1": "L-ebda għodda ma taqbel \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Mudell default",
   "openingScanner": "Iftaħ l-iskaner...",
   "theAgentCanUseThisSkill": "L-aġent jista 'juża din il-ħila.",
-  "allSelected": "Kollha Magħżula",
   "addCoreMemoryEntry": "Żid Dħul tal-Memorja Core",
   "aiCreatedAndUnspecifiedTasksUseThe": "Rutini maħluqa mill-AI u mhux speċifikati jużaw l-inadempjenza attwali.",
   "commitTheActiveLiveCapture": "Kommetti l-qbid attiv attiv",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Distillazzjoni ta' x'għandu jiftakar wara kull chat.",
   "settingsTaskModelVision": "Viżjoni",
   "settingsTaskModelVisionDescription": "Deskrizzjoni ta' immaġni u screenshots.",
-  "knowledgeGraphHint": "L-entitajiet l-aktar imsemmija tiegħek, ikkuluriti skond il-cluster. Linji jgħaqqdu entitajiet li jidhru fl-istess memorji. Tektek wieħed biex tara r-rabtiet u l-memorji tiegħu; drag biex pan, oqros jew Ctrl/⌘-iscroll biex iżum.",
   "linkedEntities": "Entitajiet konnessi",
   "noLinkedEntities": "Għadu mhux marbut ma' entitajiet oħra.",
   "mentionsArg1": "{arg1} isemmi",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Iftaħ fullscreen",
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",
-  "searchEntities": "Sib entità",
+  "tiltView": "Mejjel il-veduta",
+  "memoryCategoryIdentity": "Dwarek",
+  "memoryCategoryPreferences": "Preferenzi",
+  "memoryCategoryContacts": "Kuntatti",
+  "memoryCategoryProjects": "Proġetti",
+  "memoryCategoryTasks": "Kompiti",
+  "memoryCategoryEvents": "Avvenimenti",
+  "memoryCategoryEpisodic": "Mumenti",
+  "memoryCategoryProcedural": "Għarfien prattiku",
+  "memoryCategoryAssistantSelf": "Assistent",
   "incomingCall": "Sejħa deħlin",
   "answerCall": "Tweġiba",
   "callMeLater": "Ċempilli aktar tard",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Konfigurazzjoni",
   "uxAdminAnalytics": "Analitika",
   "uxMemoryEmptyHint": "Għad m'hemm l-ebda memorji. Itlob lil dan l-aġent jiftakar xi ħaġa fiċ-chat, jew żid memorja hawn. Il-memorji jappartjenu lill-aġent magħżul.",
-  "uxMemoryFacts": "Fatti",
-  "uxMemoryEntities": "Entitajiet",
-  "uxMemoryReflections": "Riflessjonijiet",
-  "uxMemoryDocuments": "Dokumenti",
   "uxOpenChat": "Iftaħ iċ-chat",
   "uxModelSkipHint": "Tista' tesplora l-ewwel, imma ċ-chat u r-rutini jeħtieġu mudell qabel ma jkunu jistgħu jaħdmu.",
   "taskDeliverySharedTitle": "Il-kontijiet kondiviżi jilħquk int biss",

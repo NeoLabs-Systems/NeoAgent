@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Saatavilla macOS-, Windows- ja Linux-työpöytäsovelluksessa",
   "availableToTheAgent": "Edustajan käytettävissä",
   "averageAllTime": "Keskimääräinen, koko ajan",
-  "avgImp": "Keskim. imp.",
   "avgRunArg1Tokens": "Keskim./ajo: {arg1}-merkit",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Toteuta yllä oleva suunnitelma.",
   "implementThisPlan": "Toteuta tämä suunnitelma",
   "implicitTls": "Implisiittinen TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Tuo tietokoneelta",
   "importMemoryTransfer": "Tuodaanko muistin siirto?",
-  "importance": "Tärkeys",
   "importedArg1Memories": "Tuodut {arg1}-muistit, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Lokit kopioitu.",
   "logsOnThisComputer": "Lokit tälle tietokoneelle",
   "longLivedAccessToken": "Pitkäikäinen pääsytunnus",
-  "longTermRecallStructuredFactsAnd": "Pitkäaikainen muisti, jäsennellyt tosiasiat ja tietokaavio.",
   "lookedAtTheScreen": "Katsoi näyttöä",
   "lookingOnThisComputerAndYour": "Tarkastellaan tätä tietokonetta ja paikallista verkkoasi…",
   "looksAheadAtTomorrowSMeetings": "Katsoo eteenpäin huomisen kokouksissa, joten mikään ei yllätä sinua.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Ei istuntoja vielä",
   "noSkillsMatchTheseFilters": "Mikään taito ei vastaa näitä suodattimia.",
   "noStepsWereRecordedForThis": "Tälle ajolle ei tallennettu yhtään askelta.",
-  "noSummaryAvailable": "Yhteenvetoa ei ole saatavilla.",
   "noToolMatchesArg1": "Mikään työkalu ei vastaa \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Oletusmalli",
   "openingScanner": "Avataan skanneria...",
   "theAgentCanUseThisSkill": "Välittäjä voi käyttää tätä taitoa.",
-  "allSelected": "Kaikki valitut",
   "addCoreMemoryEntry": "Lisää ydinmuistin syöttö",
   "aiCreatedAndUnspecifiedTasksUseThe": "Tekoälyn luomat ja määrittelemättömät rutiinit käyttävät nykyistä oletusarvoa.",
   "commitTheActiveLiveCapture": "Tee aktiivinen livekaappaus",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Muistettavan poimiminen jokaisen keskustelun jälkeen.",
   "settingsTaskModelVision": "Näkö",
   "settingsTaskModelVisionDescription": "Kuvien ja kuvakaappausten kuvaaminen.",
-  "knowledgeGraphHint": "Eniten mainitut entiteettisi klusterin mukaan väritettynä. Viivat yhdistävät entiteettejä, jotka esiintyvät samoissa muistoissa. Napauta yhtä nähdäksesi sen linkit ja muistot; vetämällä panoroidaksesi, nipistämällä tai Ctrl/⌘-vieritä zoomaaksesi.",
   "linkedEntities": "Linkitetyt entiteetit",
   "noLinkedEntities": "Ei vielä linkitetty muihin kokonaisuuksiin.",
   "mentionsArg1": "{arg1} mainitsee",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Avaa koko näyttö",
   "zoomIn": "Lähennä",
   "zoomOut": "Loitonna",
-  "searchEntities": "Etsi kokonaisuus",
+  "tiltView": "Kallista näkymää",
+  "memoryCategoryIdentity": "Tietoja sinusta",
+  "memoryCategoryPreferences": "Mieltymykset",
+  "memoryCategoryContacts": "Yhteystiedot",
+  "memoryCategoryProjects": "Projektit",
+  "memoryCategoryTasks": "Tehtävät",
+  "memoryCategoryEvents": "Tapahtumat",
+  "memoryCategoryEpisodic": "Hetket",
+  "memoryCategoryProcedural": "Osaaminen",
+  "memoryCategoryAssistantSelf": "Avustaja",
   "incomingCall": "Saapuva puhelu",
   "answerCall": "Vastaa",
   "callMeLater": "Soita minulle myöhemmin",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Määritykset",
   "uxAdminAnalytics": "Analytiikka",
   "uxMemoryEmptyHint": "Ei vielä muistoja. Pyydä tätä agenttia muistamaan jotain chatissa tai lisää muisto tässä. Muistot kuuluvat valitulle agentille.",
-  "uxMemoryFacts": "Faktat",
-  "uxMemoryEntities": "Entiteetit",
-  "uxMemoryReflections": "Pohdinnat",
-  "uxMemoryDocuments": "Asiakirjat",
   "uxOpenChat": "Avaa chat",
   "uxModelSkipHint": "Voit tutustua ensin, mutta chat ja rutiinit tarvitsevat mallin ennen kuin ne voivat toimia.",
   "taskDeliverySharedTitle": "Jaetut tilit tavoittavat vain sinut",

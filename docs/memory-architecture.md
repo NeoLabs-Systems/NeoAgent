@@ -159,12 +159,12 @@ The values come from the sweep in `test/backend/unit/memory_retrieval_labelled.t
 | Fact reconciliation | Every 6 hours, per active agent | Expires facts past `valid_to`, flags confidence below 0.35 for review, marks duplicates, restores memories hidden when locally built facts used to supersede each other |
 | Embedding index backfill | At startup | Builds missing `memory_embedding_bands` rows |
 | Embedding refresh | 20 memories a minute from startup, until none are left | Embeds memories with no vector, then those from another embedding space than the user's newest, once each per process |
-| Knowledge views | After each ingestion batch, or `POST /api/memory/knowledge-views/materialize` | Rebuilds `materialized_knowledge_views` |
+| Knowledge views | After each ingestion batch, or `POST /api/memory/knowledge-views/materialize` | Rebuilds `materialized_knowledge_views`; deleting a memory drops the agent's views, as they quote it |
 
 ## Privacy
 
 - **Local store.** Memory never leaves the NeoAgent database on its own.
 - **Model calls.** Text sent to a hosted chat or embedding provider is visible to that provider.
-- **Graph.** The knowledge graph UI reads `GET /api/memory/graph`.
+- **Graph.** The knowledge graph UI reads `GET /api/memory/graph`: the most mentioned entities, their links, and the newest 60 memories of each category that still hold.
 
 See [Memory](memory.md) for the user-facing guide.

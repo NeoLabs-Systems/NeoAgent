@@ -339,12 +339,12 @@ Widget _buildHealthSummaryPills(Map<String, dynamic> summary) {
 class _PageTitle extends StatelessWidget {
   const _PageTitle({
     required this.title,
-    required this.subtitle,
+    this.subtitle,
     this.trailing,
   });
 
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final Widget? trailing;
 
   @override
@@ -370,11 +370,13 @@ class _PageTitle extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     style: titleStyle,
                   ),
-                  const SizedBox(height: 8),
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 720),
-                    child: Text(subtitle, style: subtitleStyle),
-                  ),
+                  if (subtitle case final subtitle?) ...<Widget>[
+                    const SizedBox(height: 8),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 720),
+                      child: Text(subtitle, style: subtitleStyle),
+                    ),
+                  ],
                   if (trailing != null) ...<Widget>[
                     const SizedBox(height: 12),
                     trailing!,
@@ -389,11 +391,13 @@ class _PageTitle extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
                         Text(title, style: titleStyle),
-                        const SizedBox(height: 10),
-                        ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 760),
-                          child: Text(subtitle, style: subtitleStyle),
-                        ),
+                        if (subtitle case final subtitle?) ...<Widget>[
+                          const SizedBox(height: 10),
+                          ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 760),
+                            child: Text(subtitle, style: subtitleStyle),
+                          ),
+                        ],
                       ],
                     ),
                   ),

@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Available in the desktop app for macOS, Windows and Linux",
   "availableToTheAgent": "На разположение на агента",
   "averageAllTime": "Средно за всички времена",
-  "avgImp": "Ср. имп.",
   "avgRunArg1Tokens": "Средно/изпълнение: {arg1} токени",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Имп {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Приложете горния план.",
   "implementThisPlan": "Приложете този план",
   "implicitTls": "Неявен TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Импортиране от компютър",
   "importMemoryTransfer": "Импортиране на прехвърляне на памет?",
-  "importance": "Важност",
   "importedArg1Memories": "Импортирани {arg1} памети, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Дневниците са копирани.",
   "logsOnThisComputer": "Регистрации на този компютър",
   "longLivedAccessToken": "Токен за дълготраен достъп",
-  "longTermRecallStructuredFactsAnd": "Дългосрочно припомняне, структурирани факти и графика на знанието.",
   "lookedAtTheScreen": "Погледна към екрана",
   "lookingOnThisComputerAndYour": "Гледайки този компютър и вашата локална мрежа...",
   "looksAheadAtTomorrowSMeetings": "Гледа напред към утрешните срещи, така че нищо да не ви изненада.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Все още няма сесии",
   "noSkillsMatchTheseFilters": "Никакви умения не отговарят на тези филтри.",
   "noStepsWereRecordedForThis": "Не са записани стъпки за това бягане.",
-  "noSummaryAvailable": "Няма налично резюме.",
   "noToolMatchesArg1": "Нито един инструмент не отговаря на \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Модел по подразбиране",
   "openingScanner": "Скенерът се отваря...",
   "theAgentCanUseThisSkill": "Агентът може да използва това умение.",
-  "allSelected": "Всички избрани",
   "addCoreMemoryEntry": "Добавяне на запис за основна памет",
   "aiCreatedAndUnspecifiedTasksUseThe": "Създадените от AI и неопределените рутини използват текущата настройка по подразбиране.",
   "commitTheActiveLiveCapture": "Ангажирайте активното заснемане на живо",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Извличане на това, което да се запомни след всеки чат.",
   "settingsTaskModelVision": "Зрение",
   "settingsTaskModelVisionDescription": "Описване на изображения и екранни снимки.",
-  "knowledgeGraphHint": "Вашите най-споменавани обекти, оцветени по клъстер. Линиите свързват обекти, които се появяват в едни и същи спомени. Докоснете един, за да видите неговите връзки и спомени; плъзнете за панорамиране, щипнете или Ctrl/⌘-превъртете за мащабиране.",
   "linkedEntities": "Свързани субекти",
   "noLinkedEntities": "Все още не е свързан с други субекти.",
   "mentionsArg1": "{arg1} споменава",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Отворете цял екран",
   "zoomIn": "Увеличете мащаба",
   "zoomOut": "Намаляване",
-  "searchEntities": "Намерете обект",
+  "tiltView": "Наклоняване на изгледа",
+  "memoryCategoryIdentity": "За вас",
+  "memoryCategoryPreferences": "Предпочитания",
+  "memoryCategoryContacts": "Контакти",
+  "memoryCategoryProjects": "Проекти",
+  "memoryCategoryTasks": "Задачи",
+  "memoryCategoryEvents": "Събития",
+  "memoryCategoryEpisodic": "Моменти",
+  "memoryCategoryProcedural": "Умения",
+  "memoryCategoryAssistantSelf": "Асистент",
   "incomingCall": "Входящо повикване",
   "answerCall": "отговор",
   "callMeLater": "Обади ми се по-късно",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Конфигурация",
   "uxAdminAnalytics": "Анализи",
   "uxMemoryEmptyHint": "Още няма спомени. Помолете този агент в чата да запомни нещо или добавете спомен тук. Спомените принадлежат на избрания агент.",
-  "uxMemoryFacts": "Факти",
-  "uxMemoryEntities": "Обекти",
-  "uxMemoryReflections": "Размишления",
-  "uxMemoryDocuments": "Документи",
   "uxOpenChat": "Отваряне на чата",
   "uxModelSkipHint": "Можете първо да разгледате, но чатът и рутините се нуждаят от модел, за да работят.",
   "taskDeliverySharedTitle": "Споделените акаунти достигат само до Вас",

@@ -1654,9 +1654,6 @@ class AppL10nGa extends AppL10n {
   String get averageAllTime => 'Meán, am ar fad';
 
   @override
-  String get avgImp => 'Meánlíon imp.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Meánlíon/rith: comharthaí $arg1';
   }
@@ -3779,11 +3776,6 @@ class AppL10nGa extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Cuir an plean thuas i bhfeidhm.';
 
   @override
@@ -3805,9 +3797,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Iompórtáil aistriú cuimhne?';
-
-  @override
-  String get importance => 'Tábhacht';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4353,10 +4342,6 @@ class AppL10nGa extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Comhartha Rochtana Fadsaoil';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Athghairm fhadtéarmach, fíricí struchtúrtha, agus graf eolais.';
 
   @override
   String get lookedAtTheScreen => 'D\'fhéach sé ar an scáileán';
@@ -5180,9 +5165,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Níor taifeadadh aon chéimeanna don rith seo.';
-
-  @override
-  String get noSummaryAvailable => 'Níl achoimre ar fáil.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8943,9 +8925,6 @@ class AppL10nGa extends AppL10n {
       'Is féidir leis an ngníomhaire an scil seo a úsáid.';
 
   @override
-  String get allSelected => 'Gach Roghnaithe';
-
-  @override
   String get addCoreMemoryEntry => 'Cuir Iontráil Chroí-Chuimhne leis';
 
   @override
@@ -10025,10 +10004,6 @@ class AppL10nGa extends AppL10n {
       'Cur síos ar íomhánna agus ar ghabhálacha scáileáin.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Na heintitis is mó a luaitear, daite de réir braisle. Ceanglaíonn línte aonáin atá le feiceáil sna cuimhní cinn céanna. Tapáil ceann amháin chun a naisc agus a chuimhní cinn a fheiceáil; tarraing go pan, pinch nó Ctrl/⌘-scrollaigh chun zúmáil.';
-
-  @override
   String get linkedEntities => 'Aonáin nasctha';
 
   @override
@@ -10073,7 +10048,34 @@ class AppL10nGa extends AppL10n {
   String get zoomOut => 'Súmáil amach';
 
   @override
-  String get searchEntities => 'Faigh eintiteas';
+  String get tiltView => 'Claon an t-amharc';
+
+  @override
+  String get memoryCategoryIdentity => 'Fútsa';
+
+  @override
+  String get memoryCategoryPreferences => 'Sainroghanna';
+
+  @override
+  String get memoryCategoryContacts => 'Teagmhálaithe';
+
+  @override
+  String get memoryCategoryProjects => 'Tionscadail';
+
+  @override
+  String get memoryCategoryTasks => 'Tascanna';
+
+  @override
+  String get memoryCategoryEvents => 'Imeachtaí';
+
+  @override
+  String get memoryCategoryEpisodic => 'Nóiméid';
+
+  @override
+  String get memoryCategoryProcedural => 'Saineolas';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Cúntóir';
 
   @override
   String get incomingCall => 'Glao isteach';
@@ -11671,18 +11673,6 @@ class AppL10nGa extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Níl aon chuimhní ann fós. Iarr ar an ngníomhaire seo rud éigin a mheabhrú sa chomhrá, nó cuir cuimhne leis anseo. Baineann cuimhní leis an ngníomhaire roghnaithe.';
-
-  @override
-  String get uxMemoryFacts => 'Fíricí';
-
-  @override
-  String get uxMemoryEntities => 'Eintitis';
-
-  @override
-  String get uxMemoryReflections => 'Machnaimh';
-
-  @override
-  String get uxMemoryDocuments => 'Cáipéisí';
 
   @override
   String get uxOpenChat => 'Oscail an comhrá';

@@ -1659,9 +1659,6 @@ class AppL10nFr extends AppL10n {
   String get averageAllTime => 'Moyenne, tout le temps';
 
   @override
-  String get avgImp => 'Diablotin moyen.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Moyenne/exécution : jetons $arg1';
   }
@@ -3789,11 +3786,6 @@ class AppL10nFr extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Diablotin $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Mettez en œuvre le plan ci-dessus.';
 
   @override
@@ -3815,9 +3807,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Importer un transfert de mémoire ?';
-
-  @override
-  String get importance => 'Importance';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4368,10 +4357,6 @@ class AppL10nFr extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Jeton d\'accès de longue durée';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Rappel à long terme, faits structurés et graphique de connaissances.';
 
   @override
   String get lookedAtTheScreen => 'J\'ai regardé l\'écran';
@@ -5201,9 +5186,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Aucune étape n\'a été enregistrée pour cette exécution.';
-
-  @override
-  String get noSummaryAvailable => 'Aucun résumé disponible.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8975,9 +8957,6 @@ class AppL10nFr extends AppL10n {
       'L\'agent peut utiliser cette compétence.';
 
   @override
-  String get allSelected => 'Tous sélectionnés';
-
-  @override
   String get addCoreMemoryEntry => 'Ajouter une entrée de mémoire principale';
 
   @override
@@ -10052,10 +10031,6 @@ class AppL10nFr extends AppL10n {
       'Décrire les images et captures d\'écran.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Vos entités les plus mentionnées, colorées par cluster. Les lignes relient des entités qui apparaissent dans les mêmes mémoires. Appuyez sur l\'un d\'entre eux pour voir ses liens et ses souvenirs ; faites glisser pour effectuer un panoramique, pincer ou Ctrl/⌘-faire défiler pour zoomer.';
-
-  @override
   String get linkedEntities => 'Entités liées';
 
   @override
@@ -10100,7 +10075,34 @@ class AppL10nFr extends AppL10n {
   String get zoomOut => 'Zoom arrière';
 
   @override
-  String get searchEntities => 'Trouver une entité';
+  String get tiltView => 'Incliner la vue';
+
+  @override
+  String get memoryCategoryIdentity => 'À propos de vous';
+
+  @override
+  String get memoryCategoryPreferences => 'Préférences';
+
+  @override
+  String get memoryCategoryContacts => 'Contacts';
+
+  @override
+  String get memoryCategoryProjects => 'Projets';
+
+  @override
+  String get memoryCategoryTasks => 'Tâches';
+
+  @override
+  String get memoryCategoryEvents => 'Événements';
+
+  @override
+  String get memoryCategoryEpisodic => 'Moments';
+
+  @override
+  String get memoryCategoryProcedural => 'Savoir-faire';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Assistant';
 
   @override
   String get incomingCall => 'Appel entrant';
@@ -11698,18 +11700,6 @@ class AppL10nFr extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Pas encore de souvenirs. Demandez à cet agent dans la discussion de retenir quelque chose, ou ajoutez un souvenir ici. Les souvenirs appartiennent à l\'agent sélectionné.';
-
-  @override
-  String get uxMemoryFacts => 'Faits';
-
-  @override
-  String get uxMemoryEntities => 'Entités';
-
-  @override
-  String get uxMemoryReflections => 'Réflexions';
-
-  @override
-  String get uxMemoryDocuments => 'Documents';
 
   @override
   String get uxOpenChat => 'Ouvrir la discussion';

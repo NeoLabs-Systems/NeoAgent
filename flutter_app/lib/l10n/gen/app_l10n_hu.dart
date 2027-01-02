@@ -1651,9 +1651,6 @@ class AppL10nHu extends AppL10n {
   String get averageAllTime => 'Átlagos, minden alkalommal';
 
   @override
-  String get avgImp => 'Átl. megj.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Átl./futás: $arg1 tokenek';
   }
@@ -3774,11 +3771,6 @@ class AppL10nHu extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Hajtsa végre a fenti tervet.';
 
   @override
@@ -3800,9 +3792,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Memóriaátvitel importálása?';
-
-  @override
-  String get importance => 'Fontosság';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4349,10 +4338,6 @@ class AppL10nHu extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Hosszú életű hozzáférési token';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Hosszú távú visszaemlékezés, strukturált tények és tudásgrafikon.';
 
   @override
   String get lookedAtTheScreen => 'A képernyőre nézett';
@@ -5177,9 +5162,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Ehhez a futtatáshoz nem rögzítettek lépéseket.';
-
-  @override
-  String get noSummaryAvailable => 'Nem áll rendelkezésre összefoglaló.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8938,9 +8920,6 @@ class AppL10nHu extends AppL10n {
       'Az ügynök használhatja ezt a képességet.';
 
   @override
-  String get allSelected => 'Minden kiválasztva';
-
-  @override
   String get addCoreMemoryEntry => 'Adja hozzá az alapvető memóriabejegyzést';
 
   @override
@@ -10014,10 +9993,6 @@ class AppL10nHu extends AppL10n {
       'Képek és képernyőképek leírása.';
 
   @override
-  String get knowledgeGraphHint =>
-      'A legtöbbet emlegetett entitások, fürtök szerint színezve. A vonalak olyan entitásokat kötnek össze, amelyek ugyanazokban a memóriákban jelennek meg. Koppintson az egyikre a hivatkozások és emlékek megtekintéséhez; húzással pásztázhat, összecsípheti vagy Ctrl/⌘-görgessen a nagyításhoz.';
-
-  @override
   String get linkedEntities => 'Kapcsolt entitások';
 
   @override
@@ -10062,7 +10037,34 @@ class AppL10nHu extends AppL10n {
   String get zoomOut => 'Kicsinyítés';
 
   @override
-  String get searchEntities => 'Keressen egy entitást';
+  String get tiltView => 'Nézet megdöntése';
+
+  @override
+  String get memoryCategoryIdentity => 'Önről';
+
+  @override
+  String get memoryCategoryPreferences => 'Preferenciák';
+
+  @override
+  String get memoryCategoryContacts => 'Névjegyek';
+
+  @override
+  String get memoryCategoryProjects => 'Projektek';
+
+  @override
+  String get memoryCategoryTasks => 'Feladatok';
+
+  @override
+  String get memoryCategoryEvents => 'Események';
+
+  @override
+  String get memoryCategoryEpisodic => 'Pillanatok';
+
+  @override
+  String get memoryCategoryProcedural => 'Tudnivalók';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Asszisztens';
 
   @override
   String get incomingCall => 'Bejövő hívás';
@@ -11653,18 +11655,6 @@ class AppL10nHu extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Még nincsenek emlékek. Kérje meg az ügynököt, hogy jegyezzen meg valamit a csevegésben, vagy adjon hozzá itt egy emléket. Az emlékek a kiválasztott ügynökhöz tartoznak.';
-
-  @override
-  String get uxMemoryFacts => 'Tények';
-
-  @override
-  String get uxMemoryEntities => 'Entitások';
-
-  @override
-  String get uxMemoryReflections => 'Elmélkedések';
-
-  @override
-  String get uxMemoryDocuments => 'Dokumentumok';
 
   @override
   String get uxOpenChat => 'Csevegés megnyitása';

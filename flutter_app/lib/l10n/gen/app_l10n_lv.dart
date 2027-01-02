@@ -1650,9 +1650,6 @@ class AppL10nLv extends AppL10n {
   String get averageAllTime => 'Vidēji, visu laiku';
 
   @override
-  String get avgImp => 'Vid. sean.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Vid./skrējiens: $arg1 marķieri';
   }
@@ -3753,11 +3750,6 @@ class AppL10nLv extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Īstenojiet iepriekš minēto plānu.';
 
   @override
@@ -3779,9 +3771,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Vai importēt atmiņas pārsūtīšanu?';
-
-  @override
-  String get importance => 'Svarīgums';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4330,10 +4319,6 @@ class AppL10nLv extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Ilgmūžīgs piekļuves marķieris';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Ilgtermiņa atsaukšana, strukturēti fakti un zināšanu grafiks.';
 
   @override
   String get lookedAtTheScreen => 'Paskatījās uz ekrānu';
@@ -5157,9 +5142,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Šim skrējienam netika reģistrēts neviens solis.';
-
-  @override
-  String get noSummaryAvailable => 'Nav pieejams kopsavilkums.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8905,9 +8887,6 @@ class AppL10nLv extends AppL10n {
   String get theAgentCanUseThisSkill => 'Aģents var izmantot šo prasmi.';
 
   @override
-  String get allSelected => 'Visi atlasīti';
-
-  @override
   String get addCoreMemoryEntry => 'Pievienojiet galvenās atmiņas ierakstu';
 
   @override
@@ -9978,10 +9957,6 @@ class AppL10nLv extends AppL10n {
       'Attēlu un ekrānuzņēmumu aprakstīšana.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Jūsu visbiežāk pieminētās entītijas, kas iekrāsotas pēc kopas. Līnijas savieno entītijas, kas parādās tajās pašās atmiņās. Pieskarieties vienam, lai redzētu tās saites un atmiņas; velciet, lai panoramētu, savelciet vai Ctrl/⌘ - ritiniet, lai tuvinātu.';
-
-  @override
   String get linkedEntities => 'Saistītās entītijas';
 
   @override
@@ -10026,7 +10001,34 @@ class AppL10nLv extends AppL10n {
   String get zoomOut => 'Tālināt';
 
   @override
-  String get searchEntities => 'Atrodiet entītiju';
+  String get tiltView => 'Sasvērt skatu';
+
+  @override
+  String get memoryCategoryIdentity => 'Par jums';
+
+  @override
+  String get memoryCategoryPreferences => 'Preferences';
+
+  @override
+  String get memoryCategoryContacts => 'Kontakti';
+
+  @override
+  String get memoryCategoryProjects => 'Projekti';
+
+  @override
+  String get memoryCategoryTasks => 'Uzdevumi';
+
+  @override
+  String get memoryCategoryEvents => 'Notikumi';
+
+  @override
+  String get memoryCategoryEpisodic => 'Mirkļi';
+
+  @override
+  String get memoryCategoryProcedural => 'Zinātība';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Asistents';
 
   @override
   String get incomingCall => 'Ienākošais zvans';
@@ -11622,18 +11624,6 @@ class AppL10nLv extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Atmiņu vēl nav. Palūdziet aģentam tērzēšanā kaut ko atcerēties vai pievienojiet atmiņu šeit. Atmiņas pieder atlasītajam aģentam.';
-
-  @override
-  String get uxMemoryFacts => 'Fakti';
-
-  @override
-  String get uxMemoryEntities => 'Entītijas';
-
-  @override
-  String get uxMemoryReflections => 'Pārdomas';
-
-  @override
-  String get uxMemoryDocuments => 'Dokumenti';
 
   @override
   String get uxOpenChat => 'Atvērt tērzēšanu';

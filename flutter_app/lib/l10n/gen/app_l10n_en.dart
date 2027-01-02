@@ -1644,9 +1644,6 @@ class AppL10nEn extends AppL10n {
   String get averageAllTime => 'Average, all time';
 
   @override
-  String get avgImp => 'Avg imp.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Avg/run: $arg1 tokens';
   }
@@ -3732,11 +3729,6 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Implement the plan above.';
 
   @override
@@ -3758,9 +3750,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Import memory transfer?';
-
-  @override
-  String get importance => 'Importance';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4307,10 +4296,6 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Long-Lived Access Token';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Long-term recall, structured facts, and knowledge graph.';
 
   @override
   String get lookedAtTheScreen => 'Looked at the screen';
@@ -5121,9 +5106,6 @@ class AppL10nEn extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'No steps were recorded for this run.';
-
-  @override
-  String get noSummaryAvailable => 'No summary available.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8842,9 +8824,6 @@ class AppL10nEn extends AppL10n {
   String get theAgentCanUseThisSkill => 'The agent can use this skill.';
 
   @override
-  String get allSelected => 'All Selected';
-
-  @override
   String get addCoreMemoryEntry => 'Add Core Memory Entry';
 
   @override
@@ -9904,10 +9883,6 @@ class AppL10nEn extends AppL10n {
       'Describing images and screenshots.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Your most-mentioned entities, colored by cluster. Lines connect entities that appear in the same memories. Tap one to see its links and memories; drag to pan, pinch or Ctrl/⌘-scroll to zoom.';
-
-  @override
   String get linkedEntities => 'Linked entities';
 
   @override
@@ -9952,7 +9927,34 @@ class AppL10nEn extends AppL10n {
   String get zoomOut => 'Zoom out';
 
   @override
-  String get searchEntities => 'Find an entity';
+  String get tiltView => 'Tilt the view';
+
+  @override
+  String get memoryCategoryIdentity => 'About you';
+
+  @override
+  String get memoryCategoryPreferences => 'Preferences';
+
+  @override
+  String get memoryCategoryContacts => 'Contacts';
+
+  @override
+  String get memoryCategoryProjects => 'Projects';
+
+  @override
+  String get memoryCategoryTasks => 'Tasks';
+
+  @override
+  String get memoryCategoryEvents => 'Events';
+
+  @override
+  String get memoryCategoryEpisodic => 'Moments';
+
+  @override
+  String get memoryCategoryProcedural => 'Know-how';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Assistant';
 
   @override
   String get incomingCall => 'Incoming call';
@@ -11557,18 +11559,6 @@ class AppL10nEn extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.';
-
-  @override
-  String get uxMemoryFacts => 'Facts';
-
-  @override
-  String get uxMemoryEntities => 'Entities';
-
-  @override
-  String get uxMemoryReflections => 'Reflections';
-
-  @override
-  String get uxMemoryDocuments => 'Documents';
 
   @override
   String get uxOpenChat => 'Open chat';

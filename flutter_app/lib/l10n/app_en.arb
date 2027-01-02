@@ -1812,7 +1812,6 @@
   "availableInTheDesktopAppFor": "Available in the desktop app for macOS, Windows and Linux",
   "availableToTheAgent": "Available to the agent",
   "averageAllTime": "Average, all time",
-  "avgImp": "Avg imp.",
   "avgRunArg1Tokens": "Avg/run: {arg1} tokens",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2915,14 +2914,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Implement the plan above.",
   "implementThisPlan": "Implement this plan",
   "implicitTls": "Implicit TLS",
@@ -2937,7 +2928,6 @@
   },
   "importFromComputer": "Import from computer",
   "importMemoryTransfer": "Import memory transfer?",
-  "importance": "Importance",
   "importedArg1Memories": "Imported {arg1} memories, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3277,7 +3267,6 @@
   "logsCopied": "Logs copied.",
   "logsOnThisComputer": "Logs on this computer",
   "longLivedAccessToken": "Long-Lived Access Token",
-  "longTermRecallStructuredFactsAnd": "Long-term recall, structured facts, and knowledge graph.",
   "lookedAtTheScreen": "Looked at the screen",
   "lookingOnThisComputerAndYour": "Looking on this computer and your local network…",
   "looksAheadAtTomorrowSMeetings": "Looks ahead at tomorrow''s meetings so nothing surprises you.",
@@ -3709,7 +3698,6 @@
   "noSessionsYet": "No sessions yet",
   "noSkillsMatchTheseFilters": "No skills match these filters.",
   "noStepsWereRecordedForThis": "No steps were recorded for this run.",
-  "noSummaryAvailable": "No summary available.",
   "noToolMatchesArg1": "No tool matches \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5599,7 +5587,6 @@
   "defaultModel": "Default model",
   "openingScanner": "Opening scanner...",
   "theAgentCanUseThisSkill": "The agent can use this skill.",
-  "allSelected": "All Selected",
   "addCoreMemoryEntry": "Add Core Memory Entry",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI-created and unspecified routines use the current default.",
   "commitTheActiveLiveCapture": "Commit the active live capture",
@@ -6312,7 +6299,6 @@
   "settingsTaskModelMemoryDescription": "Distilling what to remember after each chat.",
   "settingsTaskModelVision": "Vision",
   "settingsTaskModelVisionDescription": "Describing images and screenshots.",
-  "knowledgeGraphHint": "Your most-mentioned entities, colored by cluster. Lines connect entities that appear in the same memories. Tap one to see its links and memories; drag to pan, pinch or Ctrl/⌘-scroll to zoom.",
   "linkedEntities": "Linked entities",
   "noLinkedEntities": "Not linked to other entities yet.",
   "mentionsArg1": "{arg1} mentions",
@@ -6334,7 +6320,16 @@
   "openFullscreen": "Open fullscreen",
   "zoomIn": "Zoom in",
   "zoomOut": "Zoom out",
-  "searchEntities": "Find an entity",
+  "tiltView": "Tilt the view",
+  "memoryCategoryIdentity": "About you",
+  "memoryCategoryPreferences": "Preferences",
+  "memoryCategoryContacts": "Contacts",
+  "memoryCategoryProjects": "Projects",
+  "memoryCategoryTasks": "Tasks",
+  "memoryCategoryEvents": "Events",
+  "memoryCategoryEpisodic": "Moments",
+  "memoryCategoryProcedural": "Know-how",
+  "memoryCategoryAssistantSelf": "Assistant",
   "incomingCall": "Incoming call",
   "answerCall": "Answer",
   "callMeLater": "Call me later",
@@ -7337,10 +7332,6 @@
     }
   },
   "uxMemoryEmptyHint": "No memories yet. Ask this agent to remember something in chat, or add a memory here. Memories belong to the selected agent.",
-  "uxMemoryFacts": "Facts",
-  "uxMemoryEntities": "Entities",
-  "uxMemoryReflections": "Reflections",
-  "uxMemoryDocuments": "Documents",
   "uxOpenChat": "Open chat",
   "uxModelSkipHint": "You can explore first, but chat and routines need a model before they can run.",
   "taskDeliverySharedTitle": "Shared accounts only reach you",

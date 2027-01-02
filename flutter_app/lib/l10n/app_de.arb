@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Verfügbar in der Desktop-App für macOS, Windows und Linux",
   "availableToTheAgent": "Für den Agenten verfügbar",
   "averageAllTime": "Durchschnitt, insgesamt",
-  "avgImp": "Ø Wicht.",
   "avgRunArg1Tokens": "Ø/Lauf: {arg1} Tokens",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Wicht. {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Setzen Sie den obigen Plan um.",
   "implementThisPlan": "Diesen Plan umsetzen",
   "implicitTls": "Implizites TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Vom Computer importieren",
   "importMemoryTransfer": "Speicherübertragung importieren?",
-  "importance": "Wichtigkeit",
   "importedArg1Memories": "{arg1} Erinnerungen importiert, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Protokolle kopiert.",
   "logsOnThisComputer": "Protokolle auf diesem Computer",
   "longLivedAccessToken": "Long-Lived Access Token",
-  "longTermRecallStructuredFactsAnd": "Langzeitgedächtnis, strukturierte Fakten und Wissensgraph.",
   "lookedAtTheScreen": "Bildschirm angesehen",
   "lookingOnThisComputerAndYour": "Suche auf diesem Computer und in Ihrem lokalen Netzwerk…",
   "looksAheadAtTomorrowSMeetings": "Blickt auf die morgigen Termine, damit Sie nichts überrascht.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Noch keine Sitzungen",
   "noSkillsMatchTheseFilters": "Keine Skills passen zu diesen Filtern.",
   "noStepsWereRecordedForThis": "Für diese Ausführung wurden keine Schritte aufgezeichnet.",
-  "noSummaryAvailable": "Keine Zusammenfassung verfügbar.",
   "noToolMatchesArg1": "Kein Tool passt zu \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Standardmodell",
   "openingScanner": "Scanner wird geöffnet…",
   "theAgentCanUseThisSkill": "Der Agent kann diese Fähigkeit verwenden.",
-  "allSelected": "Alle ausgewählt",
   "addCoreMemoryEntry": "Gedächtniseintrag hinzufügen",
   "aiCreatedAndUnspecifiedTasksUseThe": "Ohne eigene Auswahl gilt das aktuelle Standardmodell.",
   "commitTheActiveLiveCapture": "Aktive Live-Aufnahme übernehmen",
@@ -6246,7 +6233,6 @@
   "settingsTaskModelMemoryDescription": "Nach jedem Chat herausfiltern, was gemerkt werden soll.",
   "settingsTaskModelVision": "Bilderkennung",
   "settingsTaskModelVisionDescription": "Bilder und Screenshots beschreiben.",
-  "knowledgeGraphHint": "Ihre meistgenannten Entitäten, nach Clustern eingefärbt. Linien verbinden Entitäten, die in denselben Erinnerungen vorkommen. Tippen Sie auf eine, um ihre Verknüpfungen und Erinnerungen zu sehen; ziehen zum Verschieben, Pinch oder Strg/⌘-Scrollen zum Zoomen.",
   "linkedEntities": "Verknüpfte Entitäten",
   "noLinkedEntities": "Noch mit keiner anderen Entität verknüpft.",
   "mentionsArg1": "{arg1} Erwähnungen",
@@ -6261,7 +6247,16 @@
   "openFullscreen": "Vollbild öffnen",
   "zoomIn": "Vergrößern",
   "zoomOut": "Verkleinern",
-  "searchEntities": "Entität suchen",
+  "tiltView": "Ansicht kippen",
+  "memoryCategoryIdentity": "Über Sie",
+  "memoryCategoryPreferences": "Vorlieben",
+  "memoryCategoryContacts": "Kontakte",
+  "memoryCategoryProjects": "Projekte",
+  "memoryCategoryTasks": "Aufgaben",
+  "memoryCategoryEvents": "Termine",
+  "memoryCategoryEpisodic": "Momente",
+  "memoryCategoryProcedural": "Know-how",
+  "memoryCategoryAssistantSelf": "Assistent",
   "incomingCall": "Eingehender Anruf",
   "answerCall": "Annehmen",
   "callMeLater": "Später zurückrufen",
@@ -6890,10 +6885,6 @@
     }
   },
   "uxMemoryEmptyHint": "Noch keine Erinnerungen. Bitten Sie diesen Agenten im Chat, sich etwas zu merken, oder fügen Sie hier eine Erinnerung hinzu. Erinnerungen gehören zum ausgewählten Agenten.",
-  "uxMemoryFacts": "Fakten",
-  "uxMemoryEntities": "Entitäten",
-  "uxMemoryReflections": "Reflexionen",
-  "uxMemoryDocuments": "Dokumente",
   "uxOpenChat": "Chat öffnen",
   "uxModelSkipHint": "Sie können sich zuerst umsehen. Chat und Routinen benötigen jedoch ein Modell, bevor sie funktionieren.",
   "taskDeliverySharedTitle": "Geteilte Konten erreichen nur Sie",

@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Saadaval macOS-i, Windowsi ja Linuxi töölauarakenduses",
   "availableToTheAgent": "Saadaval agendile",
   "averageAllTime": "Keskmine, kogu aeg",
-  "avgImp": "Keskm. näit.",
   "avgRunArg1Tokens": "Keskmine/jooks: {arg1} märgid",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Rakendage ülaltoodud plaan.",
   "implementThisPlan": "Rakenda see plaan",
   "implicitTls": "Kaudne TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Import arvutist",
   "importMemoryTransfer": "Kas importida mäluedastus?",
-  "importance": "Tähtsus",
   "importedArg1Memories": "Imporditud {arg1} mälud, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Logid kopeeritud.",
   "logsOnThisComputer": "Logib sellesse arvutisse",
   "longLivedAccessToken": "Pikaealine juurdepääsuluba",
-  "longTermRecallStructuredFactsAnd": "Pikaajaline meeldetuletus, struktureeritud faktid ja teadmiste graafik.",
   "lookedAtTheScreen": "Vaatas ekraani",
   "lookingOnThisComputerAndYour": "Selle arvuti ja kohaliku võrgu vaatamine…",
   "looksAheadAtTomorrowSMeetings": "Vaatab homsetele koosolekutele ette, nii et miski ei üllata teid.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Seansse veel pole",
   "noSkillsMatchTheseFilters": "Nendele filtritele ei vasta ükski oskus.",
   "noStepsWereRecordedForThis": "Selle jooksu jaoks ei salvestatud ühtegi sammu.",
-  "noSummaryAvailable": "Kokkuvõte pole saadaval.",
   "noToolMatchesArg1": "Ükski tööriist ei vasta \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Vaikimisi mudel",
   "openingScanner": "Skänneri avamine...",
   "theAgentCanUseThisSkill": "Agent saab seda oskust kasutada.",
-  "allSelected": "Kõik valitud",
   "addCoreMemoryEntry": "Lisage põhimälu sisestus",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI-loodud ja täpsustamata rutiinid kasutavad praegust vaikeseadet.",
   "commitTheActiveLiveCapture": "Tehke aktiivne reaalajas jäädvustamine",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Iga vestluse järel meelde jäetava väljaselgitamine.",
   "settingsTaskModelVision": "Nägemine",
   "settingsTaskModelVisionDescription": "Piltide ja ekraanipiltide kirjeldamine.",
-  "knowledgeGraphHint": "Teie enimmainitud olemid, mis on värvitud klastri järgi. Jooned ühendavad üksusi, mis ilmuvad samades mälestustes. Puudutage ühte, et näha selle linke ja mälestusi; lohistage panoraamimiseks, pigistage kokku või Ctrl/⌘-kerige suumimiseks.",
   "linkedEntities": "Lingitud olemid",
   "noLinkedEntities": "Pole veel teiste üksustega lingitud.",
   "mentionsArg1": "{arg1} mainib",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Ava täisekraan",
   "zoomIn": "Suumi sisse",
   "zoomOut": "Suumi välja",
-  "searchEntities": "Leidke üksus",
+  "tiltView": "Kalluta vaadet",
+  "memoryCategoryIdentity": "Teie kohta",
+  "memoryCategoryPreferences": "Eelistused",
+  "memoryCategoryContacts": "Kontaktid",
+  "memoryCategoryProjects": "Projektid",
+  "memoryCategoryTasks": "Ülesanded",
+  "memoryCategoryEvents": "Sündmused",
+  "memoryCategoryEpisodic": "Hetked",
+  "memoryCategoryProcedural": "Oskusteave",
+  "memoryCategoryAssistantSelf": "Assistent",
   "incomingCall": "Sissetulev kõne",
   "answerCall": "Vastus",
   "callMeLater": "Helista mulle hiljem",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Konfiguratsioon",
   "uxAdminAnalytics": "Analüütika",
   "uxMemoryEmptyHint": "Mälestusi veel pole. Paluge sellel agendil vestluses midagi meeles pidada või lisage siia mälestus. Mälestused kuuluvad valitud agendile.",
-  "uxMemoryFacts": "Faktid",
-  "uxMemoryEntities": "Olemid",
-  "uxMemoryReflections": "Mõtisklused",
-  "uxMemoryDocuments": "Dokumendid",
   "uxOpenChat": "Ava vestlus",
   "uxModelSkipHint": "Võite kõigepealt ringi vaadata, kuid vestlus ja rutiinid vajavad toimimiseks mudelit.",
   "taskDeliverySharedTitle": "Jagatud kontod jõuavad ainult teieni",

@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Tillgänglig i skrivbordsappen för macOS, Windows och Linux",
   "availableToTheAgent": "Tillgänglig för agenten",
   "averageAllTime": "Genomsnittligt, hela tiden",
-  "avgImp": "Genomsnittlig visn.",
   "avgRunArg1Tokens": "Genomsnittlig/körd: {arg1} tokens",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Implementera planen ovan.",
   "implementThisPlan": "Genomför denna plan",
   "implicitTls": "Implicit TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Importera från datorn",
   "importMemoryTransfer": "Importera minnesöverföring?",
-  "importance": "Betydelse",
   "importedArg1Memories": "Importerade {arg1}-minnen, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Loggar kopierade.",
   "logsOnThisComputer": "Loggar på den här datorn",
   "longLivedAccessToken": "Långlivad åtkomsttoken",
-  "longTermRecallStructuredFactsAnd": "Långsiktigt återkallande, strukturerad fakta och kunskapsgraf.",
   "lookedAtTheScreen": "Tittade på skärmen",
   "lookingOnThisComputerAndYour": "Tittar på den här datorn och ditt lokala nätverk...",
   "looksAheadAtTomorrowSMeetings": "Ser framåt på morgondagens möten så inget förvånar dig.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Inga sessioner än",
   "noSkillsMatchTheseFilters": "Inga färdigheter matchar dessa filter.",
   "noStepsWereRecordedForThis": "Inga steg registrerades för denna körning.",
-  "noSummaryAvailable": "Ingen sammanfattning tillgänglig.",
   "noToolMatchesArg1": "Inget verktyg matchar \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Standardmodell",
   "openingScanner": "Öppnar skanner...",
   "theAgentCanUseThisSkill": "Agenten kan använda denna färdighet.",
-  "allSelected": "Alla valda",
   "addCoreMemoryEntry": "Lägg till kärnminne",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI-skapade och ospecificerade rutiner använder den nuvarande standarden.",
   "commitTheActiveLiveCapture": "Begå den aktiva liveinspelningen",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Destillera vad som ska kommas ihåg efter varje chatt.",
   "settingsTaskModelVision": "Bildtolkning",
   "settingsTaskModelVisionDescription": "Beskriva bilder och skärmbilder.",
-  "knowledgeGraphHint": "Dina mest nämnda enheter, färgade efter kluster. Linjer förbinder enheter som förekommer i samma minnen. Tryck på en för att se dess länkar och minnen; dra för att panorera, nypa eller Ctrl/⌘-rulla för att zooma.",
   "linkedEntities": "Länkade enheter",
   "noLinkedEntities": "Inte länkad till andra enheter ännu.",
   "mentionsArg1": "{arg1} nämner",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Öppna helskärm",
   "zoomIn": "Zooma in",
   "zoomOut": "Zooma ut",
-  "searchEntities": "Hitta en enhet",
+  "tiltView": "Luta vyn",
+  "memoryCategoryIdentity": "Om dig",
+  "memoryCategoryPreferences": "Preferenser",
+  "memoryCategoryContacts": "Kontakter",
+  "memoryCategoryProjects": "Projekt",
+  "memoryCategoryTasks": "Uppgifter",
+  "memoryCategoryEvents": "Händelser",
+  "memoryCategoryEpisodic": "Ögonblick",
+  "memoryCategoryProcedural": "Kunnande",
+  "memoryCategoryAssistantSelf": "Assistent",
   "incomingCall": "Inkommande samtal",
   "answerCall": "Svara",
   "callMeLater": "Ring mig senare",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Konfiguration",
   "uxAdminAnalytics": "Analys",
   "uxMemoryEmptyHint": "Inga minnen än. Be den här agenten komma ihåg något i chatten, eller lägg till ett minne här. Minnen tillhör den valda agenten.",
-  "uxMemoryFacts": "Fakta",
-  "uxMemoryEntities": "Entiteter",
-  "uxMemoryReflections": "Reflektioner",
-  "uxMemoryDocuments": "Dokument",
   "uxOpenChat": "Öppna chatten",
   "uxModelSkipHint": "Du kan utforska först, men chatt och rutiner behöver en modell innan de kan köras.",
   "taskDeliverySharedTitle": "Delade konton når bara dig",

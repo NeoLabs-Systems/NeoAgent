@@ -1648,9 +1648,6 @@ class AppL10nRo extends AppL10n {
   String get averageAllTime => 'Mediu, tot timpul';
 
   @override
-  String get avgImp => 'Imp. medie';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Media/run: jetoane $arg1';
   }
@@ -3761,11 +3758,6 @@ class AppL10nRo extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Implementați planul de mai sus.';
 
   @override
@@ -3787,9 +3779,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Import de transfer de memorie?';
-
-  @override
-  String get importance => 'importanță';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4339,10 +4328,6 @@ class AppL10nRo extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Token de acces cu viață lungă';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Reamintire pe termen lung, fapte structurate și grafic de cunoștințe.';
 
   @override
   String get lookedAtTheScreen => 'M-am uitat la ecran';
@@ -5169,9 +5154,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Nu au fost înregistrate pași pentru această cursă.';
-
-  @override
-  String get noSummaryAvailable => 'Nu este disponibil un rezumat.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8926,9 +8908,6 @@ class AppL10nRo extends AppL10n {
       'Agentul poate folosi această abilitate.';
 
   @override
-  String get allSelected => 'Toate Selectate';
-
-  @override
   String get addCoreMemoryEntry => 'Adăugați o intrare de memorie de bază';
 
   @override
@@ -10000,10 +9979,6 @@ class AppL10nRo extends AppL10n {
       'Descrierea imaginilor și a capturilor de ecran.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Cele mai menționate entități ale tale, colorate după cluster. Liniile conectează entități care apar în aceleași amintiri. Atingeți unul pentru a vedea legăturile și amintirile sale; trageți pentru a deplasa, ciupiți sau Ctrl/⌘-defilați pentru a mări.';
-
-  @override
   String get linkedEntities => 'Entități legate';
 
   @override
@@ -10048,7 +10023,34 @@ class AppL10nRo extends AppL10n {
   String get zoomOut => 'Micșorați';
 
   @override
-  String get searchEntities => 'Găsiți o entitate';
+  String get tiltView => 'Înclinați vederea';
+
+  @override
+  String get memoryCategoryIdentity => 'Despre dvs.';
+
+  @override
+  String get memoryCategoryPreferences => 'Preferințe';
+
+  @override
+  String get memoryCategoryContacts => 'Contacte';
+
+  @override
+  String get memoryCategoryProjects => 'Proiecte';
+
+  @override
+  String get memoryCategoryTasks => 'Sarcini';
+
+  @override
+  String get memoryCategoryEvents => 'Evenimente';
+
+  @override
+  String get memoryCategoryEpisodic => 'Momente';
+
+  @override
+  String get memoryCategoryProcedural => 'Cunoștințe practice';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Asistent';
 
   @override
   String get incomingCall => 'Apel primit';
@@ -11648,18 +11650,6 @@ class AppL10nRo extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Încă nicio amintire. Cere-i acestui agent în chat să rețină ceva sau adaugă aici o amintire. Amintirile aparțin agentului selectat.';
-
-  @override
-  String get uxMemoryFacts => 'Fapte';
-
-  @override
-  String get uxMemoryEntities => 'Entități';
-
-  @override
-  String get uxMemoryReflections => 'Reflecții';
-
-  @override
-  String get uxMemoryDocuments => 'Documente';
 
   @override
   String get uxOpenChat => 'Deschide chatul';

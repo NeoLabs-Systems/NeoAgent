@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Pieejams darbvirsmas lietotnē MacOS, Windows un Linux",
   "availableToTheAgent": "Pieejams aģentam",
   "averageAllTime": "Vidēji, visu laiku",
-  "avgImp": "Vid. sean.",
   "avgRunArg1Tokens": "Vid./skrējiens: {arg1} marķieri",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Īstenojiet iepriekš minēto plānu.",
   "implementThisPlan": "Īstenojiet šo plānu",
   "implicitTls": "Netiešs TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Importēt no datora",
   "importMemoryTransfer": "Vai importēt atmiņas pārsūtīšanu?",
-  "importance": "Svarīgums",
   "importedArg1Memories": "Importētas {arg1} atmiņas, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Žurnāli nokopēti.",
   "logsOnThisComputer": "Reģistrējas šajā datorā",
   "longLivedAccessToken": "Ilgmūžīgs piekļuves marķieris",
-  "longTermRecallStructuredFactsAnd": "Ilgtermiņa atsaukšana, strukturēti fakti un zināšanu grafiks.",
   "lookedAtTheScreen": "Paskatījās uz ekrānu",
   "lookingOnThisComputerAndYour": "Notiek šī datora un vietējā tīkla skatīšanās...",
   "looksAheadAtTomorrowSMeetings": "Skatās uz rītdienas sanāksmēm, tāpēc nekas jūs nepārsteidz.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Vēl nav sesiju",
   "noSkillsMatchTheseFilters": "Neviena prasme neatbilst šiem filtriem.",
   "noStepsWereRecordedForThis": "Šim skrējienam netika reģistrēts neviens solis.",
-  "noSummaryAvailable": "Nav pieejams kopsavilkums.",
   "noToolMatchesArg1": "Neviens rīks neatbilst \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Noklusējuma modelis",
   "openingScanner": "Notiek skenera atvēršana...",
   "theAgentCanUseThisSkill": "Aģents var izmantot šo prasmi.",
-  "allSelected": "Visi atlasīti",
   "addCoreMemoryEntry": "Pievienojiet galvenās atmiņas ierakstu",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI izveidotās un nenoteiktās rutīnas izmanto pašreizējo noklusējuma iestatījumu.",
   "commitTheActiveLiveCapture": "Veiciet aktīvo tiešraides uzņemšanu",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Noteikšana, ko atcerēties pēc katras tērzēšanas.",
   "settingsTaskModelVision": "Redze",
   "settingsTaskModelVisionDescription": "Attēlu un ekrānuzņēmumu aprakstīšana.",
-  "knowledgeGraphHint": "Jūsu visbiežāk pieminētās entītijas, kas iekrāsotas pēc kopas. Līnijas savieno entītijas, kas parādās tajās pašās atmiņās. Pieskarieties vienam, lai redzētu tās saites un atmiņas; velciet, lai panoramētu, savelciet vai Ctrl/⌘ - ritiniet, lai tuvinātu.",
   "linkedEntities": "Saistītās entītijas",
   "noLinkedEntities": "Vēl nav saistīts ar citām entītijām.",
   "mentionsArg1": "{arg1} min",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Atvērt pilnekrāna režīmu",
   "zoomIn": "Pietuvināt",
   "zoomOut": "Tālināt",
-  "searchEntities": "Atrodiet entītiju",
+  "tiltView": "Sasvērt skatu",
+  "memoryCategoryIdentity": "Par jums",
+  "memoryCategoryPreferences": "Preferences",
+  "memoryCategoryContacts": "Kontakti",
+  "memoryCategoryProjects": "Projekti",
+  "memoryCategoryTasks": "Uzdevumi",
+  "memoryCategoryEvents": "Notikumi",
+  "memoryCategoryEpisodic": "Mirkļi",
+  "memoryCategoryProcedural": "Zinātība",
+  "memoryCategoryAssistantSelf": "Asistents",
   "incomingCall": "Ienākošais zvans",
   "answerCall": "Atbilde",
   "callMeLater": "Zvaniet man vēlāk",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Konfigurācija",
   "uxAdminAnalytics": "Analītika",
   "uxMemoryEmptyHint": "Atmiņu vēl nav. Palūdziet aģentam tērzēšanā kaut ko atcerēties vai pievienojiet atmiņu šeit. Atmiņas pieder atlasītajam aģentam.",
-  "uxMemoryFacts": "Fakti",
-  "uxMemoryEntities": "Entītijas",
-  "uxMemoryReflections": "Pārdomas",
-  "uxMemoryDocuments": "Dokumenti",
   "uxOpenChat": "Atvērt tērzēšanu",
   "uxModelSkipHint": "Vispirms varat paskatīties apkārt, taču tērzēšanai un rutīnām, lai tās darbotos, vajadzīgs modelis.",
   "taskDeliverySharedTitle": "Koplietotie konti sasniedz tikai jūs",

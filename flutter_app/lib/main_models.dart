@@ -3694,86 +3694,38 @@ class SkillDocument {
 class MemoryOverview {
   const MemoryOverview({
     this.assistantBehaviorNotes = '',
-    this.dailyLogs = const <String>[],
-    this.apiKeys = const <String, String>{},
     this.coreEntries = const <String, dynamic>{},
     this.stats = const MemoryStats(),
-    this.recentKnowledgeChanges = const <KnowledgeChangeItem>[],
   });
 
   factory MemoryOverview.fromJson(Map<dynamic, dynamic> json) {
-    final apiKeysRaw = json['apiKeys'];
     final coreRaw = json['coreMemory'];
     return MemoryOverview(
       assistantBehaviorNotes: json['assistantBehaviorNotes']?.toString() ?? '',
-      dailyLogs: _jsonStringList(json['dailyLogs'], fallbackToMapValues: true),
-      apiKeys: apiKeysRaw is Map
-          ? Map<String, String>.from(
-              apiKeysRaw.map(
-                (key, value) =>
-                    MapEntry(key.toString(), value?.toString() ?? ''),
-              ),
-            )
-          : const <String, String>{},
       coreEntries: coreRaw is Map
           ? Map<String, dynamic>.from(coreRaw)
           : const <String, dynamic>{},
       stats: MemoryStats.fromJson(_jsonMap(json['stats'])),
-      recentKnowledgeChanges: _jsonMapList(
-        json['recentKnowledgeChanges'],
-      ).map(KnowledgeChangeItem.fromJson).toList(),
     );
   }
 
   final String assistantBehaviorNotes;
-  final List<String> dailyLogs;
-  final Map<String, String> apiKeys;
   final Map<String, dynamic> coreEntries;
   final MemoryStats stats;
-  final List<KnowledgeChangeItem> recentKnowledgeChanges;
-
-  int get behaviorNotesLength => assistantBehaviorNotes.length;
-  int get dailyLogCount => dailyLogs.length;
-  int get apiKeyCount => apiKeys.length;
-  int get coreCount => coreEntries.length;
 }
 
 class MemoryStats {
-  const MemoryStats({
-    this.total = 0,
-    this.active = 0,
-    this.archived = 0,
-    this.facts = 0,
-    this.entities = 0,
-    this.knowledgeViews = 0,
-    this.ingestionDocuments = 0,
-    this.averageImportance = 0,
-    this.averageConfidence = 0,
-  });
+  const MemoryStats({this.active = 0, this.entities = 0});
 
   factory MemoryStats.fromJson(Map<dynamic, dynamic> json) {
     return MemoryStats(
-      total: _asInt(json['total']),
       active: _asInt(json['active']),
-      archived: _asInt(json['archived']),
-      facts: _asInt(json['facts']),
       entities: _asInt(json['entities']),
-      knowledgeViews: _asInt(json['knowledgeViews']),
-      ingestionDocuments: _asInt(json['ingestionDocuments']),
-      averageImportance: _asDouble(json['averageImportance']),
-      averageConfidence: _asDouble(json['averageConfidence']),
     );
   }
 
-  final int total;
   final int active;
-  final int archived;
-  final int facts;
   final int entities;
-  final int knowledgeViews;
-  final int ingestionDocuments;
-  final double averageImportance;
-  final double averageConfidence;
 }
 
 class MemoryEntity {
@@ -3784,6 +3736,7 @@ class MemoryEntity {
     required this.kind,
     required this.mentionCount,
     this.lastSeenAt,
+    this.category = '',
   });
 
   factory MemoryEntity.fromJson(Map<dynamic, dynamic> json) {
@@ -3794,6 +3747,7 @@ class MemoryEntity {
       kind: json['kind']?.toString().ifEmpty('concept') ?? 'concept',
       mentionCount: _asInt(json['mentionCount']),
       lastSeenAt: _parseOptionalTimestamp(json['lastSeenAt']?.toString()),
+      category: json['category']?.toString() ?? '',
     );
   }
 
@@ -3803,6 +3757,9 @@ class MemoryEntity {
   final String kind;
   final int mentionCount;
   final DateTime? lastSeenAt;
+
+  /// The memory category that mentions it most; only the memory graph sends it.
+  final String category;
 }
 
 class MemoryGraphEdge {
@@ -3825,41 +3782,63 @@ class MemoryGraphEdge {
   final int weight;
 }
 
+/// A memory as the memory graph shows it.
+class MemoryGraphItem {
+  const MemoryGraphItem({
+    required this.id,
+    required this.category,
+    required this.content,
+    this.createdAt,
+    this.entityIds = const <String>[],
+  });
+
+  factory MemoryGraphItem.fromJson(Map<dynamic, dynamic> json) {
+    return MemoryGraphItem(
+      id: json['id']?.toString() ?? '',
+      category: json['category']?.toString() ?? '',
+      content: json['content']?.toString() ?? '',
+      createdAt: _parseOptionalTimestamp(json['createdAt']?.toString()),
+      entityIds: _jsonStringList(json['entityIds']),
+    );
+  }
+
+  final String id;
+  final String category;
+  final String content;
+  final DateTime? createdAt;
+  final List<String> entityIds;
+}
+
 class MemoryGraph {
   const MemoryGraph({
     this.nodes = const <MemoryEntity>[],
     this.edges = const <MemoryGraphEdge>[],
+    this.memories = const <MemoryGraphItem>[],
+    this.memoryCounts = const <String, int>{},
   });
 
   factory MemoryGraph.fromJson(Map<dynamic, dynamic> json) {
     return MemoryGraph(
       nodes: _jsonMapList(json['nodes']).map(MemoryEntity.fromJson).toList(),
       edges: _jsonMapList(json['edges']).map(MemoryGraphEdge.fromJson).toList(),
+      memories: _jsonMapList(
+        json['memories'],
+      ).map(MemoryGraphItem.fromJson).toList(),
+      memoryCounts: <String, int>{
+        for (final entry in _jsonMap(json['memoryCounts']).entries)
+          entry.key.toString(): _asInt(entry.value),
+      },
     );
   }
 
   final List<MemoryEntity> nodes;
   final List<MemoryGraphEdge> edges;
-}
 
-class KnowledgeChangeItem {
-  const KnowledgeChangeItem({
-    required this.title,
-    required this.kind,
-    required this.summary,
-  });
+  /// The newest memories of each category, newest first.
+  final List<MemoryGraphItem> memories;
 
-  factory KnowledgeChangeItem.fromJson(Map<dynamic, dynamic> json) {
-    return KnowledgeChangeItem(
-      title: json['title']?.toString().ifEmpty('Change') ?? 'Change',
-      kind: json['kind']?.toString().ifEmpty('change') ?? 'change',
-      summary: json['summary']?.toString() ?? '',
-    );
-  }
-
-  final String title;
-  final String kind;
-  final String summary;
+  /// Every live memory, counted by category.
+  final Map<String, int> memoryCounts;
 }
 
 class MemoryItem {
@@ -3867,67 +3846,24 @@ class MemoryItem {
     required this.id,
     required this.content,
     required this.category,
-    required this.importance,
     required this.createdAt,
-    this.summary = '',
-    this.confidence = 0.7,
-    this.entities = const <MemoryEntity>[],
-    this.score,
   });
 
   factory MemoryItem.fromJson(Map<dynamic, dynamic> json) {
     return MemoryItem(
       id: json['id']?.toString() ?? '',
       content: json['content']?.toString() ?? '',
-      summary: json['summary']?.toString() ?? '',
       category: json['category']?.toString().ifEmpty('memory') ?? 'memory',
-      importance: _asInt(json['importance']),
-      confidence: _asDouble(json['confidence'], fallback: 0.7),
       createdAt: _parseTimestamp(json['created_at']?.toString()),
-      entities: _jsonMapList(
-        json['entities'],
-      ).map(MemoryEntity.fromJson).toList(),
-      score: (() {
-        final raw = json['score'];
-        if (raw == null) return null;
-        if (raw is num) return raw.toDouble();
-        return double.tryParse(raw.toString());
-      })(),
     );
   }
 
   final String id;
   final String content;
-  final String summary;
   final String category;
-  final int importance;
-  final double confidence;
   final DateTime createdAt;
-  final List<MemoryEntity> entities;
-  final double? score;
 
   String get createdAtLabel => _formatTimestamp(createdAt);
-  int get confidencePercent => (confidence * 100).round().clamp(0, 100);
-}
-
-class ConversationItem {
-  const ConversationItem({required this.title, required this.preview});
-
-  factory ConversationItem.fromJson(Map<dynamic, dynamic> json) {
-    final raw =
-        json['summary']?.toString().ifEmpty(
-          json['content']?.toString() ?? '',
-        ) ??
-        '';
-    return ConversationItem(
-      title:
-          json['title']?.toString().ifEmpty(appStrings.conversation) ?? appStrings.conversation,
-      preview: raw.ifEmpty(appStrings.noSummaryAvailable),
-    );
-  }
-
-  final String title;
-  final String preview;
 }
 
 /// One of the things that start a routine.

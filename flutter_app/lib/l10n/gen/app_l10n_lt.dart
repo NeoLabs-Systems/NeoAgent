@@ -1651,9 +1651,6 @@ class AppL10nLt extends AppL10n {
   String get averageAllTime => 'Vidutiniškai, visą laiką';
 
   @override
-  String get avgImp => 'Vid. parod.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Vid. / paleidimas: $arg1 žetonai';
   }
@@ -3758,11 +3755,6 @@ class AppL10nLt extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Įgyvendinkite aukščiau pateiktą planą.';
 
   @override
@@ -3784,9 +3776,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Importuoti atminties perdavimą?';
-
-  @override
-  String get importance => 'Svarba';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4335,10 +4324,6 @@ class AppL10nLt extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Ilgalaikis prieigos raktas';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Ilgalaikis prisiminimas, struktūrizuoti faktai ir žinių grafikas.';
 
   @override
   String get lookedAtTheScreen => 'Pažiūrėjo į ekraną';
@@ -5159,9 +5144,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Šiam bėgimui nebuvo įrašyti jokie žingsniai.';
-
-  @override
-  String get noSummaryAvailable => 'Santrauka nepasiekiama.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8910,9 +8892,6 @@ class AppL10nLt extends AppL10n {
   String get theAgentCanUseThisSkill => 'Agentas gali panaudoti šį įgūdį.';
 
   @override
-  String get allSelected => 'Visi atrinkti';
-
-  @override
   String get addCoreMemoryEntry => 'Pridėti pagrindinės atminties įrašą';
 
   @override
@@ -9981,10 +9960,6 @@ class AppL10nLt extends AppL10n {
       'Vaizdų ir ekrano kopijų aprašymas.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Jūsų dažniausiai minimi subjektai, nuspalvinti pagal grupes. Linijos jungia objektus, kurie atsiranda tuose pačiuose prisiminimuose. Bakstelėkite vieną, kad pamatytumėte jo nuorodas ir prisiminimus; vilkite, kad pastumtumėte, suimkite arba Ctrl / ⌘ - slinkite, kad padidintumėte.';
-
-  @override
   String get linkedEntities => 'Susieti subjektai';
 
   @override
@@ -10029,7 +10004,34 @@ class AppL10nLt extends AppL10n {
   String get zoomOut => 'Nutolinti';
 
   @override
-  String get searchEntities => 'Raskite subjektą';
+  String get tiltView => 'Pakreipti vaizdą';
+
+  @override
+  String get memoryCategoryIdentity => 'Apie jus';
+
+  @override
+  String get memoryCategoryPreferences => 'Nuostatos';
+
+  @override
+  String get memoryCategoryContacts => 'Kontaktai';
+
+  @override
+  String get memoryCategoryProjects => 'Projektai';
+
+  @override
+  String get memoryCategoryTasks => 'Užduotys';
+
+  @override
+  String get memoryCategoryEvents => 'Įvykiai';
+
+  @override
+  String get memoryCategoryEpisodic => 'Akimirkos';
+
+  @override
+  String get memoryCategoryProcedural => 'Įgūdžiai';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Asistentas';
 
   @override
   String get incomingCall => 'Įeinantis skambutis';
@@ -11628,18 +11630,6 @@ class AppL10nLt extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Prisiminimų dar nėra. Paprašykite agento pokalbyje ką nors prisiminti arba pridėkite prisiminimą čia. Prisiminimai priklauso pasirinktam agentui.';
-
-  @override
-  String get uxMemoryFacts => 'Faktai';
-
-  @override
-  String get uxMemoryEntities => 'Objektai';
-
-  @override
-  String get uxMemoryReflections => 'Apmąstymai';
-
-  @override
-  String get uxMemoryDocuments => 'Dokumentai';
 
   @override
   String get uxOpenChat => 'Atidaryti pokalbį';

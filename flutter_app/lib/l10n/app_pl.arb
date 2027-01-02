@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Dostępne w aplikacji komputerowej dla systemów macOS, Windows i Linux",
   "availableToTheAgent": "Dostępne dla agenta",
   "averageAllTime": "Średnio, cały czas",
-  "avgImp": "Śr. wyśw.",
   "avgRunArg1Tokens": "Średnia/run: tokeny {arg1}",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Wdrażaj powyższy plan.",
   "implementThisPlan": "Wdrażaj ten plan",
   "implicitTls": "Niejawny TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Importuj z komputera",
   "importMemoryTransfer": "Zaimportować transfer pamięci?",
-  "importance": "Znaczenie",
   "importedArg1Memories": "Zaimportowane pamięci {arg1}, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Logi skopiowane.",
   "logsOnThisComputer": "Loguje się na tym komputerze",
   "longLivedAccessToken": "Długowieczny token dostępu",
-  "longTermRecallStructuredFactsAnd": "Przywołanie długoterminowe, ustrukturyzowane fakty i wykres wiedzy.",
   "lookedAtTheScreen": "Spojrzałem na ekran",
   "lookingOnThisComputerAndYour": "Patrząc na ten komputer i sieć lokalną…",
   "looksAheadAtTomorrowSMeetings": "Patrzy w przyszłość na jutrzejsze spotkania, więc nic Cię nie zaskoczy.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Nie ma jeszcze sesji",
   "noSkillsMatchTheseFilters": "Żadne umiejętności nie pasują do tych filtrów.",
   "noStepsWereRecordedForThis": "W tym biegu nie zarejestrowano żadnych kroków.",
-  "noSummaryAvailable": "Brak podsumowania.",
   "noToolMatchesArg1": "Żadne narzędzie nie pasuje do „{arg1}”.",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Domyślny model",
   "openingScanner": "Otwieram skaner...",
   "theAgentCanUseThisSkill": "Agent może skorzystać z tej umiejętności.",
-  "allSelected": "Wszystkie wybrane",
   "addCoreMemoryEntry": "Dodaj wpis pamięci rdzeniowej",
   "aiCreatedAndUnspecifiedTasksUseThe": "Automatyzacje utworzone przez sztuczną inteligencję i nieokreślone korzystają z bieżących ustawień domyślnych.",
   "commitTheActiveLiveCapture": "Zatwierdź aktywne przechwytywanie na żywo",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Wybieranie, co zapamiętać po każdym czacie.",
   "settingsTaskModelVision": "Rozpoznawanie obrazu",
   "settingsTaskModelVisionDescription": "Opisywanie obrazów i zrzutów ekranu.",
-  "knowledgeGraphHint": "Twoje najczęściej wymieniane byty, pokolorowane według klastrów. Linie łączą byty pojawiające się w tych samych wspomnieniach. Stuknij jeden, aby zobaczyć powiązane z nim łącza i wspomnienia; przeciągnij, aby przesunąć, zsuń palce lub Ctrl/⌘-przewiń, aby powiększyć.",
   "linkedEntities": "Powiązane podmioty",
   "noLinkedEntities": "Nie jest jeszcze powiązany z innymi podmiotami.",
   "mentionsArg1": "Wspomina {arg1}",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Otwórz pełny ekran",
   "zoomIn": "Powiększ",
   "zoomOut": "Pomniejsz",
-  "searchEntities": "Znajdź podmiot",
+  "tiltView": "Pochyl widok",
+  "memoryCategoryIdentity": "O Tobie",
+  "memoryCategoryPreferences": "Preferencje",
+  "memoryCategoryContacts": "Kontakty",
+  "memoryCategoryProjects": "Projekty",
+  "memoryCategoryTasks": "Zadania",
+  "memoryCategoryEvents": "Wydarzenia",
+  "memoryCategoryEpisodic": "Chwile",
+  "memoryCategoryProcedural": "Umiejętności",
+  "memoryCategoryAssistantSelf": "Asystent",
   "incomingCall": "Połączenie przychodzące",
   "answerCall": "Odpowiedź",
   "callMeLater": "Zadzwoń do mnie później",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Konfiguracja",
   "uxAdminAnalytics": "Analityka",
   "uxMemoryEmptyHint": "Brak wspomnień. Poproś tego agenta na czacie, aby coś zapamiętał, lub dodaj wspomnienie tutaj. Wspomnienia należą do wybranego agenta.",
-  "uxMemoryFacts": "Fakty",
-  "uxMemoryEntities": "Encje",
-  "uxMemoryReflections": "Refleksje",
-  "uxMemoryDocuments": "Dokumenty",
   "uxOpenChat": "Otwórz czat",
   "uxModelSkipHint": "Możesz najpierw się rozejrzeć, ale czat i automatyzacje potrzebują modelu, aby działać.",
   "taskDeliverySharedTitle": "Konta udostępnione docierają tylko do Ciebie",

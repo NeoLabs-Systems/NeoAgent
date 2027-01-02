@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Ar fáil san aip deisce le haghaidh macOS, Windows agus Linux",
   "availableToTheAgent": "Ar fáil don ghníomhaire",
   "averageAllTime": "Meán, am ar fad",
-  "avgImp": "Meánlíon imp.",
   "avgRunArg1Tokens": "Meánlíon/rith: comharthaí {arg1}",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Cuir an plean thuas i bhfeidhm.",
   "implementThisPlan": "Cuir an plean seo i bhfeidhm",
   "implicitTls": "TLS intuigthe",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Íosluchtaigh allmhairiú ó ríomhaire",
   "importMemoryTransfer": "Iompórtáil aistriú cuimhne?",
-  "importance": "Tábhacht",
   "importedArg1Memories": "Cuimhní cinn {arg1} iompórtáilte, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Logchomhaid cóipeáilte.",
   "logsOnThisComputer": "Logs ar an ríomhaire seo",
   "longLivedAccessToken": "Comhartha Rochtana Fadsaoil",
-  "longTermRecallStructuredFactsAnd": "Athghairm fhadtéarmach, fíricí struchtúrtha, agus graf eolais.",
   "lookedAtTheScreen": "D'fhéach sé ar an scáileán",
   "lookingOnThisComputerAndYour": "Ag féachaint ar an ríomhaire seo agus ar do líonra áitiúil…",
   "looksAheadAtTomorrowSMeetings": "Féachann sé chun cinn ar chruinnithe an lae amárach ionas nach gcuirfidh aon rud iontas ort.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Níl seisiúin ar bith fós",
   "noSkillsMatchTheseFilters": "Níl aon scileanna ag teacht leis na scagairí seo.",
   "noStepsWereRecordedForThis": "Níor taifeadadh aon chéimeanna don rith seo.",
-  "noSummaryAvailable": "Níl achoimre ar fáil.",
   "noToolMatchesArg1": "Ní thagann aon uirlis le \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Múnla réamhshocraithe",
   "openingScanner": "Scanóir á oscailt...",
   "theAgentCanUseThisSkill": "Is féidir leis an ngníomhaire an scil seo a úsáid.",
-  "allSelected": "Gach Roghnaithe",
   "addCoreMemoryEntry": "Cuir Iontráil Chroí-Chuimhne leis",
   "aiCreatedAndUnspecifiedTasksUseThe": "Úsáideann gnáthaimh AI-chruthaithe agus neamhshonraithe an réamhshocrú reatha.",
   "commitTheActiveLiveCapture": "Tiomantas an ghabháil beo gníomhach",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "An méid le cuimhneamh a dhriogadh tar éis gach comhrá.",
   "settingsTaskModelVision": "Fís",
   "settingsTaskModelVisionDescription": "Cur síos ar íomhánna agus ar ghabhálacha scáileáin.",
-  "knowledgeGraphHint": "Na heintitis is mó a luaitear, daite de réir braisle. Ceanglaíonn línte aonáin atá le feiceáil sna cuimhní cinn céanna. Tapáil ceann amháin chun a naisc agus a chuimhní cinn a fheiceáil; tarraing go pan, pinch nó Ctrl/⌘-scrollaigh chun zúmáil.",
   "linkedEntities": "Aonáin nasctha",
   "noLinkedEntities": "Níl sé nasctha le haonáin eile fós.",
   "mentionsArg1": "Luann {arg1}",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Oscail scáileán iomlán",
   "zoomIn": "Súmáil isteach",
   "zoomOut": "Súmáil amach",
-  "searchEntities": "Faigh eintiteas",
+  "tiltView": "Claon an t-amharc",
+  "memoryCategoryIdentity": "Fútsa",
+  "memoryCategoryPreferences": "Sainroghanna",
+  "memoryCategoryContacts": "Teagmhálaithe",
+  "memoryCategoryProjects": "Tionscadail",
+  "memoryCategoryTasks": "Tascanna",
+  "memoryCategoryEvents": "Imeachtaí",
+  "memoryCategoryEpisodic": "Nóiméid",
+  "memoryCategoryProcedural": "Saineolas",
+  "memoryCategoryAssistantSelf": "Cúntóir",
   "incomingCall": "Glao isteach",
   "answerCall": "Freagra",
   "callMeLater": "Glaoigh orm níos déanaí",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Cumraíocht",
   "uxAdminAnalytics": "Anailísíocht",
   "uxMemoryEmptyHint": "Níl aon chuimhní ann fós. Iarr ar an ngníomhaire seo rud éigin a mheabhrú sa chomhrá, nó cuir cuimhne leis anseo. Baineann cuimhní leis an ngníomhaire roghnaithe.",
-  "uxMemoryFacts": "Fíricí",
-  "uxMemoryEntities": "Eintitis",
-  "uxMemoryReflections": "Machnaimh",
-  "uxMemoryDocuments": "Cáipéisí",
   "uxOpenChat": "Oscail an comhrá",
   "uxModelSkipHint": "Is féidir leat féachaint thart ar dtús, ach teastaíonn múnla ó chomhrá agus ó ghnáthaimh sula bhféadfaidh siad rith.",
   "taskDeliverySharedTitle": "Ní shroicheann cuntais chomhroinnte ach tusa",

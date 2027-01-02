@@ -4,7 +4,6 @@ import (
 	"context"
 	"database/sql"
 	"errors"
-	"fmt"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/memory/jsx"
 )
@@ -735,6 +734,13 @@ func (m *Manager) DeleteMemories(ctx context.Context, ids []string, userID int64
 		if err != nil {
 			return err
 		}
+		// Views quote memories, not all of them saying which. They are rebuilt
+		// with the next ingestion.
+		if _, err := q.ExecContext(ctx,
+			`DELETE FROM materialized_knowledge_views WHERE (user_id, agent_id) IN (
+             SELECT user_id, agent_id FROM memories WHERE id IN (`+placeholders(len(owned))+`))`, anySlice(owned)...); err != nil {
+			return err
+		}
 		for _, id := range owned {
 			if err := m.deleteMemoryIndex(ctx, q, id, false); err != nil {
 				return err
@@ -769,86 +775,29 @@ func (m *Manager) ArchiveMemories(ctx context.Context, ids []string, archived bo
 	if len(unique) == 0 {
 		return 0, nil
 	}
-	if archived {
-		for _, id := range unique {
-			_, _ = m.db.W.ExecContext(ctx, `DELETE FROM memories_fts WHERE memory_id = ?`, id)
-		}
+	scope, args := `id IN (`+placeholders(len(unique))+`)`, anySlice(unique)
+	if userID != 0 {
+		scope += ` AND user_id = ?`
+		args = append(args, userID)
 	}
+	// Full-text search holds live memories only. It is optional: a failure here
+	// is not an error.
 	flag := 0
 	if archived {
 		flag = 1
+		_, _ = m.db.W.ExecContext(ctx, `DELETE FROM memories_fts WHERE memory_id IN (SELECT id FROM memories WHERE `+scope+`)`, args...)
+	} else {
+		_, _ = m.db.W.ExecContext(ctx,
+			`INSERT INTO memories_fts (memory_id, user_id, agent_id, content, category, entities)
+           SELECT id, user_id, agent_id, content, category, COALESCE((
+             SELECT group_concat(e.name || ' ' || e.kind, ' ') FROM memory_entity_mentions mem
+             JOIN memory_entities e ON e.id = mem.entity_id WHERE mem.memory_id = memories.id), '')
+           FROM memories WHERE archived = 1 AND `+scope, args...)
 	}
-	query := fmt.Sprintf(`UPDATE memories SET archived = ? WHERE id IN (%s)`, placeholders(len(unique)))
-	args := append([]any{flag}, anySlice(unique)...)
-	if userID != 0 {
-		query += ` AND user_id = ?`
-		args = append(args, userID)
-	}
-	res, err := m.db.W.ExecContext(ctx, query, args...)
+	res, err := m.db.W.ExecContext(ctx, `UPDATE memories SET archived = ? WHERE `+scope, append([]any{flag}, args...)...)
 	if err != nil {
 		return 0, err
 	}
 	n, _ := res.RowsAffected()
 	return n, nil
-}
-
-// ArchiveWeakOptions tune ArchiveWeakMemories.
-type ArchiveWeakOptions struct {
-	AgentID string
-	Limit   int
-	ArchiveOptions
-}
-
-// ArchiveWeakResult is what ArchiveWeakMemories did.
-type ArchiveWeakResult struct {
-	Scanned   int
-	Archived  int64
-	MemoryIDs []string
-}
-
-// ArchiveWeakMemories archives old, faded, unpinned memories.
-func (m *Manager) ArchiveWeakMemories(ctx context.Context, userID int64, o ArchiveWeakOptions) (ArchiveWeakResult, error) {
-	agentID, err := m.agentID(ctx, userID, o.AgentID)
-	if err != nil {
-		return ArchiveWeakResult{}, err
-	}
-	limit := o.Limit
-	if limit == 0 {
-		limit = 100
-	}
-	limit = max(1, min(limit, 500))
-	type weak struct {
-		id string
-		r  Retention
-	}
-	rows, err := collect(ctx, m.db.W, func(r rowScanner) (weak, error) {
-		var w weak
-		var cat, last, created, updated sql.NullString
-		var imp, archived, strength, pinned, stale sql.NullFloat64
-		err := r.Scan(&w.id, &cat, &imp, &archived, &strength, &last, &pinned, &stale, &created, &updated)
-		w.r = Retention{Pinned: pinned.Float64, Category: cat.String, Importance: imp.Float64, Archived: archived.Float64,
-			Strength: strength.Float64, StaleAfterDays: stale.Float64, LastAccessedAt: last.String,
-			UpdatedAt: updated.String, CreatedAt: created.String}
-		return w, err
-	}, `SELECT id, category, importance, archived, memory_strength, last_accessed_at,
-              pinned, stale_after_days, created_at, updated_at
-       FROM memories
-       WHERE user_id = ? AND agent_id = ? AND archived = 0
-       ORDER BY updated_at ASC
-       LIMIT ?`, userID, agentID, limit)
-	if err != nil {
-		return ArchiveWeakResult{}, err
-	}
-	opts := o.ArchiveOptions
-	if opts.NowMs == 0 {
-		opts.NowMs = m.nowMS()
-	}
-	var ids []string
-	for _, w := range rows {
-		if w.r.IsArchiveEligible(opts) {
-			ids = append(ids, w.id)
-		}
-	}
-	archived, err := m.ArchiveMemories(ctx, ids, true, userID)
-	return ArchiveWeakResult{Scanned: len(rows), Archived: archived, MemoryIDs: ids}, err
 }

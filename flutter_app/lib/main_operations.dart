@@ -599,11 +599,8 @@ class _MemoryPanelState extends State<MemoryPanel>
 
   List<MemoryItem> get _visibleMemories {
     final controller = widget.controller;
-    final base = controller.memoryRecallResults.isNotEmpty
-        ? controller.memoryRecallResults
-        : controller.memories;
-    if (_selectedEntity == null) return base;
-    return _entityMemories ?? const <MemoryItem>[];
+    if (_selectedEntity != null) return _entityMemories ?? const <MemoryItem>[];
+    return controller.memoryRecallResults ?? controller.memories;
   }
 
   List<String> get _selectedVisibleMemoryIds {
@@ -636,7 +633,7 @@ class _MemoryPanelState extends State<MemoryPanel>
   }
 
   Future<void> _runMemorySearch(NeoAgentController controller) async {
-    _clearMemorySelection();
+    _selectEntity(null);
     final query = _searchController.text.trim();
     if (query.isEmpty) {
       controller.clearMemorySearch();
@@ -647,7 +644,6 @@ class _MemoryPanelState extends State<MemoryPanel>
 
   void _resetMemorySearch(NeoAgentController controller) {
     _searchController.clear();
-    _clearMemorySelection();
     _selectEntity(null);
     controller.clearMemorySearch();
   }
@@ -724,20 +720,17 @@ class _MemoryPanelState extends State<MemoryPanel>
   @override
   Widget build(BuildContext context) {
     final controller = widget.controller;
-    final stats = controller.memoryOverview.stats;
     final memoriesToShow = _visibleMemories;
     final selectedIds = _selectedVisibleMemoryIds.toSet();
     final selectedCount = selectedIds.length;
     final allVisibleSelected =
         memoriesToShow.isNotEmpty &&
         memoriesToShow.every((m) => selectedIds.contains(m.id));
-    final showingSearchResults = controller.memoryRecallResults.isNotEmpty;
     return ListView(
       padding: _pagePadding(context),
       children: <Widget>[
         _PageTitle(
           title: appStrings.memory,
-          subtitle: appStrings.longTermRecallStructuredFactsAnd,
           trailing: Wrap(
             spacing: 10,
             runSpacing: 10,
@@ -756,68 +749,13 @@ class _MemoryPanelState extends State<MemoryPanel>
           ),
         ),
 
-        // --- Stats bar ---
-        _EntranceMotion(
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.all(18),
-              child: Row(
-                children: <Widget>[
-                  _MemoryConfidenceGauge(confidence: stats.averageConfidence),
-                  const SizedBox(width: 18),
-                  Expanded(
-                    child: Wrap(
-                      spacing: 10,
-                      runSpacing: 10,
-                      children: <Widget>[
-                        _MemoryStatChip(
-                          label: '${stats.active}',
-                          caption: appStrings.active,
-                          icon: Icons.memory_outlined,
-                        ),
-                        _MemoryStatChip(
-                          label: '${stats.facts}',
-                          caption: appStrings.uxMemoryFacts,
-                          icon: Icons.fact_check_outlined,
-                        ),
-                        _MemoryStatChip(
-                          label: '${stats.entities}',
-                          caption: appStrings.uxMemoryEntities,
-                          icon: Icons.hub_outlined,
-                        ),
-                        _MemoryStatChip(
-                          label: '${stats.knowledgeViews}',
-                          caption: appStrings.uxMemoryReflections,
-                          icon: Icons.auto_stories_outlined,
-                        ),
-                        _MemoryStatChip(
-                          label: '${stats.ingestionDocuments}',
-                          caption: appStrings.uxMemoryDocuments,
-                          icon: Icons.source_outlined,
-                        ),
-                        _MemoryStatChip(
-                          label: stats.averageImportance.toStringAsFixed(1),
-                          caption: appStrings.avgImp,
-                          icon: Icons.priority_high_outlined,
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-
-        const SizedBox(height: 16),
-
-        // --- Entity knowledge graph ---
-        if (stats.entities > 0) ...<Widget>[
+        // --- Memory map ---
+        if (controller.memoryOverview.stats.active > 0) ...<Widget>[
           _EntranceMotion(
             child: Card(
               child: Padding(
                 padding: const EdgeInsets.all(18),
-                child: _EntityGraphSection(
+                child: _MemoryMapSection(
                   controller: controller,
                   selectedEntity: _selectedEntity,
                   onEntitySelected: (entity) {
@@ -843,42 +781,30 @@ class _MemoryPanelState extends State<MemoryPanel>
                   indicatorColor: _accent,
                   indicatorSize: TabBarIndicatorSize.label,
                   dividerColor: _border,
+                  labelPadding: const EdgeInsets.symmetric(horizontal: 8),
                   labelStyle: const TextStyle(
                     fontWeight: FontWeight.w700,
                     fontSize: 13,
                     letterSpacing: 0.3,
                   ),
                   tabs: <Widget>[
-                    Tab(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Icon(Icons.psychology_outlined, size: 16),
-                          const SizedBox(width: 6),
-                          Text(appStrings.memories),
-                        ],
+                    for (final (icon, label) in <(IconData, String)>[
+                      (Icons.psychology_outlined, appStrings.memories),
+                      (Icons.push_pin_outlined, appStrings.core),
+                      (Icons.swap_horiz_outlined, appStrings.transfer),
+                    ])
+                      Tab(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Row(
+                            children: <Widget>[
+                              Icon(icon, size: 16),
+                              const SizedBox(width: 6),
+                              Text(label),
+                            ],
+                          ),
+                        ),
                       ),
-                    ),
-                    Tab(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Icon(Icons.push_pin_outlined, size: 16),
-                          const SizedBox(width: 6),
-                          Text(appStrings.core),
-                        ],
-                      ),
-                    ),
-                    Tab(
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: <Widget>[
-                          Icon(Icons.swap_horiz_outlined, size: 16),
-                          const SizedBox(width: 6),
-                          Text(appStrings.transfer),
-                        ],
-                      ),
-                    ),
                   ],
                 ),
                 AnimatedBuilder(
@@ -893,37 +819,52 @@ class _MemoryPanelState extends State<MemoryPanel>
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: <Widget>[
-                              Row(
+                              // The selection takes the place of the search, so
+                              // that no row moves under the pointer.
+                              Stack(
                                 children: <Widget>[
-                                  Expanded(
+                                  Visibility(
+                                    visible: selectedCount == 0,
+                                    maintainState: true,
+                                    maintainAnimation: true,
+                                    maintainSize: true,
                                     child: TextField(
                                       controller: _searchController,
+                                      textInputAction: TextInputAction.search,
                                       decoration: InputDecoration(
                                         labelText: appStrings.searchMemory,
-                                        prefixIcon: Icon(
+                                        prefixIcon: const Icon(
                                           Icons.search,
                                           size: 18,
                                         ),
+                                        suffixIcon:
+                                            controller.memoryRecallResults == null &&
+                                                _selectedEntity == null
+                                            ? null
+                                            : IconButton(
+                                                tooltip: appStrings.reset,
+                                                icon: const Icon(
+                                                  Icons.close,
+                                                  size: 18,
+                                                ),
+                                                onPressed: () =>
+                                                    _resetMemorySearch(controller),
+                                              ),
                                       ),
                                       onSubmitted: (_) =>
                                           _runMemorySearch(controller),
                                     ),
                                   ),
-                                  const SizedBox(width: 10),
-                                  FilledButton(
-                                    onPressed: () =>
-                                        _runMemorySearch(controller),
-                                    child: Text(appStrings.search),
-                                  ),
-                                  if (showingSearchResults ||
-                                      _selectedEntity != null) ...<Widget>[
-                                    const SizedBox(width: 10),
-                                    OutlinedButton(
-                                      onPressed: () =>
-                                          _resetMemorySearch(controller),
-                                      child: Text(appStrings.reset),
+                                  if (selectedCount > 0)
+                                    Positioned.fill(
+                                      child: _selectionBar(
+                                        controller,
+                                        count: selectedCount,
+                                        selectable: allVisibleSelected
+                                            ? null
+                                            : memoriesToShow,
+                                      ),
                                     ),
-                                  ],
                                 ],
                               ),
                               if (_selectedEntity != null) ...<Widget>[
@@ -938,96 +879,6 @@ class _MemoryPanelState extends State<MemoryPanel>
                                       icon: Icons.filter_alt_outlined,
                                       color: _accent,
                                     ),
-                                  ],
-                                ),
-                              ],
-                              if (memoriesToShow.isNotEmpty) ...<Widget>[
-                                const SizedBox(height: 12),
-                                Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  crossAxisAlignment: WrapCrossAlignment.center,
-                                  children: <Widget>[
-                                    OutlinedButton.icon(
-                                      onPressed:
-                                          allVisibleSelected ||
-                                              _bulkActionInFlight
-                                          ? null
-                                          : () => _selectAllVisibleMemories(
-                                              memoriesToShow,
-                                            ),
-                                      icon: Icon(
-                                        Icons.done_all_outlined,
-                                        size: 16,
-                                      ),
-                                      label: Text(
-                                        allVisibleSelected
-                                            ? appStrings.allSelected
-                                            : appStrings.selectAll2,
-                                      ),
-                                    ),
-                                    if (selectedCount > 0) ...<Widget>[
-                                      OutlinedButton.icon(
-                                        onPressed: _bulkActionInFlight
-                                            ? null
-                                            : _clearMemorySelection,
-                                        icon: Icon(
-                                          Icons.deselect_outlined,
-                                          size: 16,
-                                        ),
-                                        label: Text(appStrings.clear),
-                                      ),
-                                      FilledButton.icon(
-                                        onPressed: _bulkActionInFlight
-                                            ? null
-                                            : () => _runBulkMemoryAction(
-                                                title: appStrings
-                                                    .archiveSelectedMemories,
-                                                message: appStrings
-                                                    .archiveArg1Arg2(
-                                                      selectedCount,
-                                                      selectedCount == 1
-                                                          ? 'memory'
-                                                          : 'memories',
-                                                    ),
-                                                confirmLabel: 'Archive',
-                                                onConfirm:
-                                                    controller.archiveMemories,
-                                              ),
-                                        icon: Icon(
-                                          Icons.archive_outlined,
-                                          size: 16,
-                                        ),
-                                        label: Text(
-                                          appStrings.archiveArg1(selectedCount),
-                                        ),
-                                      ),
-                                      OutlinedButton.icon(
-                                        onPressed: _bulkActionInFlight
-                                            ? null
-                                            : () => _runBulkMemoryAction(
-                                                title: appStrings
-                                                    .deleteSelectedMemories,
-                                                message: appStrings
-                                                    .deleteArg1Arg2Permanently(
-                                                      selectedCount,
-                                                      selectedCount == 1
-                                                          ? 'memory'
-                                                          : 'memories',
-                                                    ),
-                                                confirmLabel: 'Delete',
-                                                onConfirm:
-                                                    controller.deleteMemories,
-                                              ),
-                                        icon: Icon(
-                                          Icons.delete_sweep_outlined,
-                                          size: 16,
-                                        ),
-                                        label: Text(
-                                          appStrings.deleteArg12(selectedCount),
-                                        ),
-                                      ),
-                                    ],
                                   ],
                                 ),
                               ],
@@ -1206,33 +1057,31 @@ class _MemoryPanelState extends State<MemoryPanel>
                                         ? null
                                         : () => _loadLlmPrompt(controller),
                                     icon: Icon(Icons.auto_awesome_outlined),
-                                    label: Text(
-                                      _llmPromptLoading
-                                          ? 'Generating...'
-                                          : appStrings.generatePrompt,
+                                    label: Text(appStrings.generatePrompt),
+                                  ),
+                                  if (_llmPromptController.text.isNotEmpty)
+                                    OutlinedButton.icon(
+                                      onPressed: _copyLlmPrompt,
+                                      icon: Icon(Icons.copy_all_outlined),
+                                      label: Text(appStrings.copyPrompt),
                                     ),
-                                  ),
-                                  OutlinedButton.icon(
-                                    onPressed:
-                                        _llmPromptController.text.trim().isEmpty
-                                        ? null
-                                        : _copyLlmPrompt,
-                                    icon: Icon(Icons.copy_all_outlined),
-                                    label: Text(appStrings.copyPrompt),
-                                  ),
                                 ],
                               ),
-                              const SizedBox(height: 12),
-                              TextField(
-                                controller: _llmPromptController,
-                                minLines: 4,
-                                maxLines: 8,
-                                readOnly: true,
-                                decoration: InputDecoration(
-                                  labelText:
-                                      appStrings.promptToPasteIntoAnotherAi,
+                              if (_llmPromptController
+                                  .text
+                                  .isNotEmpty) ...<Widget>[
+                                const SizedBox(height: 12),
+                                TextField(
+                                  controller: _llmPromptController,
+                                  minLines: 4,
+                                  maxLines: 8,
+                                  readOnly: true,
+                                  decoration: InputDecoration(
+                                    labelText:
+                                        appStrings.promptToPasteIntoAnotherAi,
+                                  ),
                                 ),
-                              ),
+                              ],
                               const SizedBox(height: 16),
                               SwitchListTile.adaptive(
                                 contentPadding: EdgeInsets.zero,
@@ -1276,9 +1125,7 @@ class _MemoryPanelState extends State<MemoryPanel>
                                     ? null
                                     : () => _importLlmMemories(controller),
                                 icon: Icon(Icons.file_download_outlined),
-                                label: Text(
-                                  _llmImporting ? 'Importing...' : 'Import',
-                                ),
+                                label: Text(appStrings.import),
                               ),
                             ],
                           ),
@@ -1295,12 +1142,69 @@ class _MemoryPanelState extends State<MemoryPanel>
     );
   }
 
+  /// What can be done with the selected memories. [selectable] are those that
+  /// "select all" would add to, null when there are none left.
+  Widget _selectionBar(
+    NeoAgentController controller, {
+    required int count,
+    required List<MemoryItem>? selectable,
+  }) {
+    final busy = _bulkActionInFlight;
+    final noun = count == 1 ? 'memory' : 'memories';
+    return Row(
+      children: <Widget>[
+        IconButton(
+          tooltip: appStrings.clear,
+          icon: const Icon(Icons.close, size: 18),
+          onPressed: busy ? null : _clearMemorySelection,
+        ),
+        Expanded(
+          child: Text(
+            appStrings.arg1Selected(count),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        if (selectable != null)
+          TextButton(
+            onPressed: busy
+                ? null
+                : () => _selectAllVisibleMemories(selectable),
+            child: Text(appStrings.selectAll2),
+          ),
+        IconButton(
+          tooltip: appStrings.archiveArg1(count),
+          icon: const Icon(Icons.archive_outlined, size: 18),
+          onPressed: busy
+              ? null
+              : () => _runBulkMemoryAction(
+                  title: appStrings.archiveSelectedMemories,
+                  message: appStrings.archiveArg1Arg2(count, noun),
+                  confirmLabel: appStrings.archiveArg1(count),
+                  onConfirm: controller.archiveMemories,
+                ),
+        ),
+        IconButton(
+          tooltip: appStrings.deleteArg12(count),
+          icon: const Icon(Icons.delete_sweep_outlined, size: 18),
+          onPressed: busy
+              ? null
+              : () => _runBulkMemoryAction(
+                  title: appStrings.deleteSelectedMemories,
+                  message: appStrings.deleteArg1Arg2Permanently(count, noun),
+                  confirmLabel: appStrings.deleteArg12(count),
+                  onConfirm: controller.deleteMemories,
+                ),
+        ),
+      ],
+    );
+  }
+
   Future<void> _openMemoryCreator(
     BuildContext context,
     NeoAgentController controller,
   ) async {
     final contentController = TextEditingController();
-    final importanceController = TextEditingController(text: '5');
     String category = 'episodic';
 
     await showDialog<void>(
@@ -1316,33 +1220,17 @@ class _MemoryPanelState extends State<MemoryPanel>
               children: <Widget>[
                 DropdownButtonFormField<String>(
                   initialValue: category,
-                  items: const <DropdownMenuItem<String>>[
-                    DropdownMenuItem(
-                      value: 'episodic',
-                      child: Text('episodic'),
-                    ),
-                    DropdownMenuItem(
-                      value: 'user_fact',
-                      child: Text('user_fact'),
-                    ),
-                    DropdownMenuItem(
-                      value: 'preference',
-                      child: Text('preference'),
-                    ),
-                    DropdownMenuItem(
-                      value: 'personality',
-                      child: Text('personality'),
-                    ),
+                  items: <DropdownMenuItem<String>>[
+                    for (final name in _memoryCategories.keys)
+                      DropdownMenuItem(
+                        value: name,
+                        child: Text(_memoryCategoryLabel(name)),
+                      ),
                   ],
                   decoration: InputDecoration(labelText: appStrings.category),
                   onChanged: (value) {
                     if (value != null) category = value;
                   },
-                ),
-                const SizedBox(height: 12),
-                TextField(
-                  controller: importanceController,
-                  decoration: InputDecoration(labelText: appStrings.importance),
                 ),
                 const SizedBox(height: 12),
                 TextField(
@@ -1375,8 +1263,6 @@ class _MemoryPanelState extends State<MemoryPanel>
                   await controller.createMemory(
                     content: content,
                     category: category,
-                    importance:
-                        int.tryParse(importanceController.text.trim()) ?? 5,
                   );
                 } catch (error) {
                   if (!context.mounted) return;
@@ -1470,217 +1356,6 @@ class _MemoryPanelState extends State<MemoryPanel>
   }
 }
 
-class _MemoryStatChip extends StatelessWidget {
-  const _MemoryStatChip({
-    required this.label,
-    required this.caption,
-    required this.icon,
-  });
-
-  final String label;
-  final String caption;
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return _PanelSurface(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      borderRadius: BorderRadius.circular(14),
-      fillColor: _bgSecondary.withValues(alpha: 0.7),
-      borderColor: _borderLight,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: <Widget>[
-          Icon(icon, size: 15, color: _accentAlt),
-          const SizedBox(width: 8),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: <Widget>[
-              Text(
-                label,
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 15,
-                  letterSpacing: -0.3,
-                  color: _textPrimary,
-                ),
-              ),
-              Text(
-                caption,
-                style: TextStyle(
-                  fontSize: 10,
-                  fontWeight: FontWeight.w600,
-                  color: _textSecondary,
-                  letterSpacing: 0.2,
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _MemoryConfidenceGauge extends StatefulWidget {
-  const _MemoryConfidenceGauge({required this.confidence});
-
-  final double confidence;
-
-  @override
-  State<_MemoryConfidenceGauge> createState() => _MemoryConfidenceGaugeState();
-}
-
-class _MemoryConfidenceGaugeState extends State<_MemoryConfidenceGauge>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _controller;
-  late Animation<double> _progress;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1200),
-    );
-    _progress = Tween<double>(
-      begin: 0,
-      end: widget.confidence,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
-    _controller.forward();
-  }
-
-  @override
-  void didUpdateWidget(_MemoryConfidenceGauge oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.confidence != widget.confidence) {
-      _progress = Tween<double>(begin: _progress.value, end: widget.confidence)
-          .animate(
-            CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-          );
-      _controller
-        ..reset()
-        ..forward();
-    }
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _progress,
-      builder: (context, child) {
-        final value = _progress.value;
-        final percent = (value * 100).round();
-        return SizedBox(
-          width: 64,
-          height: 64,
-          child: CustomPaint(
-            painter: _RadialGaugePainter(
-              progress: value,
-              trackColor: _border,
-              fillColor: _accent,
-              glowColor: _accentHover,
-            ),
-            child: Center(
-              child: Text(
-                '$percent%',
-                style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w800,
-                  color: _textPrimary,
-                  letterSpacing: -0.5,
-                ),
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-
-class _RadialGaugePainter extends CustomPainter {
-  const _RadialGaugePainter({
-    required this.progress,
-    required this.trackColor,
-    required this.fillColor,
-    required this.glowColor,
-  });
-
-  final double progress;
-  final Color trackColor;
-  final Color fillColor;
-  final Color glowColor;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-    final radius = size.width / 2 - 5;
-    const startAngle = -math.pi / 2;
-    const totalAngle = 2 * math.pi;
-    final sweepAngle = totalAngle * progress.clamp(0.0, 1.0);
-
-    final trackPaint = Paint()
-      ..color = trackColor
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 5
-      ..strokeCap = StrokeCap.round;
-    canvas.drawArc(
-      Rect.fromCircle(center: center, radius: radius),
-      startAngle,
-      totalAngle,
-      false,
-      trackPaint,
-    );
-
-    if (sweepAngle > 0) {
-      final glowPaint = Paint()
-        ..color = glowColor.withValues(alpha: 0.25)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 10
-        ..strokeCap = StrokeCap.round
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
-      canvas.drawArc(
-        Rect.fromCircle(center: center, radius: radius),
-        startAngle,
-        sweepAngle,
-        false,
-        glowPaint,
-      );
-
-      final fillPaint = Paint()
-        ..shader = SweepGradient(
-          startAngle: startAngle,
-          endAngle: startAngle + sweepAngle,
-          colors: <Color>[fillColor, glowColor],
-        ).createShader(Rect.fromCircle(center: center, radius: radius))
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 5
-        ..strokeCap = StrokeCap.round;
-      canvas.drawArc(
-        Rect.fromCircle(center: center, radius: radius),
-        startAngle,
-        sweepAngle,
-        false,
-        fillPaint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_RadialGaugePainter oldDelegate) =>
-      progress != oldDelegate.progress ||
-      trackColor != oldDelegate.trackColor ||
-      fillColor != oldDelegate.fillColor;
-}
-
 class _MemoryRow extends StatelessWidget {
   const _MemoryRow({
     required this.memory,
@@ -1729,63 +1404,34 @@ class _MemoryRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
+                      Text(memory.content),
+                      const SizedBox(height: 6),
                       Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: <Widget>[
-                          Expanded(
-                            child: Wrap(
-                              spacing: 8,
-                              runSpacing: 8,
-                              children: <Widget>[
-                                _MetaPill(
-                                  label: memory.category,
-                                  icon: Icons.label_outline,
-                                ),
-                                _MetaPill(
-                                  label: appStrings.impArg1(memory.importance),
-                                  icon: Icons.priority_high_outlined,
-                                ),
-                                _MetaPill(
-                                  label: '${memory.confidencePercent}%',
-                                  icon: Icons.verified_outlined,
-                                ),
-                              ],
+                          // The color the category has on the map.
+                          Icon(
+                            Icons.circle,
+                            size: 8,
+                            color: _memoryCategoryColor(memory.category),
+                          ),
+                          const SizedBox(width: 6),
+                          Flexible(
+                            child: Text(
+                              '${_memoryCategoryLabel(memory.category)} · ${memory.createdAtLabel}',
+                              style: TextStyle(fontSize: 11, color: _textMuted),
                             ),
                           ),
-                          if (onDelete != null)
-                            IconButton(
-                              onPressed: onDelete,
-                              tooltip: appStrings.delete,
-                              icon: Icon(Icons.delete_outline, size: 18),
-                            ),
                         ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(memory.content),
-                      if (memory.entities.isNotEmpty) ...<Widget>[
-                        const SizedBox(height: 6),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: memory.entities
-                              .take(5)
-                              .map(
-                                (e) => _MetaPill(
-                                  label: e.name,
-                                  icon: Icons.hub_outlined,
-                                ),
-                              )
-                              .toList(),
-                        ),
-                      ],
-                      const SizedBox(height: 6),
-                      Text(
-                        memory.createdAtLabel,
-                        style: TextStyle(fontSize: 11, color: _textMuted),
                       ),
                     ],
                   ),
                 ),
+                if (onDelete != null)
+                  IconButton(
+                    onPressed: onDelete,
+                    tooltip: appStrings.delete,
+                    icon: Icon(Icons.delete_outline, size: 18),
+                  ),
               ],
             ),
           ),

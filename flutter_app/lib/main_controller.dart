@@ -371,8 +371,8 @@ class NeoAgentController extends ChangeNotifier {
       const <OfficialIntegrationItem>[];
   MemoryOverview memoryOverview = const MemoryOverview();
   List<MemoryItem> memories = const <MemoryItem>[];
-  List<MemoryItem> memoryRecallResults = const <MemoryItem>[];
-  List<ConversationItem> memoryConversations = const <ConversationItem>[];
+  /// What the last memory search found; null when none is shown.
+  List<MemoryItem>? memoryRecallResults;
   List<TaskItem> taskItems = const <TaskItem>[];
   List<McpServerItem> mcpServers = const <McpServerItem>[];
 
@@ -2058,8 +2058,7 @@ class NeoAgentController extends ChangeNotifier {
     setupOpenSections = const <String>[];
     memoryOverview = const MemoryOverview();
     memories = const <MemoryItem>[];
-    memoryRecallResults = const <MemoryItem>[];
-    memoryConversations = const <ConversationItem>[];
+    memoryRecallResults = null;
     taskItems = const <TaskItem>[];
     taskBlocks = TaskBlocks.empty;
     _taskBlocksFor = null;
@@ -2481,8 +2480,7 @@ class NeoAgentController extends ChangeNotifier {
     officialIntegrations = const <OfficialIntegrationItem>[];
     memoryOverview = const MemoryOverview();
     memories = const <MemoryItem>[];
-    memoryRecallResults = const <MemoryItem>[];
-    memoryConversations = const <ConversationItem>[];
+    memoryRecallResults = null;
     _runDetailsCache.clear();
     notifyListeners();
     await refresh();
@@ -3223,11 +3221,6 @@ class NeoAgentController extends ChangeNotifier {
         _backendClient.fetchMemories(backendUrl, agentId: agentId),
         const <Map<String, dynamic>>[],
       );
-      final conversationsFuture = _softRefreshLoad<List<Map<String, dynamic>>>(
-        'memory_conversations',
-        _backendClient.fetchConversations(backendUrl, agentId: agentId),
-        const <Map<String, dynamic>>[],
-      );
       final tasksFuture = _softRefreshLoad<List<Map<String, dynamic>>>(
         'tasks',
         _backendClient.fetchTasks(backendUrl, agentId: agentId),
@@ -3292,7 +3285,6 @@ class NeoAgentController extends ChangeNotifier {
       final skillsResponse = await skillsFuture;
       final memoryResponse = await memoryFuture;
       final memoriesResponse = await memoriesFuture;
-      final conversationsResponse = await conversationsFuture;
       final tasksResponse = await tasksFuture;
       final mcpResponse = await mcpFuture;
       final computerResponse = await computerFuture;
@@ -3354,11 +3346,6 @@ class NeoAgentController extends ChangeNotifier {
         'memories',
         memoriesResponse,
         MemoryItem.fromJson,
-      );
-      memoryConversations = _decodeModelList(
-        'memory_conversations',
-        conversationsResponse,
-        ConversationItem.fromJson,
       );
       taskItems = _decodeModelList('tasks', tasksResponse, TaskItem.fromJson);
       mcpServers = _decodeModelList(
@@ -3619,16 +3606,6 @@ class NeoAgentController extends ChangeNotifier {
     );
     if (authCycle != _authCycle || agentId != _scopedAgentId) return;
     memories = _decodeModelList('memories', items, MemoryItem.fromJson);
-    final conversations = await _backendClient.fetchConversations(
-      backendUrl,
-      agentId: agentId,
-    );
-    if (authCycle != _authCycle || agentId != _scopedAgentId) return;
-    memoryConversations = _decodeModelList(
-      'memory_conversations',
-      conversations,
-      ConversationItem.fromJson,
-    );
     notifyListeners();
   }
 
@@ -7880,16 +7857,14 @@ class NeoAgentController extends ChangeNotifier {
   Future<void> createMemory({
     required String content,
     required String category,
-    required int importance,
   }) async {
     await _backendClient.createMemory(
       backendUrl,
       content: content,
       category: category,
-      importance: importance,
       agentId: _scopedAgentId,
     );
-    memoryRecallResults = const <MemoryItem>[];
+    memoryRecallResults = null;
     await refreshMemory();
   }
 
@@ -7908,7 +7883,7 @@ class NeoAgentController extends ChangeNotifier {
       agentId: _scopedAgentId,
     );
     memoryRecallResults = memoryRecallResults
-        .where((memory) => !uniqueIds.contains(memory.id))
+        ?.where((memory) => !uniqueIds.contains(memory.id))
         .toList();
     await refreshMemory();
   }
@@ -7924,7 +7899,7 @@ class NeoAgentController extends ChangeNotifier {
       agentId: _scopedAgentId,
     );
     memoryRecallResults = memoryRecallResults
-        .where((memory) => !uniqueIds.contains(memory.id))
+        ?.where((memory) => !uniqueIds.contains(memory.id))
         .toList();
     await refreshMemory();
   }
@@ -7943,7 +7918,7 @@ class NeoAgentController extends ChangeNotifier {
   }
 
   void clearMemorySearch() {
-    memoryRecallResults = const <MemoryItem>[];
+    memoryRecallResults = null;
     notifyListeners();
   }
 

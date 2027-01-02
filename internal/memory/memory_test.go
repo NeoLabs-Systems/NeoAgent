@@ -118,3 +118,73 @@ func TestMemoryCRUDRecallAndCoreRoutes(t *testing.T) {
 		t.Fatalf("delete core status %d: %s", rec.Code, rec.Body.String())
 	}
 }
+
+// An archived memory leaves the search and comes back with everything it was
+// found by; no one else's memory is touched.
+func TestArchivedMemoryIsFoundAgainOnceRestored(t *testing.T) {
+	ctx := t.Context()
+	db, _, mm := newReplayStack(t, nil, nil, false)
+	agent, err := mm.agentID(ctx, 1, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.W.Exec(`INSERT INTO memories (id, user_id, agent_id, category, content) VALUES ('tea', 1, ?, 'preferences', 'Maya drinks green tea')`, agent); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := mm.upsertMemoryIntelligence(ctx, 1, agent, "tea", intelligenceInput{content: "Maya drinks green tea", category: "preferences"}); err != nil {
+		t.Fatal(err)
+	}
+	entry := func() (out string) {
+		t.Helper()
+		if err := db.R.QueryRow(`SELECT COALESCE(group_concat(content || '|' || category || '|' || entities), '') FROM memories_fts WHERE memories_fts MATCH 'tea'`).Scan(&out); err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	archive := func(archived bool, user int64) {
+		t.Helper()
+		if _, err := mm.ArchiveMemories(ctx, []string{"tea"}, archived, user); err != nil {
+			t.Fatal(err)
+		}
+	}
+	before := entry()
+	if !strings.Contains(before, "Maya") {
+		t.Fatalf("indexed as %q", before)
+	}
+	archive(true, 2)
+	if got := entry(); got != before {
+		t.Fatalf("another user's request changed the entry to %q", got)
+	}
+	archive(true, 1)
+	if got := entry(); got != "" {
+		t.Fatalf("archived, still found as %q", got)
+	}
+	archive(false, 1)
+	archive(false, 1)
+	if got := entry(); got != before {
+		t.Fatalf("restored as %q, was %q", got, before)
+	}
+}
+
+// Nothing keeps the text of a deleted memory.
+func TestDeletedMemoryLeavesNoText(t *testing.T) {
+	ctx := t.Context()
+	db, _, mm := newReplayStack(t, nil, nil, false)
+	agent, err := mm.agentID(ctx, 1, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := db.W.Exec(`INSERT INTO memories (id, user_id, agent_id, category, content) VALUES ('code', 1, ?, 'events', 'The garage code is 4711')`, agent); err != nil {
+		t.Fatal(err)
+	}
+	if views, err := mm.MaterializeKnowledgeViews(ctx, 1, ""); err != nil || len(views) == 0 {
+		t.Fatalf("%d views, %v", len(views), err)
+	}
+	if n, err := mm.DeleteMemories(ctx, []string{"code"}, 1); err != nil || n != 1 {
+		t.Fatalf("deleted %d, %v", n, err)
+	}
+	var left int
+	if err := db.R.QueryRow(`SELECT COUNT(*) FROM materialized_knowledge_views WHERE markdown_text LIKE '%4711%' OR summary LIKE '%4711%'`).Scan(&left); err != nil || left != 0 {
+		t.Fatalf("%d views still quote it, %v", left, err)
+	}
+}

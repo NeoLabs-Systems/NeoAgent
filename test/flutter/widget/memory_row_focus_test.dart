@@ -25,7 +25,6 @@ void main() {
         id: 'memory',
         content: memoryText,
         category: 'fact',
-        importance: 5,
         createdAt: DateTime.utc(2026, 12, 1),
       ),
     ];
@@ -54,9 +53,12 @@ void main() {
       await tester.pumpAndSettle();
     }
     expect(checkboxHasFocus(), isTrue);
+    final place = tester.getTopLeft(memory);
     await tester.sendKeyEvent(LogicalKeyboardKey.space);
     await tester.pumpAndSettle();
     expect(tester.widget<Checkbox>(checkbox).value, isTrue);
+    expect(find.text('1 selected'), findsOneWidget);
+    expect(tester.getTopLeft(memory), place);
 
     // Keep clicking the row title as a pointer convenience.
     await tester.tap(memory);

@@ -72,8 +72,7 @@ Open **Memory** in the app.
 | **Memories** | Search, add, select, archive, or delete permanently |
 | **Core** | Add, edit and delete core entries |
 | **Transfer** | Generate a prompt for another AI, then paste its answer to import memories |
-| **Inspect** | Open the **Retrieval Inspector** to see why memories match a query |
-| **Knowledge Graph** | Browse the most-mentioned entities and the memories that link them |
+| **Knowledge Graph** | See what the agent knows on one map, grouped by category: drag, zoom and tilt it, open a category, or follow a memory to the people and things in it |
 
 :::caution Deleting a conversation keeps its memories
 Memories extracted from a conversation stay after it is deleted, so remove both when erasing personal information.

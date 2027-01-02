@@ -1656,9 +1656,6 @@ class AppL10nEl extends AppL10n {
   String get averageAllTime => 'Μέσος όρος, όλων των εποχών';
 
   @override
-  String get avgImp => 'Μέσος απρ.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Μέσος όρος/τρέξιμο: $arg1 διακριτικά';
   }
@@ -3787,11 +3784,6 @@ class AppL10nEl extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Εφαρμόστε το παραπάνω σχέδιο.';
 
   @override
@@ -3813,9 +3805,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Εισαγωγή μεταφοράς μνήμης;';
-
-  @override
-  String get importance => 'Σημασία';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4367,10 +4356,6 @@ class AppL10nEl extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Διακριτικό πρόσβασης μακράς διαρκείας';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Μακροπρόθεσμη ανάκληση, δομημένα γεγονότα και γράφημα γνώσης.';
 
   @override
   String get lookedAtTheScreen => 'Κοίταξε την οθόνη';
@@ -5198,9 +5183,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Δεν καταγράφηκαν βήματα για αυτήν την εκτέλεση.';
-
-  @override
-  String get noSummaryAvailable => 'Δεν υπάρχει διαθέσιμη περίληψη.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8963,9 +8945,6 @@ class AppL10nEl extends AppL10n {
       'Ο πράκτορας μπορεί να χρησιμοποιήσει αυτήν την ικανότητα.';
 
   @override
-  String get allSelected => 'Όλα Επιλεγμένα';
-
-  @override
   String get addCoreMemoryEntry => 'Προσθήκη καταχώρησης βασικής μνήμης';
 
   @override
@@ -10043,10 +10022,6 @@ class AppL10nEl extends AppL10n {
       'Περιγραφή εικόνων και στιγμιότυπων οθόνης.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Οι οντότητες που αναφέρατε περισσότερο, χρωματισμένες ανά σύμπλεγμα. Οι γραμμές συνδέουν οντότητες που εμφανίζονται στις ίδιες μνήμες. Πατήστε ένα για να δείτε τους συνδέσμους και τις αναμνήσεις του. σύρετε για μετατόπιση, τσιμπήστε ή Ctrl/⌘-κύλιση για μεγέθυνση.';
-
-  @override
   String get linkedEntities => 'Συνδεδεμένες οντότητες';
 
   @override
@@ -10091,7 +10066,34 @@ class AppL10nEl extends AppL10n {
   String get zoomOut => 'Σμίκρυνση';
 
   @override
-  String get searchEntities => 'Βρείτε μια οντότητα';
+  String get tiltView => 'Κλίση προβολής';
+
+  @override
+  String get memoryCategoryIdentity => 'Για εσάς';
+
+  @override
+  String get memoryCategoryPreferences => 'Προτιμήσεις';
+
+  @override
+  String get memoryCategoryContacts => 'Επαφές';
+
+  @override
+  String get memoryCategoryProjects => 'Έργα';
+
+  @override
+  String get memoryCategoryTasks => 'Εργασίες';
+
+  @override
+  String get memoryCategoryEvents => 'Συμβάντα';
+
+  @override
+  String get memoryCategoryEpisodic => 'Στιγμές';
+
+  @override
+  String get memoryCategoryProcedural => 'Τεχνογνωσία';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Βοηθός';
 
   @override
   String get incomingCall => 'Εισερχόμενη κλήση';
@@ -11694,18 +11696,6 @@ class AppL10nEl extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Δεν υπάρχουν ακόμη αναμνήσεις. Ζητήστε από αυτόν τον πράκτορα στη συνομιλία να θυμηθεί κάτι ή προσθέστε μια ανάμνηση εδώ. Οι αναμνήσεις ανήκουν στον επιλεγμένο πράκτορα.';
-
-  @override
-  String get uxMemoryFacts => 'Γεγονότα';
-
-  @override
-  String get uxMemoryEntities => 'Οντότητες';
-
-  @override
-  String get uxMemoryReflections => 'Στοχασμοί';
-
-  @override
-  String get uxMemoryDocuments => 'Έγγραφα';
 
   @override
   String get uxOpenChat => 'Άνοιγμα συνομιλίας';

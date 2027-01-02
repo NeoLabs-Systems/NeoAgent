@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Elérhető az asztali alkalmazásban MacOS, Windows és Linux rendszerekhez",
   "availableToTheAgent": "Az ügynök rendelkezésére áll",
   "averageAllTime": "Átlagos, minden alkalommal",
-  "avgImp": "Átl. megj.",
   "avgRunArg1Tokens": "Átl./futás: {arg1} tokenek",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Hajtsa végre a fenti tervet.",
   "implementThisPlan": "Hajtsa végre ezt a tervet",
   "implicitTls": "Implicit TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Importálás számítógépről",
   "importMemoryTransfer": "Memóriaátvitel importálása?",
-  "importance": "Fontosság",
   "importedArg1Memories": "Importált {arg1} memóriák, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "A naplók másolva.",
   "logsOnThisComputer": "Naplózás ezen a számítógépen",
   "longLivedAccessToken": "Hosszú életű hozzáférési token",
-  "longTermRecallStructuredFactsAnd": "Hosszú távú visszaemlékezés, strukturált tények és tudásgrafikon.",
   "lookedAtTheScreen": "A képernyőre nézett",
   "lookingOnThisComputerAndYour": "Ezt a számítógépet és a helyi hálózatot nézi…",
   "looksAheadAtTomorrowSMeetings": "Előre tekint a holnapi találkozókra, így semmi sem lep meg.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Még nincsenek ülések",
   "noSkillsMatchTheseFilters": "Egyetlen képesség sem felel meg ezeknek a szűrőknek.",
   "noStepsWereRecordedForThis": "Ehhez a futtatáshoz nem rögzítettek lépéseket.",
-  "noSummaryAvailable": "Nem áll rendelkezésre összefoglaló.",
   "noToolMatchesArg1": "Egyetlen szerszám sem felel meg a \"{arg1}\"-nek.",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Alapértelmezett modell",
   "openingScanner": "Szkenner megnyitása...",
   "theAgentCanUseThisSkill": "Az ügynök használhatja ezt a képességet.",
-  "allSelected": "Minden kiválasztva",
   "addCoreMemoryEntry": "Adja hozzá az alapvető memóriabejegyzést",
   "aiCreatedAndUnspecifiedTasksUseThe": "A mesterséges intelligencia által létrehozott és nem meghatározott rutinok az aktuális alapértelmezett értékeket használják.",
   "commitTheActiveLiveCapture": "Végezze el az aktív élő rögzítést",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Annak kiszűrése, mit kell megjegyezni minden csevegés után.",
   "settingsTaskModelVision": "Látás",
   "settingsTaskModelVisionDescription": "Képek és képernyőképek leírása.",
-  "knowledgeGraphHint": "A legtöbbet emlegetett entitások, fürtök szerint színezve. A vonalak olyan entitásokat kötnek össze, amelyek ugyanazokban a memóriákban jelennek meg. Koppintson az egyikre a hivatkozások és emlékek megtekintéséhez; húzással pásztázhat, összecsípheti vagy Ctrl/⌘-görgessen a nagyításhoz.",
   "linkedEntities": "Kapcsolt entitások",
   "noLinkedEntities": "Még nem kapcsolódik más entitásokhoz.",
   "mentionsArg1": "{arg1} említi",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Teljes képernyő megnyitása",
   "zoomIn": "Nagyítás",
   "zoomOut": "Kicsinyítés",
-  "searchEntities": "Keressen egy entitást",
+  "tiltView": "Nézet megdöntése",
+  "memoryCategoryIdentity": "Önről",
+  "memoryCategoryPreferences": "Preferenciák",
+  "memoryCategoryContacts": "Névjegyek",
+  "memoryCategoryProjects": "Projektek",
+  "memoryCategoryTasks": "Feladatok",
+  "memoryCategoryEvents": "Események",
+  "memoryCategoryEpisodic": "Pillanatok",
+  "memoryCategoryProcedural": "Tudnivalók",
+  "memoryCategoryAssistantSelf": "Asszisztens",
   "incomingCall": "Bejövő hívás",
   "answerCall": "Válasz",
   "callMeLater": "Hívjon fel később",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Konfiguráció",
   "uxAdminAnalytics": "Elemzések",
   "uxMemoryEmptyHint": "Még nincsenek emlékek. Kérje meg az ügynököt, hogy jegyezzen meg valamit a csevegésben, vagy adjon hozzá itt egy emléket. Az emlékek a kiválasztott ügynökhöz tartoznak.",
-  "uxMemoryFacts": "Tények",
-  "uxMemoryEntities": "Entitások",
-  "uxMemoryReflections": "Elmélkedések",
-  "uxMemoryDocuments": "Dokumentumok",
   "uxOpenChat": "Csevegés megnyitása",
   "uxModelSkipHint": "Először körülnézhet, de a csevegéshez és a rutinokhoz modell kell a futásukhoz.",
   "taskDeliverySharedTitle": "A megosztott fiókok csak Önt érik el",

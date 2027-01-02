@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Dostupno u desktop aplikaciji za macOS, Windows i Linux",
   "availableToTheAgent": "Dostupno agentu",
   "averageAllTime": "Prosječno, za sva vremena",
-  "avgImp": "Prosj. pojavlj.",
   "avgRunArg1Tokens": "Prosjek/izvođenje: {arg1} tokena",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Provedite gornji plan.",
   "implementThisPlan": "Provedite ovaj plan",
   "implicitTls": "Implicit TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Uvoz s računala",
   "importMemoryTransfer": "Import memory transfer?",
-  "importance": "Importance",
   "importedArg1Memories": "Uvezene {arg1} memorije, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Dnevnici su kopirani.",
   "logsOnThisComputer": "Zapisi na ovom računalu",
   "longLivedAccessToken": "Dugotrajni pristupni token",
-  "longTermRecallStructuredFactsAnd": "Dugoročno sjećanje, strukturirane činjenice i grafikon znanja.",
   "lookedAtTheScreen": "Pogledao u ekran",
   "lookingOnThisComputerAndYour": "Gledajući ovo računalo i vašu lokalnu mrežu...",
   "looksAheadAtTomorrowSMeetings": "Gleda unaprijed na sutrašnje sastanke tako da vas ništa ne iznenadi.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Još nema sesija",
   "noSkillsMatchTheseFilters": "Nijedna vještina ne odgovara ovim filtrima.",
   "noStepsWereRecordedForThis": "Za ovo trčanje nisu zabilježeni koraci.",
-  "noSummaryAvailable": "Nema dostupnog sažetka.",
   "noToolMatchesArg1": "Nijedan alat ne odgovara \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Zadani model",
   "openingScanner": "Otvaranje skenera...",
   "theAgentCanUseThisSkill": "Agent može koristiti ovu vještinu.",
-  "allSelected": "Sve odabrano",
   "addCoreMemoryEntry": "Dodaj Core Memory Entry",
   "aiCreatedAndUnspecifiedTasksUseThe": "Rutine koje je stvorila umjetna inteligencija i neodređene rutine koriste trenutnu zadanu vrijednost.",
   "commitTheActiveLiveCapture": "Pokrenite aktivno snimanje uživo",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Izdvajanje onoga što treba zapamtiti nakon svakog razgovora.",
   "settingsTaskModelVision": "Vid",
   "settingsTaskModelVisionDescription": "Opisivanje slika i snimki zaslona.",
-  "knowledgeGraphHint": "Vaši najčešće spominjani entiteti, obojani klasterom. Linije povezuju entitete koji se pojavljuju u istim sjećanjima. Dodirnite jedan da biste vidjeli njegove veze i sjećanja; povucite za pomicanje, stisnite prste ili Ctrl/⌘ pomaknite se za zumiranje.",
   "linkedEntities": "Povezani entiteti",
   "noLinkedEntities": "Još nije povezan s drugim entitetima.",
   "mentionsArg1": "{arg1} spominje",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Otvori cijeli zaslon",
   "zoomIn": "Povećaj",
   "zoomOut": "Smanji",
-  "searchEntities": "Pronađite entitet",
+  "tiltView": "Nagni prikaz",
+  "memoryCategoryIdentity": "O vama",
+  "memoryCategoryPreferences": "Sklonosti",
+  "memoryCategoryContacts": "Kontakti",
+  "memoryCategoryProjects": "Projekti",
+  "memoryCategoryTasks": "Zadaci",
+  "memoryCategoryEvents": "Događaji",
+  "memoryCategoryEpisodic": "Trenuci",
+  "memoryCategoryProcedural": "Znanje",
+  "memoryCategoryAssistantSelf": "Asistent",
   "incomingCall": "Dolazni poziv",
   "answerCall": "odgovori",
   "callMeLater": "Nazovi me kasnije",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Konfiguracija",
   "uxAdminAnalytics": "Analitika",
   "uxMemoryEmptyHint": "Još nema sjećanja. Zamoli ovog agenta da nešto zapamti u chatu ili dodaj sjećanje ovdje. Sjećanja pripadaju odabranom agentu.",
-  "uxMemoryFacts": "Činjenice",
-  "uxMemoryEntities": "Entiteti",
-  "uxMemoryReflections": "Promišljanja",
-  "uxMemoryDocuments": "Dokumenti",
   "uxOpenChat": "Otvori chat",
   "uxModelSkipHint": "Možeš prvo istražiti, ali chat i rutine trebaju model da bi radili.",
   "taskDeliverySharedTitle": "Zajednički računi dopiru samo do tebe",

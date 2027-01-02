@@ -126,66 +126,6 @@ func (m *Manager) ListEntities(ctx context.Context, userID int64, f EntityFilter
 	return out, nil
 }
 
-// GraphEdge links two entities that live memories mention together.
-type GraphEdge struct {
-	Source string  `json:"source"`
-	Target string  `json:"target"`
-	Weight float64 `json:"weight"`
-}
-
-// EntityGraph is the entities with their co-occurrence links.
-type EntityGraph struct {
-	Nodes []Entity    `json:"nodes"`
-	Edges []GraphEdge `json:"edges"`
-}
-
-// EntityGraphOf returns the most mentioned entities plus co-occurrence edges
-// (two entities linked by the live memories that mention both), trimmed to
-// each node's strongest links so the graph stays readable.
-func (m *Manager) EntityGraphOf(ctx context.Context, userID int64, agentID string, limit int) (EntityGraph, error) {
-	if limit == 0 {
-		limit = 60
-	}
-	const linksPerNode = 6
-	nodes, err := m.ListEntities(ctx, userID, EntityFilter{AgentID: agentID, Limit: limit})
-	if err != nil {
-		return EntityGraph{}, err
-	}
-	if len(nodes) < 2 {
-		return EntityGraph{Nodes: nodes, Edges: []GraphEdge{}}, nil
-	}
-	ids := make([]string, len(nodes))
-	for i, n := range nodes {
-		ids[i] = n.ID
-	}
-	in := placeholders(len(ids))
-	pairs, err := collect(ctx, m.db.R, func(r rowScanner) (GraphEdge, error) {
-		var e GraphEdge
-		err := r.Scan(&e.Source, &e.Target, &e.Weight)
-		return e, err
-	}, `SELECT a.entity_id AS source, b.entity_id AS target, COUNT(*) AS weight
-       FROM memory_entity_mentions a
-       JOIN memory_entity_mentions b ON b.memory_id = a.memory_id AND a.entity_id < b.entity_id
-       JOIN memories m ON m.id = a.memory_id AND m.archived = 0
-       WHERE a.entity_id IN (`+in+`) AND b.entity_id IN (`+in+`)
-       GROUP BY a.entity_id, b.entity_id
-       ORDER BY weight DESC`, append(anySlice(ids), anySlice(ids)...)...)
-	if err != nil {
-		return EntityGraph{}, err
-	}
-	linkCounts := map[string]int{}
-	edges := []GraphEdge{}
-	for _, pair := range pairs {
-		if linkCounts[pair.Source] >= linksPerNode && linkCounts[pair.Target] >= linksPerNode {
-			continue
-		}
-		linkCounts[pair.Source]++
-		linkCounts[pair.Target]++
-		edges = append(edges, pair)
-	}
-	return EntityGraph{Nodes: nodes, Edges: edges}, nil
-}
-
 // ListEntityMemories lists the live memories that mention an entity.
 func (m *Manager) ListEntityMemories(ctx context.Context, userID int64, entityID, agentID string, limit int) ([]MemoryView, error) {
 	scoped, err := m.agentID(ctx, userID, agentID)

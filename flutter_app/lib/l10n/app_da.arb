@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "Tilgængelig i desktop-appen til macOS, Windows og Linux",
   "availableToTheAgent": "Tilgængelig for agenten",
   "averageAllTime": "Gennemsnit, hele tiden",
-  "avgImp": "Gns. imp.",
   "avgRunArg1Tokens": "Gns/kør: {arg1} tokens",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Implementer planen ovenfor.",
   "implementThisPlan": "Gennemfør denne plan",
   "implicitTls": "Implicit TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Importer fra computer",
   "importMemoryTransfer": "Importere hukommelsesoverførsel?",
-  "importance": "Betydning",
   "importedArg1Memories": "Importerede {arg1}-hukommelser, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Logfiler kopieret.",
   "logsOnThisComputer": "Log på denne computer",
   "longLivedAccessToken": "Adgangstoken med lang levetid",
-  "longTermRecallStructuredFactsAnd": "Langsigtet genkaldelse, struktureret fakta og vidensgraf.",
   "lookedAtTheScreen": "Kiggede på skærmen",
   "lookingOnThisComputerAndYour": "Søger på denne computer og dit lokale netværk...",
   "looksAheadAtTomorrowSMeetings": "Ser frem til morgendagens møder, så intet overrasker dig.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Ingen sessioner endnu",
   "noSkillsMatchTheseFilters": "Ingen færdigheder matcher disse filtre.",
   "noStepsWereRecordedForThis": "Der blev ikke registreret nogen trin for denne kørsel.",
-  "noSummaryAvailable": "Ingen oversigt tilgængelig.",
   "noToolMatchesArg1": "Intet værktøj matcher \"{arg1}\".",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Standardmodel",
   "openingScanner": "Åbner scanner...",
   "theAgentCanUseThisSkill": "Agenten kan bruge denne færdighed.",
-  "allSelected": "Alle udvalgte",
   "addCoreMemoryEntry": "Tilføj Core Memory Entry",
   "aiCreatedAndUnspecifiedTasksUseThe": "AI-oprettede og uspecificerede rutiner bruger den nuværende standard.",
   "commitTheActiveLiveCapture": "Begå den aktive live-optagelse",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Udlede, hvad der skal huskes efter hver chat.",
   "settingsTaskModelVision": "Billedgenkendelse",
   "settingsTaskModelVisionDescription": "Beskrive billeder og skærmbilleder.",
-  "knowledgeGraphHint": "Dine mest nævnte enheder, farvet efter klynge. Linjer forbinder enheder, der vises i de samme hukommelser. Tryk på en for at se dens links og minder; træk for at panorere, knibe eller Ctrl/⌘-scroll for at zoome.",
   "linkedEntities": "Tilknyttede enheder",
   "noLinkedEntities": "Ikke knyttet til andre enheder endnu.",
   "mentionsArg1": "{arg1} nævner",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Åbn fuldskærm",
   "zoomIn": "Zoom ind",
   "zoomOut": "Zoom ud",
-  "searchEntities": "Find en enhed",
+  "tiltView": "Vip visningen",
+  "memoryCategoryIdentity": "Om dig",
+  "memoryCategoryPreferences": "Præferencer",
+  "memoryCategoryContacts": "Kontakter",
+  "memoryCategoryProjects": "Projekter",
+  "memoryCategoryTasks": "Opgaver",
+  "memoryCategoryEvents": "Begivenheder",
+  "memoryCategoryEpisodic": "Øjeblikke",
+  "memoryCategoryProcedural": "Knowhow",
+  "memoryCategoryAssistantSelf": "Assistent",
   "incomingCall": "Indgående opkald",
   "answerCall": "Svar",
   "callMeLater": "Ring til mig senere",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Konfiguration",
   "uxAdminAnalytics": "Analyser",
   "uxMemoryEmptyHint": "Ingen minder endnu. Bed denne agent om at huske noget i chatten, eller tilføj et minde her. Minder tilhører den valgte agent.",
-  "uxMemoryFacts": "Fakta",
-  "uxMemoryEntities": "Enheder",
-  "uxMemoryReflections": "Refleksioner",
-  "uxMemoryDocuments": "Dokumenter",
   "uxOpenChat": "Åbn chat",
   "uxModelSkipHint": "Du kan udforske først, men chat og rutiner kræver en model, før de kan køre.",
   "taskDeliverySharedTitle": "Delte konti når kun dig",

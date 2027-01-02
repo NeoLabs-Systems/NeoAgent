@@ -1808,7 +1808,6 @@
   "availableInTheDesktopAppFor": "K dispozici v desktopové aplikaci pro macOS, Windows a Linux",
   "availableToTheAgent": "K dispozici agentovi",
   "averageAllTime": "Průměr, celou dobu",
-  "avgImp": "Prům. zobr.",
   "avgRunArg1Tokens": "Prům./běh: tokeny {arg1}",
   "@avgRunArg1Tokens": {
     "placeholders": {
@@ -2911,14 +2910,6 @@
       }
     }
   },
-  "impArg1": "Imp {arg1}",
-  "@impArg1": {
-    "placeholders": {
-      "arg1": {
-        "type": "Object?"
-      }
-    }
-  },
   "implementThePlanAbove": "Implementujte výše uvedený plán.",
   "implementThisPlan": "Implementujte tento plán",
   "implicitTls": "Implicitní TLS",
@@ -2933,7 +2924,6 @@
   },
   "importFromComputer": "Import z počítače",
   "importMemoryTransfer": "Importovat přenos paměti?",
-  "importance": "Důležitost",
   "importedArg1Memories": "Importované paměti {arg1}, ",
   "@importedArg1Memories": {
     "placeholders": {
@@ -3273,7 +3263,6 @@
   "logsCopied": "Protokoly zkopírovány.",
   "logsOnThisComputer": "Protokoly na tomto počítači",
   "longLivedAccessToken": "Přístupový token s dlouhou životností",
-  "longTermRecallStructuredFactsAnd": "Dlouhodobé vzpomínání, strukturovaná fakta a znalostní graf.",
   "lookedAtTheScreen": "Podíval se na obrazovku",
   "lookingOnThisComputerAndYour": "Prohlížíte si tento počítač a vaši místní síť…",
   "looksAheadAtTomorrowSMeetings": "Dívá se dopředu na zítřejší schůzky, takže vás nic nepřekvapí.",
@@ -3705,7 +3694,6 @@
   "noSessionsYet": "Zatím žádné relace",
   "noSkillsMatchTheseFilters": "Těmto filtrům neodpovídají žádné dovednosti.",
   "noStepsWereRecordedForThis": "Pro tento běh nebyly zaznamenány žádné kroky.",
-  "noSummaryAvailable": "Není k dispozici žádné shrnutí.",
   "noToolMatchesArg1": "\"{arg1}\" neodpovídá žádný nástroj.",
   "@noToolMatchesArg1": {
     "placeholders": {
@@ -5595,7 +5583,6 @@
   "defaultModel": "Výchozí model",
   "openingScanner": "Otevírání skeneru...",
   "theAgentCanUseThisSkill": "Agent může tuto dovednost využít.",
-  "allSelected": "Všechny vybrané",
   "addCoreMemoryEntry": "Přidat položku Core Memory Entry",
   "aiCreatedAndUnspecifiedTasksUseThe": "Rutiny vytvořené AI a nespecifikované rutiny používají aktuální výchozí nastavení.",
   "commitTheActiveLiveCapture": "Potvrdit aktivní živé zachycení",
@@ -6272,7 +6259,6 @@
   "settingsTaskModelMemoryDescription": "Vybírání toho, co si zapamatovat po každém chatu.",
   "settingsTaskModelVision": "Rozpoznávání obrazu",
   "settingsTaskModelVisionDescription": "Popisování obrázků a snímků obrazovky.",
-  "knowledgeGraphHint": "Vaše nejčastěji zmiňované entity, barevné podle shluků. Čáry spojují entity, které se objevují ve stejných vzpomínkách. Klepnutím na jeden zobrazíte jeho odkazy a vzpomínky; tažením posouváte, sevřením nebo posouváním Ctrl/⌘ pro přiblížení.",
   "linkedEntities": "Propojené entity",
   "noLinkedEntities": "Zatím není propojen s jinými subjekty.",
   "mentionsArg1": "{arg1} zmiňuje",
@@ -6294,7 +6280,16 @@
   "openFullscreen": "Otevřít celou obrazovku",
   "zoomIn": "Přiblížit",
   "zoomOut": "Oddálit",
-  "searchEntities": "Najděte entitu",
+  "tiltView": "Naklonit pohled",
+  "memoryCategoryIdentity": "O vás",
+  "memoryCategoryPreferences": "Předvolby",
+  "memoryCategoryContacts": "Kontakty",
+  "memoryCategoryProjects": "Projekty",
+  "memoryCategoryTasks": "Úkoly",
+  "memoryCategoryEvents": "Události",
+  "memoryCategoryEpisodic": "Okamžiky",
+  "memoryCategoryProcedural": "Postupy",
+  "memoryCategoryAssistantSelf": "Asistent",
   "incomingCall": "Příchozí hovor",
   "answerCall": "Odpověď",
   "callMeLater": "Zavolej mi později",
@@ -6920,10 +6915,6 @@
   "uxAdminConfiguration": "Konfigurace",
   "uxAdminAnalytics": "Analytika",
   "uxMemoryEmptyHint": "Zatím žádné vzpomínky. Požádejte tohoto agenta v chatu, aby si něco zapamatoval, nebo vzpomínku přidejte zde. Vzpomínky patří vybranému agentovi.",
-  "uxMemoryFacts": "Fakta",
-  "uxMemoryEntities": "Entity",
-  "uxMemoryReflections": "Reflexe",
-  "uxMemoryDocuments": "Dokumenty",
   "uxOpenChat": "Otevřít chat",
   "uxModelSkipHint": "Můžete se nejdřív porozhlédnout, ale chat a rutiny potřebují ke spuštění model.",
   "taskDeliverySharedTitle": "Sdílené účty se dostanou jen k vám",

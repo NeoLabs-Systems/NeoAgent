@@ -1647,9 +1647,6 @@ class AppL10nSl extends AppL10n {
   String get averageAllTime => 'Povprečje, ves čas';
 
   @override
-  String get avgImp => 'Povpr. prik.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Povprečje/izvajanje: $arg1 žetonov';
   }
@@ -3760,11 +3757,6 @@ class AppL10nSl extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Izvedite zgornji načrt.';
 
   @override
@@ -3786,9 +3778,6 @@ class AppL10nSl extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Uvoz prenosa pomnilnika?';
-
-  @override
-  String get importance => 'Pomembnost';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4336,10 +4325,6 @@ class AppL10nSl extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Dolgoživ dostopni žeton';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Dolgoročni priklic, strukturirana dejstva in graf znanja.';
 
   @override
   String get lookedAtTheScreen => 'Pogledal na zaslon';
@@ -5161,9 +5146,6 @@ class AppL10nSl extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Za ta tek ni bil zabeležen noben korak.';
-
-  @override
-  String get noSummaryAvailable => 'Povzetek ni na voljo.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8897,9 +8879,6 @@ class AppL10nSl extends AppL10n {
   String get theAgentCanUseThisSkill => 'Agent lahko uporabi to veščino.';
 
   @override
-  String get allSelected => 'Vse izbrano';
-
-  @override
   String get addCoreMemoryEntry => 'Dodaj vnos Core Memory';
 
   @override
@@ -9968,10 +9947,6 @@ class AppL10nSl extends AppL10n {
       'Opisovanje slik in posnetkov zaslona.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Vaše največkrat omenjene entitete, obarvane po grozdu. Črte povezujejo entitete, ki se pojavljajo v istih spominih. Dotaknite se enega, da vidite njegove povezave in spomine; povlecite za premikanje, približajte prste ali se pomaknite s tipko Ctrl/⌘ za povečavo.';
-
-  @override
   String get linkedEntities => 'Povezane entitete';
 
   @override
@@ -10016,7 +9991,34 @@ class AppL10nSl extends AppL10n {
   String get zoomOut => 'Pomanjšaj';
 
   @override
-  String get searchEntities => 'Poiščite entiteto';
+  String get tiltView => 'Nagni pogled';
+
+  @override
+  String get memoryCategoryIdentity => 'O vas';
+
+  @override
+  String get memoryCategoryPreferences => 'Želje';
+
+  @override
+  String get memoryCategoryContacts => 'Stiki';
+
+  @override
+  String get memoryCategoryProjects => 'Projekti';
+
+  @override
+  String get memoryCategoryTasks => 'Opravila';
+
+  @override
+  String get memoryCategoryEvents => 'Dogodki';
+
+  @override
+  String get memoryCategoryEpisodic => 'Trenutki';
+
+  @override
+  String get memoryCategoryProcedural => 'Znanje';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Pomočnik';
 
   @override
   String get incomingCall => 'Dohodni klic';
@@ -11620,18 +11622,6 @@ class AppL10nSl extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Še ni spominov. V klepetu prosite tega agenta, naj si kaj zapomni, ali tu dodajte spomin. Spomini pripadajo izbranemu agentu.';
-
-  @override
-  String get uxMemoryFacts => 'Dejstva';
-
-  @override
-  String get uxMemoryEntities => 'Entitete';
-
-  @override
-  String get uxMemoryReflections => 'Razmisleki';
-
-  @override
-  String get uxMemoryDocuments => 'Dokumenti';
 
   @override
   String get uxOpenChat => 'Odpri klepet';

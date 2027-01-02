@@ -40,12 +40,6 @@ class _PendingClient extends BackendClient {
   ];
 
   @override
-  Future<List<Map<String, dynamic>>> fetchConversations(
-    String baseUrl, {
-    String? agentId,
-  }) async => const <Map<String, dynamic>>[];
-
-  @override
   Future<List<Map<String, dynamic>>> recallMemory(
     String baseUrl,
     String query, {
@@ -92,7 +86,7 @@ void main() {
 
     expect(controller.taskItems, isEmpty);
     expect(controller.memories, isEmpty);
-    expect(controller.memoryRecallResults, isEmpty);
+    expect(controller.memoryRecallResults, isNull);
 
     await controller.refreshTasks();
     expect(controller.taskItems.single.name, 'Task of other');

@@ -1647,9 +1647,6 @@ class AppL10nEt extends AppL10n {
   String get averageAllTime => 'Keskmine, kogu aeg';
 
   @override
-  String get avgImp => 'Keskm. näit.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Keskmine/jooks: $arg1 märgid';
   }
@@ -3759,11 +3756,6 @@ class AppL10nEt extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Rakendage ülaltoodud plaan.';
 
   @override
@@ -3785,9 +3777,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Kas importida mäluedastus?';
-
-  @override
-  String get importance => 'Tähtsus';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4334,10 +4323,6 @@ class AppL10nEt extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Pikaealine juurdepääsuluba';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Pikaajaline meeldetuletus, struktureeritud faktid ja teadmiste graafik.';
 
   @override
   String get lookedAtTheScreen => 'Vaatas ekraani';
@@ -5155,9 +5140,6 @@ class AppL10nEt extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Selle jooksu jaoks ei salvestatud ühtegi sammu.';
-
-  @override
-  String get noSummaryAvailable => 'Kokkuvõte pole saadaval.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8891,9 +8873,6 @@ class AppL10nEt extends AppL10n {
   String get theAgentCanUseThisSkill => 'Agent saab seda oskust kasutada.';
 
   @override
-  String get allSelected => 'Kõik valitud';
-
-  @override
   String get addCoreMemoryEntry => 'Lisage põhimälu sisestus';
 
   @override
@@ -9963,10 +9942,6 @@ class AppL10nEt extends AppL10n {
       'Piltide ja ekraanipiltide kirjeldamine.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Teie enimmainitud olemid, mis on värvitud klastri järgi. Jooned ühendavad üksusi, mis ilmuvad samades mälestustes. Puudutage ühte, et näha selle linke ja mälestusi; lohistage panoraamimiseks, pigistage kokku või Ctrl/⌘-kerige suumimiseks.';
-
-  @override
   String get linkedEntities => 'Lingitud olemid';
 
   @override
@@ -10011,7 +9986,34 @@ class AppL10nEt extends AppL10n {
   String get zoomOut => 'Suumi välja';
 
   @override
-  String get searchEntities => 'Leidke üksus';
+  String get tiltView => 'Kalluta vaadet';
+
+  @override
+  String get memoryCategoryIdentity => 'Teie kohta';
+
+  @override
+  String get memoryCategoryPreferences => 'Eelistused';
+
+  @override
+  String get memoryCategoryContacts => 'Kontaktid';
+
+  @override
+  String get memoryCategoryProjects => 'Projektid';
+
+  @override
+  String get memoryCategoryTasks => 'Ülesanded';
+
+  @override
+  String get memoryCategoryEvents => 'Sündmused';
+
+  @override
+  String get memoryCategoryEpisodic => 'Hetked';
+
+  @override
+  String get memoryCategoryProcedural => 'Oskusteave';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Assistent';
 
   @override
   String get incomingCall => 'Sissetulev kõne';
@@ -11598,18 +11600,6 @@ class AppL10nEt extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Mälestusi veel pole. Paluge sellel agendil vestluses midagi meeles pidada või lisage siia mälestus. Mälestused kuuluvad valitud agendile.';
-
-  @override
-  String get uxMemoryFacts => 'Faktid';
-
-  @override
-  String get uxMemoryEntities => 'Olemid';
-
-  @override
-  String get uxMemoryReflections => 'Mõtisklused';
-
-  @override
-  String get uxMemoryDocuments => 'Dokumendid';
 
   @override
   String get uxOpenChat => 'Ava vestlus';

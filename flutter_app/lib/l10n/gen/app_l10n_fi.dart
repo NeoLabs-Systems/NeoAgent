@@ -1647,9 +1647,6 @@ class AppL10nFi extends AppL10n {
   String get averageAllTime => 'Keskimääräinen, koko ajan';
 
   @override
-  String get avgImp => 'Keskim. imp.';
-
-  @override
   String avgRunArg1Tokens(Object? arg1) {
     return 'Keskim./ajo: $arg1-merkit';
   }
@@ -3757,11 +3754,6 @@ class AppL10nFi extends AppL10n {
   }
 
   @override
-  String impArg1(Object? arg1) {
-    return 'Imp $arg1';
-  }
-
-  @override
   String get implementThePlanAbove => 'Toteuta yllä oleva suunnitelma.';
 
   @override
@@ -3783,9 +3775,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get importMemoryTransfer => 'Tuodaanko muistin siirto?';
-
-  @override
-  String get importance => 'Tärkeys';
 
   @override
   String importedArg1Memories(Object? arg1) {
@@ -4333,10 +4322,6 @@ class AppL10nFi extends AppL10n {
 
   @override
   String get longLivedAccessToken => 'Pitkäikäinen pääsytunnus';
-
-  @override
-  String get longTermRecallStructuredFactsAnd =>
-      'Pitkäaikainen muisti, jäsennellyt tosiasiat ja tietokaavio.';
 
   @override
   String get lookedAtTheScreen => 'Katsoi näyttöä';
@@ -5154,9 +5139,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get noStepsWereRecordedForThis =>
       'Tälle ajolle ei tallennettu yhtään askelta.';
-
-  @override
-  String get noSummaryAvailable => 'Yhteenvetoa ei ole saatavilla.';
 
   @override
   String noToolMatchesArg1(Object? arg1) {
@@ -8900,9 +8882,6 @@ class AppL10nFi extends AppL10n {
   String get theAgentCanUseThisSkill => 'Välittäjä voi käyttää tätä taitoa.';
 
   @override
-  String get allSelected => 'Kaikki valitut';
-
-  @override
   String get addCoreMemoryEntry => 'Lisää ydinmuistin syöttö';
 
   @override
@@ -9971,10 +9950,6 @@ class AppL10nFi extends AppL10n {
       'Kuvien ja kuvakaappausten kuvaaminen.';
 
   @override
-  String get knowledgeGraphHint =>
-      'Eniten mainitut entiteettisi klusterin mukaan väritettynä. Viivat yhdistävät entiteettejä, jotka esiintyvät samoissa muistoissa. Napauta yhtä nähdäksesi sen linkit ja muistot; vetämällä panoroidaksesi, nipistämällä tai Ctrl/⌘-vieritä zoomaaksesi.';
-
-  @override
   String get linkedEntities => 'Linkitetyt entiteetit';
 
   @override
@@ -10019,7 +9994,34 @@ class AppL10nFi extends AppL10n {
   String get zoomOut => 'Loitonna';
 
   @override
-  String get searchEntities => 'Etsi kokonaisuus';
+  String get tiltView => 'Kallista näkymää';
+
+  @override
+  String get memoryCategoryIdentity => 'Tietoja sinusta';
+
+  @override
+  String get memoryCategoryPreferences => 'Mieltymykset';
+
+  @override
+  String get memoryCategoryContacts => 'Yhteystiedot';
+
+  @override
+  String get memoryCategoryProjects => 'Projektit';
+
+  @override
+  String get memoryCategoryTasks => 'Tehtävät';
+
+  @override
+  String get memoryCategoryEvents => 'Tapahtumat';
+
+  @override
+  String get memoryCategoryEpisodic => 'Hetket';
+
+  @override
+  String get memoryCategoryProcedural => 'Osaaminen';
+
+  @override
+  String get memoryCategoryAssistantSelf => 'Avustaja';
 
   @override
   String get incomingCall => 'Saapuva puhelu';
@@ -11610,18 +11612,6 @@ class AppL10nFi extends AppL10n {
   @override
   String get uxMemoryEmptyHint =>
       'Ei vielä muistoja. Pyydä tätä agenttia muistamaan jotain chatissa tai lisää muisto tässä. Muistot kuuluvat valitulle agentille.';
-
-  @override
-  String get uxMemoryFacts => 'Faktat';
-
-  @override
-  String get uxMemoryEntities => 'Entiteetit';
-
-  @override
-  String get uxMemoryReflections => 'Pohdinnat';
-
-  @override
-  String get uxMemoryDocuments => 'Asiakirjat';
 
   @override
   String get uxOpenChat => 'Avaa chat';
