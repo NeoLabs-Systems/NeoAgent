@@ -20,7 +20,7 @@ jobs:
     - name: Set up Go
       uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
     - name: Set up Flutter
-      uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-flutter@9c918deff1f67d24633311fb69503bfdd0598a0e
+      uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-flutter@ba7638f55781bbcdeb05dcc08695b45f82b51aa7
       with:
         pub-get: 'false'
     - name: Enable desktop platforms
@@ -64,7 +64,7 @@ jobs:
         fi
         echo "APPLE_SIGN_ENABLED=$HAS_CERT" >> "$GITHUB_ENV"
     - name: Build macOS app
-      uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@e5e81732dd684568b7933679b03dea2da6d68982
+      uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@ba7638f55781bbcdeb05dcc08695b45f82b51aa7
       with:
         args: |
           --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY=${{ env.RUNTIME_SIGNING_PUBLIC_KEY }}
