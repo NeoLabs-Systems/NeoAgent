@@ -41,7 +41,7 @@ These steps run concurrently where possible:
 | Model | `getProviderForUser()` in `provider_selector.js` and `model_router.js` (explicit choice or Auto) |
 | System prompt | `buildSystemPrompt()`: agent identity, core memory, auto-maintained profile |
 | Recalled memory | `buildMemoryRecall()`, see [Memory architecture](memory-architecture.md) |
-| History | Conversation summary plus the last `chat_history_window` messages |
+| History | The last `chat_history_window` messages and, once the conversation is longer, its summary with what is still open |
 | Runtime status | Connected integrations and capability health, omitted for public runs |
 | Tools | Built-in, integration, skill and MCP tools |
 | Trust record | `createRunTrust()`: audience and taint for the tool security hook |
@@ -110,7 +110,7 @@ A delivery whose outcome is unknown marks the run `failed` instead of sending tw
 
 After delivery, these run in the background and never change the run's outcome:
 
-- **Thread state.** `refreshConversationState()` updates the thread summary, open commitments and questions.
+- **Thread state.** `refreshConversationState()` updates the thread summary, open commitments and questions. The conversation's own later runs read them once it outgrows the history window, and other chats as recent threads.
 - **Unfinished work.** A task ledger with steps not done or blockers is kept on the conversation (`conversations.task_ledger_json`), and the next run there starts from it. A routine's wake-ups share one conversation, so a plan spread over many runs stays one plan. The model clears it with `task_ledger` `finished`, or by finishing every step. Sub-agents and delegated runs neither read nor keep it.
 - **Starting over.** `/new` (or `/clear`) empties the conversation of the chat it is sent in, and no other: its messages, summary, thread state and unfinished work. The conversation itself stays, so background commands, agent tasks and routines started before still report back to it.
 - **Memory.** The same call extracts memory candidates; `consolidateMemoryCandidates()` stores them and invalidates the prompt cache.

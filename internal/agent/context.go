@@ -14,6 +14,7 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/ai"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
+	"github.com/NeoLabs-Systems/neoagent/internal/ai/textx"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/tools"
 	"github.com/NeoLabs-Systems/neoagent/internal/desktop"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
@@ -108,21 +109,14 @@ type historyRow struct {
 	runID string
 }
 
-// conversationContext is the stored summary and recent messages of a
-// conversation, with each earlier run's lasting actions after its request.
-// ConversationContext is a conversation's summary and its latest messages as
-// the model reads them.
+// ConversationContext is what came before in a conversation: its latest
+// messages, with each earlier run's lasting actions after its request, and a
+// summary once it holds more than those.
 func (e *Engine) ConversationContext(ctx context.Context, conversationID string, limit int) (string, []llm.Message) {
-	return e.conversationContext(ctx, conversationID, limit)
-}
-
-func (e *Engine) conversationContext(ctx context.Context, conversationID string, limit int) (string, []llm.Message) {
-	var summary sql.NullString
-	_ = e.deps.DB.R.QueryRowContext(ctx, `SELECT summary FROM conversations WHERE id = ?`, conversationID).Scan(&summary)
 	rows, err := e.deps.DB.R.QueryContext(ctx, `SELECT role, content, tool_calls, tool_call_id, name, run_id FROM conversation_messages
 		WHERE conversation_id = ? ORDER BY created_at DESC, id DESC LIMIT ?`, conversationID, limit)
 	if err != nil {
-		return summary.String, nil
+		return "", nil
 	}
 	var recent []historyRow
 	for rows.Next() {
@@ -134,8 +128,35 @@ func (e *Engine) conversationContext(ctx context.Context, conversationID string,
 		recent = append([]historyRow{{ai.StoredMessageRow{Role: role, Content: content.String, ToolCalls: calls.String, ToolCallID: callID.String, Name: name.String}, runID.String}}, recent...)
 	}
 	rows.Close()
+	summary := e.conversationSummary(ctx, conversationID, len(recent) == limit)
 	withActions := e.withRunActions(ctx, recent)
-	return summary.String, ai.SanitizeConversationMessages(ai.NormalizeHistoryRows(withActions))
+	return summary, ai.SanitizeConversationMessages(ai.NormalizeHistoryRows(withActions))
+}
+
+// conversationSummary is a conversation as the background writer last summed it
+// up, for a long one, and what it was about before its first stored message, as
+// older versions kept it. Both also draw on what others said there, so they
+// count as their text: fenced, and never as something the owner asked for.
+func (e *Engine) conversationSummary(ctx context.Context, conversationID string, long bool) string {
+	var lines []string
+	if long && e.deps.Memory != nil {
+		if state, err := e.deps.Memory.ConversationState(ctx, conversationID); err == nil && state.String("summary") != "" {
+			lines = append(lines, state.String("summary"))
+			for _, open := range stringList(state.Value("open_commitments"), 8) {
+				lines = append(lines, "Still open: "+open.(string))
+			}
+		}
+	}
+	var older sql.NullString
+	_ = e.deps.DB.R.QueryRowContext(ctx, `SELECT summary FROM conversations WHERE id = ?`, conversationID).Scan(&older)
+	if older.String != "" {
+		lines = append(lines, "Before that: "+older.String)
+	}
+	if len(lines) == 0 {
+		return ""
+	}
+	// Shortened in here, so that the fence around it stays whole.
+	return ai.FenceUntrusted("external_conversation_summary", textx.Head(strings.Join(lines, "\n"), ai.MaxSummaryChars-100))
 }
 
 type actionStep struct {
@@ -468,7 +489,7 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 		return out
 	}
 	if r.ConversationID != "" && !o.SkipConversationHistory {
-		summary, stored = e.conversationContext(ctx, r.ConversationID, window)
+		summary, stored = e.ConversationContext(ctx, r.ConversationID, window)
 		if summary == "" {
 			summary = o.PriorSummary
 		}
@@ -571,14 +592,11 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 	discoveryNote := llm.Message{Role: "system", Content: strings.Join(discovery, "\n")}
 
 	var messages []llm.Message
-	systemCount := 0
 	if sections.Stable != "" {
 		messages = append(messages, llm.Message{Role: "system", Content: sections.Stable})
-		systemCount++
 	}
 	if sections.Dynamic != "" {
 		messages = append(messages, llm.Message{Role: "system", Content: sections.Dynamic})
-		systemCount++
 	}
 	notes := []llm.Message{discoveryNote}
 	if runtimeStatus != nil {
@@ -662,7 +680,6 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 			"history_tokens": metrics.History, "memory_tokens": metrics.Memory, "runtime_note_tokens": metrics.RuntimeNotes, "total_tokens": metrics.Total},
 		"budget": map[string]any{"input_tokens": budget.InputBudget, "history_messages": len(history), "history_dropped": dropped, "memory_over_budget": overBudget},
 	})
-	_ = systemCount
 }
 
 func containsTool(list []tools.Definition, name string) bool {

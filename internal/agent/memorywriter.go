@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"slices"
 	"strings"
 	"time"
@@ -92,7 +93,7 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 		return nil
 	}
 	o := r.Options
-	summary, messages := e.conversationContext(ctx, r.ConversationID, max(window, 8))
+	_, messages := e.ConversationContext(ctx, r.ConversationID, max(window, 8))
 	existing, _ := e.deps.Memory.ConversationState(ctx, r.ConversationID)
 	thread := messages
 	if len(thread) > 8 {
@@ -116,6 +117,7 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 	instructions := []string{
 		"Return JSON only. Distill the current thread working state. Keep it concise and concrete.",
 		"Track summary, open_commitments, unresolved_questions, referenced_entities, and last_verified_facts. Do not invent facts.",
+		"The summary stands in for the messages that are no longer shown: in at most 120 words, carry over from the existing state the goals, decisions, and details that still matter, and add what is new.",
 	}
 	if o.privateOwnerText() {
 		_ = e.deps.DB.R.QueryRowContext(ctx, `SELECT id, content FROM conversation_messages
@@ -139,10 +141,6 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 	existingText := "Existing state: none"
 	if existing != nil && existing.String("summary") != "" {
 		existingText = "Existing state:\n" + jsx.MarshalIndent(existing)
-	}
-	summaryText := "Conversation summary: none"
-	if summary != "" {
-		summaryText = "Conversation summary:\n" + summary
 	}
 	knownText := "Known facts: none found"
 	if len(known) > 0 {
@@ -168,7 +166,7 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 	}
 	prompt := []llm.Message{
 		{Role: "system", Content: strings.Join(instructions, "\n\n")},
-		{Role: "user", Content: strings.Join([]string{existingText, summaryText, knownText, "Recent thread messages:\n" + string(threadJSON), "Latest final reply:\n" + reply}, "\n\n") + ownerContext},
+		{Role: "user", Content: strings.Join([]string{existingText, knownText, "Recent thread messages:\n" + string(threadJSON), "Latest final reply:\n" + reply}, "\n\n") + ownerContext},
 	}
 	started := time.Now()
 	callCtx, cancel := context.WithTimeout(ctx, modelCallTimeout)
@@ -185,7 +183,7 @@ func (e *Engine) refreshConversationState(ctx context.Context, r *Run, model ai.
 		Model: model.Model, Phase: "memory_extraction", Usage: aimodels.FromLLM(res.Usage), LatencyMs: time.Since(started).Milliseconds()})
 	parsed := extractJSONObject(res.Content)
 	if parsed == nil {
-		parsed = map[string]any{}
+		return errors.New("the memory writer did not answer in JSON")
 	}
 	nextSummary := strings.TrimSpace(dyn.String(parsed["summary"]))
 	if nextSummary == "" && existing != nil {

@@ -63,6 +63,49 @@ func TestUnfinishedLedgerCarriesToTheNextRunOfTheConversation(t *testing.T) {
 	}
 }
 
+// A conversation longer than the messages a run sees brings its summary along.
+// Others may have written part of what it sums up, so nothing in it counts as
+// the owner's word.
+func TestLongConversationsBringTheirSummary(t *testing.T) {
+	st := newStack(t)
+	ctx := context.Background()
+	mm, err := memory.New(ctx, memory.Config{DB: st.db})
+	if err != nil {
+		t.Fatal(err)
+	}
+	st.engine.deps.Memory = mm
+	if _, err := st.db.W.Exec(`INSERT INTO conversations (id, user_id, agent_id, working_state_json) VALUES
+		('c', 1, 'main-agent', '{"summary":"They plan a move to Lisbon; the mover is at +351 912 345 678.","open_commitments":["compare three movers"]}');
+		INSERT INTO conversation_messages (conversation_id, role, content) VALUES
+		('c', 'user', 'one'), ('c', 'assistant', 'two'), ('c', 'user', 'three'), ('c', 'assistant', 'four')`); err != nil {
+		t.Fatal(err)
+	}
+	if summary, messages := st.engine.ConversationContext(ctx, "c", 20); summary != "" || len(messages) != 4 {
+		t.Errorf("a conversation shown in full was summed up: %q, %d messages", summary, len(messages))
+	}
+	summary, _ := st.engine.ConversationContext(ctx, "c", 2)
+	if !strings.Contains(summary, "move to Lisbon") || !strings.Contains(summary, "Still open: compare three movers") {
+		t.Errorf("summary %q", summary)
+	}
+	// What is older than any stored message is told in a short conversation too.
+	if _, err := st.db.W.Exec(`UPDATE conversations SET summary = 'They met in Porto.'`); err != nil {
+		t.Fatal(err)
+	}
+	if older, _ := st.engine.ConversationContext(ctx, "c", 20); !strings.Contains(older, "Before that: They met in Porto.") || strings.Contains(older, "Lisbon") {
+		t.Errorf("older summary %q", older)
+	}
+	if _, err := st.db.W.Exec(`UPDATE conversations SET working_state_json = json_object('summary', ?)`, "+351 912 345 678 "+strings.Repeat("and so on ", 900)); err != nil {
+		t.Fatal(err)
+	}
+	long, _ := st.engine.ConversationContext(ctx, "c", 2)
+	for _, text := range []string{summary, long} {
+		trust := NewTrust("owner", false, "web", []llm.Message{{Role: "user", Content: ai.SummaryCarrier(text).Content}}, nil, nil)
+		if len(trust.trustedNumbers) > 0 {
+			t.Error("a number from the summary counts as the owner's")
+		}
+	}
+}
+
 // An interrupted run resumes however long the server was down, unless its
 // conversation went on without it.
 func TestInterruptedRunsResumeUnlessTheConversationMovedOn(t *testing.T) {
@@ -141,7 +184,7 @@ func TestClearedConversationStartsOverAndStillGetsItsReports(t *testing.T) {
 	if _, err := st.engine.Run(ctx, 1, "Build the pelican site", Options{RunID: "before", ConversationID: conversation, TriggerSource: "web"}); err != nil {
 		t.Fatal(err)
 	}
-	if _, err := st.db.W.Exec(`UPDATE conversations SET summary = 'They talked about a pelican.' WHERE id = ?`, conversation); err != nil {
+	if _, err := st.db.W.Exec(`UPDATE conversations SET working_state_json = '{"summary":"They talked about a pelican."}' WHERE id = ?`, conversation); err != nil {
 		t.Fatal(err)
 	}
 
