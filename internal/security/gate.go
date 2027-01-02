@@ -34,11 +34,19 @@ type Peer interface {
 	Emit(event string, args ...any) error
 }
 
-// ChatOffer is an approval put up in the chat a run came from.
+// ChatPlace is a chat an approval is asked in.
+type ChatPlace struct {
+	Platform, ChatID string
+	IsGroup          bool
+	// Routine names the routine that asks, where its chat did not start the run.
+	Routine string
+}
+
+// ChatOffer is an approval put up in a chat.
 type ChatOffer struct {
 	ApprovalID, AgentID, Category, ToolName string
 	UserID                                  int64
-	Trust                                   *agent.Trust
+	Place                                   ChatPlace
 	Args                                    map[string]any
 	ArgOrder                                []string
 	Reason, ReasonKey                       string
@@ -48,7 +56,9 @@ type ChatOffer struct {
 
 // ChatDelivery offers approvals in chats.
 type ChatDelivery interface {
-	CanOffer(userID int64, agentID string, trust *agent.Trust) bool
+	// PlaceFor is the chat where someone who may decide reads the request, nil
+	// when there is none.
+	PlaceFor(userID int64, agentID string, trust *agent.Trust) *ChatPlace
 	Offer(o ChatOffer)
 	Withdraw(approvalID string, timedOut bool)
 }
@@ -69,7 +79,7 @@ type pendingApproval struct {
 }
 
 // Gate is the approval gate: it asks the owner before a call runs and waits for
-// the decision, which may come from the app or the chat the run came from.
+// the decision, which may come from the app or a chat.
 type Gate struct {
 	DB        *dbx.DB
 	Emitter   Emitter
@@ -195,8 +205,11 @@ func (g *Gate) Request(ctx context.Context, req ApprovalRequest) string {
 	chat := g.chat
 	hasClient := g.hasClient
 	g.mu.Unlock()
-	inChat := chat != nil && chat.CanOffer(req.UserID, req.AgentID, req.Trust)
-	if !inChat && req.TriggerSource != "acp" && hasClient != nil && !hasClient(req.UserID) {
+	var place *ChatPlace
+	if chat != nil {
+		place = chat.PlaceFor(req.UserID, req.AgentID, req.Trust)
+	}
+	if place == nil && req.TriggerSource != "acp" && hasClient != nil && !hasClient(req.UserID) {
 		args := req.Args
 		if args == nil {
 			args = map[string]any{}
@@ -205,7 +218,7 @@ func (g *Gate) Request(ctx context.Context, req ApprovalRequest) string {
 		return "no_approver"
 	}
 	timeout := approvalTimeout
-	if inChat {
+	if place != nil {
 		timeout = chatApprovalTimeout
 	}
 	expires := time.Now().Add(timeout).UTC().Format("2006-01-02T15:04:05.000Z")
@@ -264,8 +277,8 @@ func (g *Gate) Request(ctx context.Context, req ApprovalRequest) string {
 	_, _ = g.DB.W.Exec(`INSERT INTO pending_approvals (id, user_id, run_id, tool_name, tool_args_json, category, status, expires_at, updated_at)
 		VALUES (?, ?, ?, ?, ?, ?, 'pending', ?, datetime('now'))`, id, req.UserID, runID, req.ToolName, string(encoded), category, expires)
 	g.emit(req.UserID, "tool:approval_required", payload)
-	if inChat {
-		go chat.Offer(ChatOffer{ApprovalID: id, UserID: req.UserID, AgentID: req.AgentID, Trust: req.Trust, Category: category, ToolName: req.ToolName,
+	if place != nil {
+		go chat.Offer(ChatOffer{ApprovalID: id, UserID: req.UserID, AgentID: req.AgentID, Place: *place, Category: category, ToolName: req.ToolName,
 			Args: args, ArgOrder: req.ArgOrder, Reason: req.Reason, ReasonKey: req.ReasonKey, ReasonParams: req.ReasonParams, Timeout: timeout})
 	}
 	select {

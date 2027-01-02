@@ -199,7 +199,7 @@ curl -X POST "$PUBLIC_URL/api/task-webhooks/$TASK_ID/deliver" \
 
 - **Start read-only.** Connect integration accounts as **Read Only** until a routine must write.
 - **Keep approvals on.** Leave shell, file write, Android and desktop categories on approval for unattended work.
-- **Approvals need you present.** An unanswered prompt blocks the call after 30 seconds.
+- **Approvals reach you in your chat.** A routine asks in the app and in your private chat with the agent, and waits 5 minutes. Without such a chat it asks only in the app, for 30 seconds; an unanswered request blocks the call.
 - **No secrets in instructions.** Use the [credential broker](security-boundaries.md) instead.
 - **Restrict senders.** Messaging allowlists decide who can start runs.
 - **Treat trigger content as untrusted.** Emails, pages, messages and webhook bodies can carry prompt injection.

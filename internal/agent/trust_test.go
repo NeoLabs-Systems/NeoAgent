@@ -38,3 +38,17 @@ func TestStoredDeviceIsNotAnArgument(t *testing.T) {
 		t.Errorf("a finished command runs again after a restart: %+v", again)
 	}
 }
+
+// A routine's run says which routine it is and where it reports, and keeps
+// that apart from the chat a run answers: nobody wrote from there.
+func TestRoutineRunNamesItsRoutine(t *testing.T) {
+	st := newStack(t, llm.Event{Content: "Checked."})
+	release := st.startBlocked(t, Options{RunID: "run-routine", Title: "Disk check", TriggerType: "schedule", TriggerSource: "schedule", TaskID: 7,
+		Delivery: &Delivery{NotifyTarget: &NotifyTarget{Platform: "discord", To: "dm-1"}}})
+	r, _ := st.engine.RunInfo("run-routine")
+	trust := r.Trust()
+	if trust.Routine == nil || *trust.Routine != (TrustRoutine{Name: "Disk check", Platform: "discord", ChatID: "dm-1"}) || trust.Origin != nil {
+		t.Fatalf("routine = %+v, origin = %+v", trust.Routine, trust.Origin)
+	}
+	release()
+}

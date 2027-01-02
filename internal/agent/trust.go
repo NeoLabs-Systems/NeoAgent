@@ -24,8 +24,10 @@ type Trust struct {
 	Audience        string
 	ApprovedSpeaker bool
 	Origin          *TrustOrigin
-	MediaPaths      map[string]bool
-	taintSources    []string
+	// Routine is set when a routine started the run, so that no one waits for it.
+	Routine      *TrustRoutine
+	MediaPaths   map[string]bool
+	taintSources []string
 	// readOutside: some of the taint is not from the owner's connected accounts.
 	readOutside     bool
 	trustedText     strings.Builder
@@ -37,6 +39,12 @@ type Trust struct {
 type TrustOrigin struct {
 	Platform, ChatID, SenderID string
 	IsGroup                    bool
+}
+
+// TrustRoutine is the routine that started a run and the chat its result goes
+// to, which is empty when it goes to none.
+type TrustRoutine struct {
+	Name, Platform, ChatID string
 }
 
 // Trigger sources whose opening prompt comes from the owner. Event-triggered

@@ -79,6 +79,33 @@ func (s *Store) jobBy(ctx context.Context, column string, value any) (*Job, erro
 // Job reads a job by id; nil when there is none.
 func (s *Store) Job(ctx context.Context, id string) (*Job, error) { return s.jobBy(ctx, "id", id) }
 
+// maxLatestChats bounds the chats LatestPerChat looks back on.
+const maxLatestChats = 50
+
+// LatestPerChat reads the last message that came in from each chat of an
+// agent, the most recent chat first.
+func (s *Store) LatestPerChat(ctx context.Context, userID int64, agentID string) ([]Message, error) {
+	rows, err := s.DB.R.QueryContext(ctx, `SELECT `+jobColumns+` FROM messaging_inbound_jobs WHERE message_id IN (
+			SELECT MAX(message_id) FROM messaging_inbound_jobs WHERE user_id = ? AND agent_id = ? GROUP BY platform, platform_chat_id)
+		ORDER BY message_id DESC LIMIT ?`, userID, agentID, maxLatestChats)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []Message
+	for rows.Next() {
+		job, err := scanJob(rows)
+		if err != nil {
+			return nil, err
+		}
+		if m := job.Payload(); m != nil {
+			m.AgentID, m.Platform, m.ChatID = job.AgentID, job.Platform, job.PlatformChatID
+			out = append(out, *m)
+		}
+	}
+	return out, rows.Err()
+}
+
 // Enqueued is the result of storing an inbound message.
 type Enqueued struct {
 	// Created is false for a message already stored (a platform redelivery).

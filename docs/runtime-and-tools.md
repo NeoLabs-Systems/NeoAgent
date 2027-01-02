@@ -186,12 +186,12 @@ The approval gate also asks when `services/security/trust_policy.js` flags a cal
 - **Audience review.** Someone other than the owner is steering the run; applies even in `off` mode.
 - **Taint review.** The run read outside content, and the call would reach a new recipient or host, persist an instruction, or send a credential.
 
-- **Delivery.** Approvals arrive as `tool:approval_required` and resolve as `tool:approval_resolved`. A run that came from a chat also asks there; the first answer from either place decides.
+- **Delivery.** Approvals arrive as `tool:approval_required` and resolve as `tool:approval_resolved`. A run that came from a chat also asks there, and a routine asks in the owner's private chat; the first answer from either place decides. With no app connected and no chat to ask in, the call is blocked at once.
 - **Result.** A blocked call returns a structured reason to the model instead of an error.
 
 ### Approving from a chat
 
-`internal/wiring/chat_approvals.go` puts the approval up in the chat the run came from as a chat interaction, the same kind the agent's [questions](questions.md) use, and removes it once answered or expired, where the platform allows deleting.
+`internal/wiring/chat_approvals.go` puts the approval up in the chat the run came from, or for a routine in the owner's, as a chat interaction, the same kind the agent's [questions](questions.md) use, and removes it once answered or expired, where the platform allows deleting.
 
 | Platform | How it asks | How it is answered |
 |---|---|---|
@@ -205,7 +205,9 @@ Typed answers also work where the approval has buttons or a poll, by word (numbe
 
 **Who may decide.** Only someone who speaks for the owner: an allowlisted DM sender, the account's self chat, the linked person on a shared account, or a person listed by name under group senders. Other group members, anyone admitted by an open policy, and per-group member rules can talk to the agent but not approve, so nobody can approve what the audience review held for them. Other people's answers are ignored silently.
 
-**Where it does not ask.** Public threads (GitHub), runs with no chat (app, schedules), a DM from an unvetted sender, and a group with nobody listed by name. Those stay app-only, so a request is not shown to people who could not answer it. A group sees only what is being asked; a DM also sees the reason and a short detail with credentials hidden.
+**Where a routine asks.** In the private chat it reports to; if it reports to a group, to someone else or only to the app, in the private chat the owner last wrote from. The person writing there has to speak for the owner under the access policy as it is now. The request names the routine.
+
+**Where it does not ask.** Public threads (GitHub), runs started in the app, a DM from an unvetted sender, and a group with nobody listed by name. Those stay app-only, so a request is not shown to people who could not answer it. A group sees only what is being asked; a DM also sees the reason and a short detail with credentials hidden.
 
 **Wording.** `services/security/approval_copy.js` writes each approval once, in the owner's language, for the app and chats alike. An approval that times out is deleted and a short note says it was skipped.
 

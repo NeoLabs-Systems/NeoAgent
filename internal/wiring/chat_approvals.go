@@ -28,9 +28,9 @@ type chatPrompt struct {
 	order int
 }
 
-// chatApprovals puts approvals up in the chat a run came from and takes the
-// answer from there. The app keeps getting them too; whichever answers first
-// decides.
+// chatApprovals puts approvals up in the chat a run came from, or for a routine
+// in the owner's own, and takes the answer from there. The app keeps getting
+// them too; whichever answers first decides.
 type chatApprovals struct {
 	mgr     *messaging.Manager
 	gate    *security.Gate
@@ -51,10 +51,52 @@ func newChatApprovals(mgr *messaging.Manager, gate *security.Gate, inbound *inbo
 	return &chatApprovals{mgr: mgr, gate: gate, inbound: inbound, log: log, prompts: map[string]*chatPrompt{}}
 }
 
-func (c *chatApprovals) CanOffer(userID int64, agentID string, trust *agent.Trust) bool {
-	if trust == nil || trust.Origin == nil || trust.Origin.ChatID == "" || trust.Origin.Platform == "" || trust.Audience == "public" {
-		return false
+func (c *chatApprovals) PlaceFor(userID int64, agentID string, trust *agent.Trust) *security.ChatPlace {
+	switch {
+	case trust == nil || trust.Audience == "public":
+		return nil
+	case trust.Origin != nil && trust.Origin.ChatID != "" && trust.Origin.Platform != "":
+		if !c.answersWhereItBegan(userID, agentID, trust) {
+			return nil
+		}
+		return &security.ChatPlace{Platform: trust.Origin.Platform, ChatID: trust.Origin.ChatID, IsGroup: trust.Origin.IsGroup}
+	case trust.Routine != nil:
+		return c.routinePlace(context.Background(), userID, agentID, trust.Routine)
 	}
+	return nil
+}
+
+// routinePlace is the private chat a routine asks in: the one its result goes
+// to, else the one last written from. Either way the person writing there has
+// to speak for the owner as the access policy stands now.
+func (c *chatApprovals) routinePlace(ctx context.Context, userID int64, agentID string, routine *agent.TrustRoutine) *security.ChatPlace {
+	agentID = c.mgr.ResolveAgent(ctx, userID, agentID)
+	latest, err := c.inbound.store.LatestPerChat(ctx, userID, agentID)
+	if err != nil {
+		c.log.Warn("Could not look for a chat to ask for approval in", "error", err)
+		return nil
+	}
+	var place *security.ChatPlace
+	for i := range latest {
+		m := &latest[i]
+		reports := m.Platform == routine.Platform && m.ChatID == routine.ChatID
+		if place != nil && !reports || noPromptPlatforms[m.Platform] || !c.mgr.PlatformConnected(userID, agentID, m.Platform) {
+			continue
+		}
+		// A group never speaks for the owner.
+		if !c.inbound.resolveSenderTrust(ctx, userID, m) || !m.OwnerTrusted {
+			continue
+		}
+		place = &security.ChatPlace{Platform: m.Platform, ChatID: m.ChatID, Routine: routine.Name}
+		if reports {
+			break
+		}
+	}
+	return place
+}
+
+// answersWhereItBegan: someone in the chat the run came from may decide.
+func (c *chatApprovals) answersWhereItBegan(userID int64, agentID string, trust *agent.Trust) bool {
 	if noPromptPlatforms[trust.Origin.Platform] {
 		return false
 	}
@@ -80,14 +122,18 @@ func (c *chatApprovals) CanOffer(userID int64, agentID string, trust *agent.Trus
 
 func (c *chatApprovals) Offer(o security.ChatOffer) {
 	ctx := context.Background()
-	origin := o.Trust.Origin
+	place := o.Place
 	copy := c.gate.Describer.Describe(ctx, o.UserID, o.AgentID, o.ToolName, o.Args, o.ArgOrder, o.Category, o.Reason, o.ReasonKey, o.ReasonParams)
 	detail, reason := copy.Detail, copy.Reason
-	if origin.IsGroup {
+	if place.IsGroup {
 		// What a group sees stops at what is being asked: the details may be the owner's.
 		detail, reason = "", ""
 	}
-	body := []messaging.Block{{Kind: messaging.BlockText, Text: copy.Action}}
+	var body []messaging.Block
+	if place.Routine != "" {
+		body = append(body, messaging.Block{Kind: messaging.BlockText, Text: "⏰ " + place.Routine})
+	}
+	body = append(body, messaging.Block{Kind: messaging.BlockText, Text: copy.Action})
 	if detail != "" {
 		body = append(body, messaging.Block{Kind: messaging.BlockCode, Text: detail})
 	}
@@ -101,12 +147,12 @@ func (c *chatApprovals) Offer(o security.ChatOffer) {
 		in.Options = append(in.Options, messaging.InteractionOption{ID: op.ID, Label: op.Label, Emoji: op.Emoji,
 			Words: append([]string{op.Word}, approvalReplyWords[op.ID]...)})
 	}
-	entry := &chatPrompt{approvalID: o.ApprovalID, userID: o.UserID, agentID: c.mgr.ResolveAgent(ctx, o.UserID, o.AgentID), platform: origin.Platform,
-		chatID: origin.ChatID, options: options, interaction: in, timedOutNotice: security.TimedOutNotice(copy.Language, copy.Action)}
+	entry := &chatPrompt{approvalID: o.ApprovalID, userID: o.UserID, agentID: c.mgr.ResolveAgent(ctx, o.UserID, o.AgentID), platform: place.Platform,
+		chatID: place.ChatID, options: options, interaction: in, timedOutNotice: security.TimedOutNotice(copy.Language, copy.Action)}
 	c.add(entry)
-	ref, err := c.mgr.SendInteraction(ctx, o.UserID, o.AgentID, origin.Platform, origin.ChatID, in)
+	ref, err := c.mgr.SendInteraction(ctx, o.UserID, o.AgentID, place.Platform, place.ChatID, in)
 	if err != nil {
-		c.log.Warn("Could not ask for approval in chat", "platform", origin.Platform, "error", err)
+		c.log.Warn("Could not ask for approval in chat", "platform", place.Platform, "error", err)
 		c.mu.Lock()
 		delete(c.prompts, o.ApprovalID)
 		c.mu.Unlock()

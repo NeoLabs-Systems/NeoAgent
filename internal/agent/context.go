@@ -663,6 +663,12 @@ func (e *Engine) assembleContext(ctx context.Context, r *Run, s *ai.Session, set
 			media = append(media, a.Path)
 		}
 		trust = NewTrust(audience, r.Public == nil && o.ApprovedSpeaker, o.openedBy(), trustMessages, origin, media)
+		if o.TaskID != 0 || o.TriggerType == "routine_fired" {
+			trust.Routine = &TrustRoutine{Name: r.Title}
+			if target := r.Delivery.NotifyTarget; target != nil {
+				trust.Routine.Platform, trust.Routine.ChatID = target.Platform, target.To
+			}
+		}
 	}
 	r.mu.Lock()
 	r.trust = trust
