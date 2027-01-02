@@ -2,7 +2,7 @@ name: Mac speed test
 on:
   push:
     branches:
-    - ci/mac-speed-2-2
+    - ci/mac-speed-2
 permissions:
   contents: read
 jobs:
