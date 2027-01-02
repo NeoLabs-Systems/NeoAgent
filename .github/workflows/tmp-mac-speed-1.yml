@@ -64,12 +64,17 @@ jobs:
         fi
         echo "APPLE_SIGN_ENABLED=$HAS_CERT" >> "$GITHUB_ENV"
     - name: Build macOS app
-      uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@ba7638f55781bbcdeb05dcc08695b45f82b51aa7
+      uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@9e4dc4499fad5b66f846a038115af2b463f0841a
       with:
         args: |
           --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY=${{ env.RUNTIME_SIGNING_PUBLIC_KEY }}
           --dart-define=NEOAGENT_RELEASE_CHANNEL=${{ contains('v0.0.1', '-beta.') && 'beta' || 'stable' }}
           --dart-define=NEOLABS_APP_VERSION=v0.0.1
+    - name: Show the project conversion
+      working-directory: .
+      run: |
+        git status --short | head -30
+        echo "B64START"; git diff --binary -- flutter_app/macos | gzip -9 | base64; echo "B64END"
     - name: Sign macOS application
       run: |
         APP_DIR="build/macos/Build/Products/Release"
