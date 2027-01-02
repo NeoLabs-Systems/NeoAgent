@@ -1,0 +1,69 @@
+name: Mac speed test
+on:
+  push:
+    branches:
+    - ci/mac-speed
+permissions:
+  contents: read
+jobs:
+  build-macos-executables:
+    name: Build macOS Executables (${{ matrix.architecture }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+        - runner: "${{ vars.MAC_RUNNER || 'macos-26' }}"
+          architecture: arm64
+    runs-on: "${{ matrix.runner }}"
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+      with:
+        ref: "${{ github.sha }}"
+    - name: Set up Go
+      uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
+    - name: Resolve macOS signing configuration
+      env:
+        APPLE_DEVELOPER_ID_CERTIFICATE_BASE64: ''
+        APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD: ''
+        APPLE_DEVELOPER_ID_IDENTITY: ''
+        APPLE_NOTARY_PRIVATE_KEY_BASE64: ''
+        APPLE_NOTARY_KEY_ID: ''
+        APPLE_NOTARY_ISSUER_ID: ''
+      run: |
+        HAS_CERT=true
+        for value in \
+          "$APPLE_DEVELOPER_ID_CERTIFICATE_BASE64" \
+          "$APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD" \
+          "$APPLE_DEVELOPER_ID_IDENTITY" \
+          "$APPLE_NOTARY_PRIVATE_KEY_BASE64" \
+          "$APPLE_NOTARY_KEY_ID" \
+          "$APPLE_NOTARY_ISSUER_ID"
+        do
+          if [ -z "$value" ]; then
+            HAS_CERT=false
+          fi
+        done
+        if [ "$HAS_CERT" = "false" ]; then
+          echo "::warning::No Developer ID signing/notarization credentials configured; shipping this build unsigned and un-notarized."
+        fi
+        echo "APPLE_SIGN_ENABLED=$HAS_CERT" >> "$GITHUB_ENV"
+    - name: Resolve app version
+      id: version
+      env:
+        RELEASE_TAG: v0.0.1
+      run: |
+        RAW_VERSION="${RELEASE_TAG}"
+        if [ -z "$RAW_VERSION" ]; then
+          RAW_VERSION="0.0.${{ github.run_number }}"
+        fi
+        VERSION="${RAW_VERSION#v}"
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+    - name: Build macOS binaries
+      id: binaries
+      uses: "./.github/actions/build-binaries"
+      with:
+        platform: macos
+        architecture: "${{ matrix.architecture }}"
+        version: "${{ steps.version.outputs.version }}"
+        standalone: "${{ 'v0.0.1' != '' }}"

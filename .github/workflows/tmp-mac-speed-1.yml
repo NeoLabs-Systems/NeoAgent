@@ -1,0 +1,128 @@
+name: Mac speed test
+on:
+  push:
+    branches:
+    - ci/mac-speed
+permissions:
+  contents: read
+jobs:
+  build-macos-app:
+    name: Build macOS App (universal)
+    runs-on: "${{ vars.MAC_RUNNER || 'macos-26' }}"
+    defaults:
+      run:
+        working-directory: flutter_app
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v5
+      with:
+        ref: "${{ github.sha }}"
+    - name: Set up Go
+      uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-go@abedd3c07f2cf94d4629ad21d992e2be31b4682e
+    - name: Set up Flutter
+      uses: NeoLabs-Systems/neolabs-go/.github/actions/setup-flutter@9c918deff1f67d24633311fb69503bfdd0598a0e
+      with:
+        pub-get: 'false'
+    - name: Enable desktop platforms
+      run: flutter config --enable-macos-desktop
+    - name: Ensure macOS runner project exists
+      run: |
+        if [ ! -d "macos" ]; then
+          flutter create --platforms=macos .
+        fi
+    - name: Install dependencies
+      run: flutter pub get
+    - name: Resolve runtime signing key
+      working-directory: "${{ github.workspace }}"
+      run: |
+        PUBLIC_KEY="$(go run ./cmd/neoagent-release signing-public-key)"
+        echo "RUNTIME_SIGNING_PUBLIC_KEY=$PUBLIC_KEY" >> "$GITHUB_ENV"
+    - name: Resolve macOS signing configuration
+      env:
+        APPLE_DEVELOPER_ID_CERTIFICATE_BASE64: ''
+        APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD: ''
+        APPLE_DEVELOPER_ID_IDENTITY: ''
+        APPLE_NOTARY_PRIVATE_KEY_BASE64: ''
+        APPLE_NOTARY_KEY_ID: ''
+        APPLE_NOTARY_ISSUER_ID: ''
+      run: |
+        HAS_CERT=true
+        for value in \
+          "$APPLE_DEVELOPER_ID_CERTIFICATE_BASE64" \
+          "$APPLE_DEVELOPER_ID_CERTIFICATE_PASSWORD" \
+          "$APPLE_DEVELOPER_ID_IDENTITY" \
+          "$APPLE_NOTARY_PRIVATE_KEY_BASE64" \
+          "$APPLE_NOTARY_KEY_ID" \
+          "$APPLE_NOTARY_ISSUER_ID"
+        do
+          if [ -z "$value" ]; then
+            HAS_CERT=false
+          fi
+        done
+        if [ "$HAS_CERT" = "false" ]; then
+          echo "::warning::No Developer ID signing/notarization credentials configured; shipping this build unsigned and un-notarized."
+        fi
+        echo "APPLE_SIGN_ENABLED=$HAS_CERT" >> "$GITHUB_ENV"
+    - name: Build macOS app
+      uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@1803dd79445d0ea408583c74e3a333da6057c4ef
+      with:
+        args: |
+          --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY=${{ env.RUNTIME_SIGNING_PUBLIC_KEY }}
+          --dart-define=NEOAGENT_RELEASE_CHANNEL=${{ contains('v0.0.1', '-beta.') && 'beta' || 'stable' }}
+          --dart-define=NEOLABS_APP_VERSION=v0.0.1
+    - name: Sign macOS application
+      run: |
+        APP_DIR="build/macos/Build/Products/Release"
+        APP_BUNDLE=$(find "$APP_DIR" -maxdepth 1 -name "*.app" | head -n 1)
+        if [ -z "$APP_BUNDLE" ]; then
+          echo "No .app bundle found in $APP_DIR"
+          exit 1
+        fi
+
+        if [ "${APPLE_SIGN_ENABLED:-}" = "true" ] && [ -n "${APPLE_DEVELOPER_ID_IDENTITY:-}" ]; then
+          codesign \
+            --force \
+            --deep \
+            --options runtime \
+            --timestamp \
+            --sign "$APPLE_DEVELOPER_ID_IDENTITY" \
+            "$APP_BUNDLE"
+        else
+          codesign --force --deep --sign - "$APP_BUNDLE"
+        fi
+        codesign --verify --deep --strict --verbose=4 "$APP_BUNDLE"
+      env:
+        APPLE_DEVELOPER_ID_IDENTITY: ''
+    - name: Resolve app version
+      id: version
+      env:
+        RELEASE_TAG: v0.0.1
+      run: |
+        RAW_VERSION="${RELEASE_TAG}"
+        if [ -z "$RAW_VERSION" ]; then
+          RAW_VERSION="0.0.${{ github.run_number }}"
+        fi
+        VERSION="${RAW_VERSION#v}"
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+    - name: Install DMG builder
+      run: brew install create-dmg
+    - name: Build macOS installer
+      run: |
+        APP_DIR="build/macos/Build/Products/Release"
+        APP_BUNDLE=$(find "$APP_DIR" -maxdepth 1 -name "*.app" | head -n 1)
+        if [ -z "$APP_BUNDLE" ]; then
+          echo "No .app bundle found in $APP_DIR"
+          exit 1
+        fi
+        DIST_DIR="$GITHUB_WORKSPACE/dist"
+        DMG_PATH="$DIST_DIR/neoagent-macos-universal-${{ steps.version.outputs.version }}.dmg"
+        mkdir -p "$DIST_DIR"
+        bash ../scripts/build_macos_dmg.sh "$APP_BUNDLE" "$DMG_PATH"
+    - name: Name the installer for each architecture
+      run: |
+        DIST_DIR="$GITHUB_WORKSPACE/dist"
+        UNIVERSAL="$DIST_DIR/neoagent-macos-universal-${{ steps.version.outputs.version }}.dmg"
+        for arch in arm64 x64; do
+          cp "$UNIVERSAL" "$DIST_DIR/neoagent-macos-$arch-${{ steps.version.outputs.version }}.dmg"
+        done
+        rm "$UNIVERSAL"
