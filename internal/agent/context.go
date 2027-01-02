@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"math"
 	"os"
 	"regexp"
@@ -186,7 +187,17 @@ func canRepeat(meta tools.Meta, args map[string]any) bool {
 	return meta.SideEffect == "none" || meta.SideEffect == "navigation"
 }
 
-func actionReceipt(step actionStep) string {
+// readsNote says that the reads an earlier run made are missing from its
+// replayed actions. Without it a model sees only its own writes and concludes
+// that it acted without looking.
+func readsNote(reads int) string {
+	if reads == 0 {
+		return ""
+	}
+	return fmt.Sprintf("Replayed from the log, which lists only calls that change something. That run also made read calls (%d) and saw their results; they are not repeated here.", reads)
+}
+
+func actionReceipt(step actionStep, note string) string {
 	status := step.status
 	var result map[string]any
 	_ = json.Unmarshal([]byte(step.result), &result)
@@ -213,6 +224,9 @@ func actionReceipt(step actionStep) string {
 	}
 	if status == "completed" {
 		out = append(out, dyn.KV{Key: "payload_omitted", Value: true})
+	}
+	if note != "" {
+		out = append(out, dyn.KV{Key: "note", Value: note})
 	}
 	return dyn.Stringify(out)
 }
@@ -255,7 +269,7 @@ func (e *Engine) withRunActions(ctx context.Context, rows []historyRow) []ai.Sto
 	if err != nil {
 		return plain()
 	}
-	byRun := map[string][]actionStep{}
+	byRun, reads := map[string][]actionStep{}, map[string]int{}
 	for q.Next() {
 		var s actionStep
 		var input, status, result, errText sql.NullString
@@ -265,6 +279,8 @@ func (e *Engine) withRunActions(ctx context.Context, rows []historyRow) []ai.Sto
 		s.input, s.status, s.result, s.errText = input.String, status.String, result.String, errText.String
 		if e.isLastingAction(s) {
 			byRun[s.runID] = append(byRun[s.runID], s)
+		} else if s.status == "completed" && tools.IsReadOnlyCall(e.deps.Tools.Registry().Meta(s.tool, nil), stepArguments(s.input)) {
+			reads[s.runID]++
 		}
 	}
 	q.Close()
@@ -282,8 +298,13 @@ func (e *Engine) withRunActions(ctx context.Context, rows []historyRow) []ai.Sto
 		}
 		encoded, _ := json.Marshal(calls)
 		out = append(out, ai.StoredMessageRow{Role: "assistant", Content: "", ToolCalls: string(encoded)})
-		for _, s := range steps {
-			out = append(out, ai.StoredMessageRow{Role: "tool", ToolCallID: s.id, Name: s.tool, Content: actionReceipt(s)})
+		for i, s := range steps {
+			// Once per run, so it survives when older turns are cut.
+			note := ""
+			if i == 0 {
+				note = readsNote(reads[s.runID])
+			}
+			out = append(out, ai.StoredMessageRow{Role: "tool", ToolCallID: s.id, Name: s.tool, Content: actionReceipt(s, note)})
 		}
 	}
 	return out
