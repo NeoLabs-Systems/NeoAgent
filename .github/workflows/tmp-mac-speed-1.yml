@@ -2,13 +2,13 @@ name: Mac speed test
 on:
   push:
     branches:
-    - ci/mac-speed
+    - ci/mac-speed-2-2
 permissions:
   contents: read
 jobs:
   build-macos-app:
     name: Build macOS App (universal)
-    runs-on: "${{ vars.MAC_RUNNER || 'macos-26' }}"
+    runs-on: "macos-26-intel"
     defaults:
       run:
         working-directory: flutter_app
@@ -64,7 +64,7 @@ jobs:
         fi
         echo "APPLE_SIGN_ENABLED=$HAS_CERT" >> "$GITHUB_ENV"
     - name: Build macOS app
-      uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@1803dd79445d0ea408583c74e3a333da6057c4ef
+      uses: NeoLabs-Systems/neolabs-go/.github/actions/build-macos-app@967b14e44cf9f0d681dc24bbe3a2f434819294ce
       with:
         args: |
           --dart-define=NEOAGENT_RUNTIME_PUBLIC_KEY=${{ env.RUNTIME_SIGNING_PUBLIC_KEY }}
