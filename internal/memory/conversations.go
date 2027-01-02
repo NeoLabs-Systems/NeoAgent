@@ -57,20 +57,6 @@ func (m *Manager) EnsureConversation(ctx context.Context, userID int64, p Conver
 	return conversationID, err
 }
 
-// AssertOwnedConversation returns the id when the user owns the conversation;
-// any other id is treated as missing.
-func (m *Manager) AssertOwnedConversation(ctx context.Context, userID int64, conversationID string) (string, error) {
-	var id string
-	found, err := one(ctx, m.db.R, []any{&id}, `SELECT id FROM conversations WHERE id = ? AND user_id = ?`, conversationID, userID)
-	if err != nil {
-		return "", err
-	}
-	if !found {
-		return "", ErrConversationNotFound
-	}
-	return id, nil
-}
-
 // ConversationState returns the working state of a thread: its stored members
 // plus last_verified_facts.
 func (m *Manager) ConversationState(ctx context.Context, conversationID string) (*jsx.Obj, error) {

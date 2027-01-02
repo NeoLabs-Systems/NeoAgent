@@ -11,8 +11,6 @@ import (
 
 	"github.com/NeoLabs-Systems/neolabs-go/sessionx"
 	"github.com/NeoLabs-Systems/neolabs-go/wsgate"
-
-	"github.com/NeoLabs-Systems/neoagent/internal/streaming"
 )
 
 const (
@@ -24,7 +22,7 @@ const (
 type Gateway struct {
 	Registry *Registry
 	// Frames receives desktop stream frames; nil drops them.
-	Frames streaming.FrameSink
+	Frames FrameSink
 	Gate   *wsgate.Gate
 	// Tokens admits command-line companions on other machines, which send a
 	// device token instead of a session cookie; nil admits sessions only.
@@ -32,7 +30,7 @@ type Gateway struct {
 }
 
 // NewGateway creates the gateway.
-func NewGateway(r *Registry, frames streaming.FrameSink) *Gateway {
+func NewGateway(r *Registry, frames FrameSink) *Gateway {
 	return &Gateway{Registry: r, Frames: frames, Gate: wsgate.New(wsgate.Options{MaxMessage: MaxFrameBytes})}
 }
 
@@ -164,7 +162,7 @@ func (g *Gateway) serve(w http.ResponseWriter, r *http.Request) {
 		}
 		if binary && len(msg) > 10 && msg[0] == frameTypeVideo {
 			if f := ParseFrame(msg); f != nil && g.Frames != nil {
-				g.Frames.HandleFrame(jsonID(userID), device.DeviceID, streaming.Frame{JPEG: f.JPEG, Platform: "desktop", Seq: f.Seq, TS: f.TS, Flags: f.Flags})
+				g.Frames.HandleFrame(jsonID(userID), device.DeviceID, *f)
 			}
 			connection.HandleMessage(msg[:1])
 			continue

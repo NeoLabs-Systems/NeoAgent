@@ -12,11 +12,6 @@ const (
 	ComputerDisplayHeight = 720
 )
 
-// DisplayMode is the display size as "WIDTHxHEIGHT".
-func DisplayMode() string {
-	return strconv.Itoa(ComputerDisplayWidth) + "x" + strconv.Itoa(ComputerDisplayHeight)
-}
-
 const displayPageHead = `<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>

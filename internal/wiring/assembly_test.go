@@ -225,8 +225,7 @@ func TestRunsDoNotAskForVoiceModels(t *testing.T) {
 
 // mountedElsewhere are route types that app.Routes does not hold.
 var mountedElsewhere = map[string]string{
-	"authapi.API":   "mounted by internal/httpserver",
-	"streaming.API": "unused: sockets.Server serves /api/stream",
+	"authapi.API": "mounted by internal/httpserver",
 }
 
 // TestEveryRoutePackageIsMounted compares the route types in the source with

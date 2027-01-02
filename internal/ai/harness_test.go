@@ -60,17 +60,6 @@ type harnessVectors struct {
 		ReadOnly bool    `json:"readOnly"`
 		Out      any     `json:"out"`
 	} `json:"guard"`
-	Salvage []struct {
-		Text    string   `json:"text"`
-		Tools   []string `json:"tools"`
-		Content string   `json:"content"`
-		Calls   []struct {
-			Name      string `json:"name"`
-			Arguments string `json:"arguments"`
-			IDPrefix  string `json:"idPrefix"`
-			Type      string `json:"type"`
-		} `json:"calls"`
-	} `json:"salvage"`
 	Streaming []struct {
 		Text    string `json:"text"`
 		Visible string `json:"visible"`
@@ -240,26 +229,6 @@ type harnessVectors struct {
 		Out   any    `json:"out"`
 		Clamp string `json:"clamp"`
 	} `json:"summaryCarrier"`
-	SummaryRefresh []struct {
-		Prompt []llm.Message `json:"prompt"`
-	} `json:"summaryRefresh"`
-	TextPayload []struct {
-		Text    string `json:"text"`
-		Options struct {
-			MaxLines int `json:"maxLines"`
-			MaxChars int `json:"maxChars"`
-		} `json:"options"`
-		Out struct {
-			Text    string `json:"text"`
-			Metrics struct {
-				InputChars   int      `json:"inputChars"`
-				OutputChars  int      `json:"outputChars"`
-				ReducedChars int      `json:"reducedChars"`
-				Applied      bool     `json:"applied"`
-				Strategies   []string `json:"strategies"`
-			} `json:"metrics"`
-		} `json:"out"`
-	} `json:"textPayload"`
 	ClampRun []struct {
 		Text       any    `json:"text"`
 		Max        int    `json:"max"`
@@ -358,25 +327,8 @@ func TestRepetitionGuardMatchesNode(t *testing.T) {
 	}
 }
 
-func TestSalvageAndSanitizersMatchNode(t *testing.T) {
+func TestSanitizersMatchNode(t *testing.T) {
 	v := loadHarness(t)
-	for _, c := range v.Salvage {
-		var offered []llm.Tool
-		for _, name := range c.Tools {
-			offered = append(offered, llm.Tool{Name: name})
-		}
-		content, calls := SalvageTextToolCalls(c.Text, offered)
-		if content != c.Content || len(calls) != len(c.Calls) {
-			t.Errorf("salvage %q: content %q (%d calls), want %q (%d calls)", c.Text, content, len(calls), c.Content, len(c.Calls))
-			continue
-		}
-		for i, call := range calls {
-			want := c.Calls[i]
-			if call.Function.Name != want.Name || call.Function.Arguments != want.Arguments || !strings.HasPrefix(call.ID, want.IDPrefix) || call.Type != want.Type {
-				t.Errorf("salvage %q call %d: %+v, want %+v", c.Text, i, call, want)
-			}
-		}
-	}
 	for _, c := range v.Streaming {
 		if got := SanitizeStreamingToolCallText(c.Text); got != c.Visible {
 			t.Errorf("streaming %q: %q, want %q", c.Text, got, c.Visible)
@@ -631,25 +583,10 @@ func TestHistoryHelpersMatchNode(t *testing.T) {
 			t.Errorf("clamp summary: differs")
 		}
 	}
-	prompt := SummaryRefreshMessages("old summary", []llm.Message{
-		{Role: "user", Content: "hello"},
-		{Role: "assistant", Content: strings.Repeat("x", 500), ToolCalls: []llm.ToolCall{{ID: "1", Function: llm.FunctionCall{Name: "a"}}, {ID: "2", Function: llm.FunctionCall{Name: "b"}}}},
-		{Role: "tool", Content: strings.Repeat("y", 400), Name: "a", ToolCallID: "1"},
-		{Role: "tool", Content: "z", ToolCallID: "2"},
-	}, "web chat")
-	same(t, "summary refresh", prompt, v.SummaryRefresh[0].Prompt)
 }
 
 func TestTextHelpersMatchNode(t *testing.T) {
 	v := loadHarness(t)
-	for _, c := range v.TextPayload {
-		got, metrics := CompactTextPayload(c.Text, c.Options.MaxLines, c.Options.MaxChars)
-		want := c.Out
-		if got != want.Text || metrics.InputChars != want.Metrics.InputChars || metrics.OutputChars != want.Metrics.OutputChars ||
-			metrics.ReducedChars != want.Metrics.ReducedChars || metrics.Applied != want.Metrics.Applied || !reflect.DeepEqual(metrics.Strategies, want.Metrics.Strategies) {
-			t.Errorf("payload %.40q %+v:\n got  %q %+v\n want %q %+v", c.Text, c.Options, got, metrics, want.Text, want.Metrics)
-		}
-	}
 	for _, c := range v.ClampRun {
 		if got := ClampRunContext(c.Text, c.Max); got != c.Out {
 			t.Errorf("clampRun %v: %q, want %q", c.Text, got, c.Out)

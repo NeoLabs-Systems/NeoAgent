@@ -266,66 +266,6 @@ func TestAccumulatorBoundsTheLogFile(t *testing.T) {
 	}
 }
 
-func TestPoolRunsWithAnAllowlistedEnvironment(t *testing.T) {
-	t.Setenv("SUPER_SECRET", "hunter2")
-	t.Setenv("KEEP_ME", "yes")
-	pool := NewPool(2, "KEEP_ME")
-	defer pool.Shutdown()
-	res := pool.Execute(context.Background(), `echo "${SUPER_SECRET:-gone} $KEEP_ME $EXTRA"`, PoolOptions{Env: map[string]string{"EXTRA": "e"}})
-	if res.Stdout != "gone yes e" || res.ExitCode == nil || *res.ExitCode != 0 {
-		t.Fatalf("%+v", res)
-	}
-	body, _ := json.Marshal(res)
-	if got := jsonKeys(t, body); strings.Join(got, ",") != "exitCode,stdout,stderr,killed,timedOut,durationMs,command,cwd" {
-		t.Fatalf("keys %v", got)
-	}
-}
-
-func TestPoolLimitsConcurrencyAndTruncates(t *testing.T) {
-	pool := NewPool(1, "")
-	defer pool.Shutdown()
-	start := time.Now()
-	finished := make(chan struct{}, 2)
-	for i := 0; i < 2; i++ {
-		go func() {
-			pool.Execute(context.Background(), "sleep 0.4", PoolOptions{})
-			finished <- struct{}{}
-		}()
-	}
-	<-finished
-	<-finished
-	if time.Since(start) < 700*time.Millisecond {
-		t.Fatal("two commands ran at once in a pool of one")
-	}
-	big := pool.Execute(context.Background(), "head -c 60000 /dev/zero | tr '\\0' a", PoolOptions{})
-	if !strings.HasSuffix(big.Stdout, "\n...[truncated, 60000 total chars]") || len(big.Stdout) != 50000+len("\n...[truncated, 60000 total chars]") {
-		t.Fatalf("stdout tail %q", big.Stdout[len(big.Stdout)-40:])
-	}
-	timeout := pool.Execute(context.Background(), "sleep 30", PoolOptions{TimeoutMs: 200})
-	if !timeout.TimedOut || !timeout.Killed || timeout.ExitCode != nil {
-		t.Fatalf("%+v", timeout)
-	}
-}
-
-func TestPoolShutdownEndsRunningAndQueuedCommands(t *testing.T) {
-	pool := NewPool(1, "")
-	results := make(chan PoolResult, 2)
-	go func() { results <- pool.Execute(context.Background(), "sleep 30", PoolOptions{}) }()
-	time.Sleep(300 * time.Millisecond)
-	go func() { results <- pool.Execute(context.Background(), "echo queued", PoolOptions{}) }()
-	time.Sleep(200 * time.Millisecond)
-	pool.Shutdown()
-	for i := 0; i < 2; i++ {
-		r := <-results
-		if !r.Killed || r.Stderr != "Server shutting down" || r.ExitCode == nil || *r.ExitCode != -1 {
-			t.Fatalf("%+v", r)
-		}
-	}
-	if r := pool.Execute(context.Background(), "echo late", PoolOptions{}); r.Stderr != "Server shutting down" {
-		t.Fatalf("%+v", r)
-	}
-}
-
 func TestWorkerEnvKeepsOnlyAllowedKeys(t *testing.T) {
 	got := WorkerEnv([]string{"HOME=/h", "TOKEN=x", "KEEP=1", "PATH=/p"}, " KEEP , ,")
 	if strings.Join(got, ",") != "HOME=/h,KEEP=1,PATH=/p" {

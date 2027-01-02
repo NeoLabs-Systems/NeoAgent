@@ -20,7 +20,6 @@ import (
 	"github.com/NeoLabs-Systems/neoagent/internal/runtime"
 	"github.com/NeoLabs-Systems/neoagent/internal/runtimeapi"
 	"github.com/NeoLabs-Systems/neoagent/internal/sockets"
-	"github.com/NeoLabs-Systems/neoagent/internal/streaming"
 	"github.com/NeoLabs-Systems/neoagent/internal/teach"
 	"github.com/NeoLabs-Systems/neoagent/internal/updatestatus"
 	"github.com/NeoLabs-Systems/neoagent/internal/workspace"
@@ -127,9 +126,9 @@ func serverURL(d Deps, r *http.Request) string {
 // streamFrames relays desktop companion frames to the realtime stream hub.
 type streamFrames struct{ hub *sockets.StreamHub }
 
-func (s streamFrames) HandleFrame(userID, deviceID string, f streaming.Frame) {
+func (s streamFrames) HandleFrame(userID, deviceID string, f desktop.Frame) {
 	if id, err := strconv.ParseInt(userID, 10, 64); err == nil && s.hub != nil {
-		s.hub.HandleFrame(id, deviceID, sockets.Frame{Platform: f.Platform, JPEG: f.JPEG, Seq: f.Seq, TS: f.TS, Flags: int(f.Flags)})
+		s.hub.HandleFrame(id, deviceID, sockets.Frame{Platform: "desktop", JPEG: f.JPEG, Seq: f.Seq, TS: f.TS, Flags: int(f.Flags)})
 	}
 }
 

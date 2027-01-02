@@ -75,9 +75,6 @@ func clamp(i, length int) int {
 	return i
 }
 
-// UnitIndex converts a byte offset in s to a UTF-16 index.
-func UnitIndex(s string, byteOffset int) int { return Len(s[:byteOffset]) }
-
 // IndexFrom is s.indexOf(sub, from) in UTF-16 units: -1 when absent.
 func IndexFrom(s, sub string, from int) int {
 	if isASCII(s) {

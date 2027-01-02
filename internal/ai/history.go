@@ -6,7 +6,6 @@ import (
 
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 
-	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/textx"
 )
 
@@ -137,51 +136,4 @@ func NormalizeHistoryRows(rows []StoredMessageRow) []llm.Message {
 		out[i] = msg
 	}
 	return out
-}
-
-// SerializeHistoryForSummary renders messages for the conversation summariser.
-func SerializeHistoryForSummary(messages []llm.Message) string {
-	parts := make([]string, len(messages))
-	for i, msg := range messages {
-		content := dyn.Str(msg.Content)
-		switch {
-		case msg.Role == "tool":
-			name := msg.Name
-			if name == "" {
-				name = "tool"
-			}
-			parts[i] = "tool:" + name + " " + textx.Head(content, 320)
-		case msg.Role == "assistant" && len(msg.ToolCalls) > 0:
-			var names []string
-			for _, call := range msg.ToolCalls {
-				if call.Function.Name != "" {
-					names = append(names, call.Function.Name)
-				}
-			}
-			parts[i] = "assistant(tool_calls:" + strings.Join(names, ", ") + ") " + textx.Head(content, 320)
-		default:
-			parts[i] = msg.Role + ": " + textx.Head(content, 400)
-		}
-	}
-	return strings.Join(parts, "\n")
-}
-
-// SummaryRefreshMessages is the request that folds new messages into the
-// conversation summary.
-func SummaryRefreshMessages(existingSummary string, messages []llm.Message, label string) []llm.Message {
-	if label == "" {
-		label = "conversation"
-	}
-	existing := "Existing summary: none"
-	if existingSummary != "" {
-		existing = "Existing summary:\n" + ClampSummary(existingSummary)
-	}
-	return []llm.Message{
-		{Role: "system", Content: "Compress conversation context. Preserve user goals, constraints, preferences, decisions, promised follow-ups, recurring schedules, important facts, tool outcomes, unresolved issues, and any user-stated communication preferences. Keep concrete details (names, dates, times, statuses) and avoid vague wording. Output plain text only."},
-		{Role: "user", Content: strings.Join([]string{
-			existing,
-			"New " + label + " messages:\n" + SerializeHistoryForSummary(messages),
-			"Write an updated summary in under 420 words. Include a short section for \"Open commitments\" when applicable.",
-		}, "\n\n")},
-	}
 }

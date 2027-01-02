@@ -1,7 +1,6 @@
 package jsx
 
 import (
-	"bytes"
 	"encoding/json"
 	"errors"
 	"io"
@@ -386,13 +385,4 @@ func ParseArray(text string) []any {
 	}
 	a, _ := v.([]any)
 	return a
-}
-
-// DecodeBody decodes a request body, keeping object key order. It reports an
-// error for an empty body or text that is not JSON.
-func DecodeBody(raw []byte) (any, error) {
-	if len(bytes.TrimSpace(raw)) == 0 {
-		return nil, ErrSyntax
-	}
-	return Parse(string(raw))
 }

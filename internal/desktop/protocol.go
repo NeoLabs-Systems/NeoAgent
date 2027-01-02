@@ -201,6 +201,11 @@ type Frame struct {
 	JPEG    []byte
 }
 
+// FrameSink receives the frames of desktop streams.
+type FrameSink interface {
+	HandleFrame(userID, deviceID string, frame Frame)
+}
+
 // ParseFrame reads a binary stream frame: type, sequence, timestamp, flags, JPEG.
 func ParseFrame(b []byte) *Frame {
 	if len(b) <= 10 || len(b) > MaxFrameBytes || b[0] != frameTypeVideo {

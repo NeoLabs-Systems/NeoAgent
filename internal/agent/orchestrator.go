@@ -19,9 +19,6 @@ import (
 	"github.com/NeoLabs-Systems/neolabs-go/llm"
 )
 
-// ErrRunIDConflict is a run id that already exists.
-var errRunIDConflict = &codedError{code: "RUN_ID_CONFLICT", status: 409}
-
 func runTitle(text string) string {
 	text = strings.TrimSpace(whitespaceRun.ReplaceAllString(text, " "))
 	if text == "" {
@@ -776,5 +773,3 @@ func (e *Engine) retainer(r *Run) func(s *ai.Session, call ai.Call, stepID strin
 		return &ai.RetainedResult{ArtifactID: id, TotalLines: strings.Count(text, "\n") + 1}
 	}
 }
-
-var _ = errRunIDConflict

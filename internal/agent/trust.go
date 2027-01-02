@@ -336,13 +336,6 @@ var publicProfiles = map[string]struct {
 	},
 }
 
-// IsPublicPlatform says whether anyone on the internet can write where the
-// agent listens on a platform.
-func IsPublicPlatform(platform string) bool {
-	_, ok := publicProfiles[strings.TrimSpace(platform)]
-	return ok
-}
-
 // BuildPublicScope is the scope of a run started from a public platform's
 // message, or nil.
 func BuildPublicScope(platform, chatID, groupID string, threadNumber int) *PublicScope {
@@ -360,28 +353,4 @@ func BuildPublicScope(platform, chatID, groupID string, threadNumber int) *Publi
 	}
 	return &PublicScope{Platform: platform, ChatID: chatID, SpaceID: space, ThreadNumber: threadNumber,
 		IntegrationProvider: profile.provider, IntegrationApp: profile.app, PromptGuide: profile.guide, ToolNames: names}
-}
-
-// CheckToolCall is the refusal for a tool call a public run may not make, or "".
-func (p *PublicScope) CheckToolCall(toolName string, args map[string]any) string {
-	if !p.ToolNames[toolName] {
-		return fmt.Sprintf("%s is not available when answering a public %s thread.", toolName, p.Platform)
-	}
-	if toolName == "send_message" {
-		if v, _ := args["media_path"].(string); v != "" {
-			return "Attachments cannot be sent into a public thread."
-		}
-		platform, _ := args["platform"].(string)
-		if strings.TrimSpace(platform) == "" {
-			platform = p.Platform
-		}
-		to, _ := args["to"].(string)
-		if strings.TrimSpace(to) == "" {
-			to = p.ChatID
-		}
-		if strings.TrimSpace(platform) != p.Platform || strings.TrimSpace(to) != p.ChatID {
-			return fmt.Sprintf("Replies from this run can only go to %s %s.", p.Platform, p.ChatID)
-		}
-	}
-	return ""
 }
