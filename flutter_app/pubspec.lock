@@ -648,8 +648,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: fccb50bea7af210ef791752f106da4121d02c83f
-      resolved-ref: fccb50bea7af210ef791752f106da4121d02c83f
+      ref: "2a94a72bc106508be019731eaa1eec86418bde0e"
+      resolved-ref: "2a94a72bc106508be019731eaa1eec86418bde0e"
       url: "https://github.com/NeoLabs-Systems/neolabs-flutter.git"
     source: git
     version: "0.1.0"
