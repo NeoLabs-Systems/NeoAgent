@@ -11,11 +11,11 @@ func TestUsageLimitNoticeMatchesNode(t *testing.T) {
 		if c.Lang != nil {
 			lang = *c.Lang
 		}
-		var limit RateLimit
+		recoversAt := ""
 		if c.RateLimit != nil {
-			limit = RateLimit{Window: c.RateLimit.Window, RecoversAt: c.RateLimit.RecoversAt}
+			recoversAt = c.RateLimit.RecoversAt[c.RateLimit.Window]
 		}
-		got := BuildUsageLimitNotice(lang, limit, time.UnixMilli(c.Now))
+		got := UsageLimitNotice(lang, recoversAt, time.UnixMilli(c.Now))
 		if got != c.Result {
 			t.Errorf("%q %+v:\n got  %q\n want %q", lang, c.RateLimit, got, c.Result)
 		}

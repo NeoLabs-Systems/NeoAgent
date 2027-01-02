@@ -4,9 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"sort"
+	"time"
 
 	"github.com/NeoLabs-Systems/neoagent/internal/agent"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
+	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/chats"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/memory"
@@ -24,14 +26,30 @@ import (
 type fixedMessages struct{ store *settings.Store }
 
 func (f fixedMessages) Fixed(ctx context.Context, userID int64, agentID, key string, values map[string]string) string {
-	language := "en"
-	if raw, err := f.store.ReadValue(ctx, userID, agentID, "ui_language"); err == nil && len(raw) > 0 {
-		var v string
-		if json.Unmarshal(raw, &v) == nil && v != "" {
-			language = v
-		}
+	return messaging.FixedMessage(f.language(ctx, userID, agentID), key, values)
+}
+
+// UsageLimit says that the account's usage limit is used up and when to try
+// again.
+func (f fixedMessages) UsageLimit(ctx context.Context, userID int64, agentID string, limit *aimodels.RateLimitExceeded) string {
+	recoversAt := limit.Snapshot.RecoversAt.Weekly
+	if limit.Window == "fourHour" {
+		recoversAt = limit.Snapshot.RecoversAt.FourHour
 	}
-	return messaging.FixedMessage(language, key, values)
+	at := ""
+	if recoversAt != nil {
+		at = *recoversAt
+	}
+	return messaging.UsageLimitNotice(f.language(ctx, userID, agentID), at, time.Now())
+}
+
+func (f fixedMessages) language(ctx context.Context, userID int64, agentID string) string {
+	raw, err := f.store.ReadValue(ctx, userID, agentID, "ui_language")
+	var v string
+	if err == nil && json.Unmarshal(raw, &v) == nil && v != "" {
+		return v
+	}
+	return "en"
 }
 
 type commandEngine struct{ link *engineLink }

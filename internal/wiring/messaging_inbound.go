@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/dyn"
+	aimodels "github.com/NeoLabs-Systems/neoagent/internal/ai/models"
 	"github.com/NeoLabs-Systems/neoagent/internal/ai/prompts"
 	"github.com/NeoLabs-Systems/neoagent/internal/commands"
 	"github.com/NeoLabs-Systems/neoagent/internal/voice"
@@ -344,12 +345,26 @@ func (h *inboundHandler) execute(ctx context.Context, e *agent.Engine, userID in
 	select {
 	case f := <-done:
 		if f.err != nil {
+			h.replyToUsageLimit(ctx, userID, agentID, m, f.err)
 			return messaging.Outcome{RunID: runID, Err: f.err}
 		}
 		return messaging.Outcome{RunID: runID, Result: map[string]any{"runId": f.result.RunID, "content": f.result.Content, "status": f.result.Status,
 			"totalTokens": f.result.TotalTokens, "iterations": f.result.Iterations, "tokenPath": "full_run"}}
 	case <-background:
 		return messaging.Outcome{RunID: runID, Result: map[string]any{"runId": runID, "status": "background", "tokenPath": "full_run"}}
+	}
+}
+
+// replyToUsageLimit tells the chat when the account's used-up limit is why no
+// run answers it.
+func (h *inboundHandler) replyToUsageLimit(ctx context.Context, userID int64, agentID string, m *messaging.Message, err error) {
+	var limit *aimodels.RateLimitExceeded
+	mgr := h.manager()
+	if mgr == nil || !errors.As(err, &limit) {
+		return
+	}
+	if _, err := mgr.SendMessage(ctx, userID, agentID, m.Platform, m.ChatID, h.messages.UsageLimit(ctx, userID, agentID, limit), ""); err != nil {
+		h.logWarn("usage limit notice", m.Platform, err)
 	}
 }
 

@@ -3,7 +3,6 @@ package messaging
 import (
 	_ "embed"
 	"encoding/json"
-	"errors"
 	"math"
 	"regexp"
 	"strings"
@@ -58,28 +57,6 @@ func FixedMessage(language, key string, values map[string]string) string {
 	})
 }
 
-// RateLimit says when a used-up usage limit recovers: RecoversAt maps a window
-// name to an RFC 3339 time, Window is the one that blocked the request.
-type RateLimit struct {
-	Window     string
-	RecoversAt map[string]string
-}
-
-// UsageLimitError is what the reply path returns when the account's usage limit
-// is used up; the runtime then answers with a fixed notice.
-type UsageLimitError struct{ Limit RateLimit }
-
-func (e *UsageLimitError) Error() string { return "Usage limit reached" }
-
-// IsUsageLimit reports whether err is a used-up usage limit.
-func IsUsageLimit(err error) (RateLimit, bool) {
-	var limit *UsageLimitError
-	if errors.As(err, &limit) {
-		return limit.Limit, true
-	}
-	return RateLimit{}, false
-}
-
 // relativeRetryTime is Intl.RelativeTimeFormat(language, {numeric: "auto"}) for
 // the time left, from the generated table. A wait beyond 31 days has no entry
 // and reads as no hint.
@@ -110,14 +87,14 @@ func relativeRetryTime(language string, recoversAt string, now time.Time) (strin
 	return entries[value-1], true
 }
 
-// BuildUsageLimitNotice is the chat reply sent when a message arrives after the
-// usage limit is used up.
-func BuildUsageLimitNotice(language string, limit RateLimit, now time.Time) string {
+// UsageLimitNotice is the chat reply to a message that arrives after the usage
+// limit is used up. recoversAt is an RFC 3339 time, or "" when unknown.
+func UsageLimitNotice(language, recoversAt string, now time.Time) string {
 	if _, ok := usageNotices.Notices[language]; !ok {
 		language = "en"
 	}
 	text := usageNotices.Notices[language]
-	when, ok := relativeRetryTime(language, limit.RecoversAt[limit.Window], now)
+	when, ok := relativeRetryTime(language, recoversAt, now)
 	if !ok {
 		return text[0]
 	}
